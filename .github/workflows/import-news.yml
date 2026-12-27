@@ -113,7 +113,7 @@ jobs:
           }
           failed=0
           if [ "$m" -lt 15 ]; then
-            dispatch fb-pages.yml || failed=1
+            # fb-pages.yml مقفول بقرار المستخدم (٢٧ ديسمبر ٢٠٢٦) — مفيش dispatch للصفحات من هنا
             if [ "$h" -eq 8 ] || [ "$h" -eq 17 ]; then
               dispatch publish-scheduled.yml || failed=1
             fi
