@@ -54,7 +54,7 @@ jobs:
               ("https://elsayedabosama1-cmyk.github.io/mirsad/", "https://elsayedabosama3.github.io/mirsad-news/"),
               ("elsayedabosama1-cmyk.github.io/mirsad/data/", "elsayedabosama3.github.io/mirsad-news/data/"),
           ]
-          skip_dirs = {".git", "node_modules", "n"}
+          skip_dirs = {".git", "node_modules", "n", ".github"}
           skip_ext = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".apk", ".zip", ".jar", ".mp4", ".woff", ".woff2", ".ttf", ".jsonl"}
           changed = []
           for p in pathlib.Path(".").rglob("*"):
