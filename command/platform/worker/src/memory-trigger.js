@@ -1,7 +1,7 @@
-// بيشغّل تحديث ذاكرة الأخبار (Mersad-new-memory) من كرون العامل، لأن جدولة GitHub بتتأخر وبتسقّط تشغيلات.
+// بيشغّل تحديث ذاكرة الأخبار (archive/ جوه mirsad-news) من كرون العامل، لأن جدولة GitHub بتتأخر وبتسقّط تشغيلات.
 // محتاج سر MEMORY_DISPATCH_TOKEN: توكن fine-grained على المستودع ده بس، بصلاحية Actions: Read and write.
 const DISPATCH_URL =
-  'https://api.github.com/repos/elsayedabosama1-cmyk/Mersad-new-memory/actions/workflows/ingest.yml/dispatches';
+  'https://api.github.com/repos/elsayedabosama3/mirsad-news/actions/workflows/archive-ingest.yml/dispatches';
 
 export async function triggerMemoryIngest(env, fetcher = fetch) {
   if (!env.MEMORY_DISPATCH_TOKEN) return { skipped: true };
