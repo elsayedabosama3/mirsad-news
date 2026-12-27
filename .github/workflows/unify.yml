@@ -1,0 +1,93 @@
+name: Unify Mirsad repos
+
+# يجمع مersad-command وMersad-page-data وMersad-new-memory جوه المستودع ده.
+# الموقع بيفضل في الجذر عشان GitHub Pages ما يتأثرش، واللوحة بتبقى /command/.
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "merge = جلب المستودعات التلاتة، links = تصليح اللينكات بس"
+        required: true
+        default: merge
+        type: choice
+        options: [merge, links]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: unify
+  cancel-in-progress: false
+
+jobs:
+  unify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Bring the three repos in
+        if: inputs.step == 'merge'
+        run: |
+          set -euo pipefail
+          for spec in "command:elsayedabosama5/mersad-command" "page-data:elsayedabosama1-cmyk/Mersad-page-data" "archive:elsayedabosama1-cmyk/Mersad-new-memory"; do
+            dir="${spec%%:*}"
+            repo="${spec#*:}"
+            if [ -d "$dir" ]; then echo "$dir already present, skipping"; continue; fi
+            git clone --depth 1 "https://github.com/$repo.git" "/tmp/$dir"
+            rm -rf "/tmp/$dir/.git" "/tmp/$dir/.github"
+            cp -a "/tmp/$dir" "./$dir"
+            echo "added $dir from $repo"
+          done
+
+      - name: Fix links
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+          pairs = [
+              ("https://elsayedabosama5.github.io/mersad-command/", "https://elsayedabosama3.github.io/mirsad-news/command/"),
+              ("elsayedabosama5.github.io/mersad-command", "elsayedabosama3.github.io/mirsad-news/command"),
+              ("https://elsayedabosama1-cmyk.github.io/mirsad/", "https://elsayedabosama3.github.io/mirsad-news/"),
+              ("elsayedabosama1-cmyk.github.io/mirsad/data/", "elsayedabosama3.github.io/mirsad-news/data/"),
+          ]
+          skip_dirs = {".git", "node_modules", "n"}
+          skip_ext = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".apk", ".zip", ".jar", ".mp4", ".woff", ".woff2", ".ttf", ".jsonl"}
+          changed = []
+          for p in pathlib.Path(".").rglob("*"):
+              if not p.is_file():
+                  continue
+              if any(part in skip_dirs for part in p.parts):
+                  continue
+              if p.suffix.lower() in skip_ext:
+                  continue
+              try:
+                  text = p.read_text(encoding="utf-8")
+              except Exception:
+                  continue
+              new = text
+              for old, rep in pairs:
+                  new = new.replace(old, rep)
+              if new != text:
+                  p.write_text(new, encoding="utf-8")
+                  changed.append(str(p))
+          print("rewritten files:", len(changed))
+          for c in changed[:40]:
+              print(" ", c)
+          PY
+
+      - name: Show result
+        run: |
+          git status --short | head -60
+          du -sh command page-data archive 2>/dev/null || true
+
+      - name: Commit and push
+        run: |
+          git config user.name "mersad-unify"
+          git config user.email "unify@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Unify Mirsad repos: command + page-data + archive in one repo [skip ci]"
+          git push origin HEAD:main
