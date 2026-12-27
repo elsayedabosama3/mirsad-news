@@ -7,7 +7,7 @@ test('من غير التوكن مفيش أي طلب', async () => {
   assert.deepEqual(r, { skipped: true });
 });
 
-test('بالتوكن بيطلب تشغيل ingest.yml على main', async () => {
+test('بالتوكن بيطلب تشغيل archive-ingest.yml على main', async () => {
   const calls = [];
   const r = await triggerMemoryIngest({ MEMORY_DISPATCH_TOKEN: 't' }, async (url, init) => {
     calls.push({ url, init });
@@ -15,7 +15,7 @@ test('بالتوكن بيطلب تشغيل ingest.yml على main', async () => 
   });
   assert.equal(r.ok, true);
   assert.equal(calls.length, 1);
-  assert.match(calls[0].url, /Mersad-new-memory\/actions\/workflows\/ingest\.yml\/dispatches$/);
+  assert.match(calls[0].url, /mirsad-news\/actions\/workflows\/archive-ingest\.yml\/dispatches$/);
   assert.equal(calls[0].init.method, 'POST');
   assert.equal(calls[0].init.headers.authorization, 'Bearer t');
   assert.deepEqual(JSON.parse(calls[0].init.body), { ref: 'main' });
