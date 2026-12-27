@@ -1,0 +1,81 @@
+name: backup d1 (full, verified)
+# نسخة احتياطية كاملة من mirsad_db (٦٣ ميجا / ٥٣ جدول) + تحقق فعلي بالاستعادة.
+#
+# ليه اتغيرت: النسخة القديمة كانت SELECT count(*) لكل جدول عبر D1 query API،
+# فبقت تفشل أول ما الحساب يعدّي حد قراءة الصفوف اليومي (7500)، وكانت بتصدّر
+# جدولين إعدادات بس — يعني مفيش استعادة ممكنة أصلًا.
+#
+# التخزين قابل للتبديل من غير إعادة كتابة: BACKUP_DEST = none | artifact-encrypted | r2
+# خط أحمر: ممنوع ترفع نسخة كاملة غير مشفرة على artifacts المستودع العام.
+on:
+  schedule:
+    - cron: '30 2 * * *'   # كل يوم ٠٢:٣٠ UTC — بعد رجوع سقف D1
+  workflow_dispatch:
+    inputs:
+      note:
+        description: 'سبب النسخة الاحتياطية'
+        required: false
+        default: 'نسخة يومية'
+      dest:
+        description: 'مكان التخزين (none | artifact-encrypted | r2)'
+        required: false
+        default: ''
+concurrency:
+  group: backup-d1
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+      BACKUP_DEST: ${{ github.event.inputs.dest || vars.BACKUP_DEST || 'none' }}
+      MIRSAD_BACKUP_DIR: ${{ github.workspace }}
+      MIRSAD_WRANGLER_CONFIG: command/d1-backup.wrangler.toml
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        with:
+          node-version: '20'
+      - name: 'السر لازم يكون موجود'
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN مش موجود في أسرار المستودع"
+            exit 1
+          fi
+          echo "token present: ${#CLOUDFLARE_API_TOKEN} characters"
+          echo "storage: $BACKUP_DEST"
+      - name: 'تصدير كامل + تحقق بالاستعادة'
+        run: node platform/scripts/d1-backup.mjs
+      - name: 'خط أحمر: ممنوع رفع نسخة كاملة غير مشفرة'
+        if: always()
+        run: |
+          if [ -f mirsad_db.sql ] && [ "$BACKUP_DEST" = "artifact-encrypted" ] && [ ! -f mirsad_db.sql.enc ]; then
+            echo "::error::فيه نسخة كاملة غير مشفرة والمسار مشفرة — وقفت الرفع"
+            exit 1
+          fi
+          echo "الفحص عدّى"
+      - name: 'ارفع الميتاداتا (دائماً)'
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with:
+          name: d1-backup-meta-${{ github.run_id }}
+          path: |
+            counts.json
+            encryption.txt
+          if-no-files-found: warn
+          retention-days: 400
+      - name: 'ارفع النسخة المشفرة بس'
+        if: success() && env.BACKUP_DEST == 'artifact-encrypted'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with:
+          name: d1-backup-enc-${{ github.run_id }}
+          path: |
+            mirsad_db.sql.enc
+            counts.json
+            encryption.txt
+          if-no-files-found: error
+          retention-days: 400
