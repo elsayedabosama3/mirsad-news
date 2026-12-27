@@ -1,7 +1,7 @@
 name: Unify Mirsad repos
 
-# يجمع مersad-command وMersad-page-data وMersad-new-memory جوه المستودع ده.
-# الموقع بيفضل في الجذر عشان GitHub Pages ما يتأثرش، واللوحة بتبقى /command/.
+# يجمع mersad-command وMersad-page-data وMersad-new-memory جوه المستودع ده،
+# مع نقل الـworkflows بتاعتهم لـ.github/workflows بأسماء مبدوءة باسم المجلد.
 on:
   workflow_dispatch:
     inputs:
@@ -37,6 +37,27 @@ jobs:
             repo="${spec#*:}"
             if [ -d "$dir" ]; then echo "$dir already present, skipping"; continue; fi
             git clone --depth 1 "https://github.com/$repo.git" "/tmp/$dir"
+            echo "cloned $repo -> $dir"
+            # انقل الـworkflows لبره قبل ما نشيل مجلد .github من النسخة المدمجة
+            if [ -d "/tmp/$dir/.github/workflows" ]; then
+              mkdir -p .github/workflows
+              for wf in /tmp/$dir/.github/workflows/*.yml /tmp/$dir/.github/workflows/*.yaml; do
+                [ -e "$wf" ] || continue
+                base=$(basename "$wf")
+                dest=".github/workflows/${dir}-${base}"
+                cp "$wf" "$dest"
+                sed -i "s#working-directory: platform#working-directory: ${dir}/platform#g" "$dest"
+                sed -i "s#python3 scripts/validate.py#python3 ${dir}/scripts/validate.py#g" "$dest"
+                sed -i "s#cd platform#cd ${dir}/platform#g" "$dest"
+                sed -i "s#d1-backup.wrangler.toml#${dir}/d1-backup.wrangler.toml#g" "$dest"
+                sed -i "s#python3 scripts/ingest.py#python3 ${dir}/scripts/ingest.py#g" "$dest"
+                sed -i "s#python3 scripts/link.py#python3 ${dir}/scripts/link.py#g" "$dest"
+                sed -i "s#python3 scripts/verify.py#python3 ${dir}/scripts/verify.py#g" "$dest"
+                sed -i "s#discover -s tests#discover -s ${dir}/tests#g" "$dest"
+                sed -i "s#git add memory#git add ${dir}/memory#g" "$dest"
+                echo "workflow -> $dest"
+              done
+            fi
             rm -rf "/tmp/$dir/.git" "/tmp/$dir/.github"
             cp -a "/tmp/$dir" "./$dir"
             echo "added $dir from $repo"
@@ -82,6 +103,7 @@ jobs:
         run: |
           git status --short | head -60
           du -sh command page-data archive 2>/dev/null || true
+          echo "tracked files now: $(git ls-files | wc -l)"
 
       - name: Commit and push
         run: |
