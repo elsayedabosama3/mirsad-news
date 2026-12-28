@@ -3,6 +3,14 @@
  "sources": [
   {
    "active": true,
+   "cat": "أسعار الذهب",
+   "id": "src-ecaab8a8fc",
+   "mode": "auto",
+   "name": "مرصد",
+   "ok_last_run": null
+  },
+  {
+   "active": true,
    "cat": "أخبار مصر",
    "id": "src-3141b06f11",
    "mode": "auto",
