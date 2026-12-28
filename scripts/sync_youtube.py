@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import re
 import tempfile
+import time
+from urllib.error import HTTPError, URLError
 from urllib.request import urlopen
 import xml.etree.ElementTree as ET
 
@@ -16,6 +18,8 @@ ATOM = '{http://www.w3.org/2005/Atom}'
 YT = '{http://www.youtube.com/xml/schemas/2015}'
 VIDEO_ID = re.compile(r'[A-Za-z0-9_-]{11}')
 MAX_BYTES = 1_000_000
+FEED_ATTEMPTS = 3
+FEED_RETRY_DELAY_S = 30
 
 
 def refresh(xml, prior):
@@ -41,6 +45,31 @@ def refresh(xml, prior):
             'videos': sorted(archive.values(), key=lambda v: (-v['at'], v['id']))}
 
 
+def fetch_feed(url=FEED_URL, attempts=FEED_ATTEMPTS, delay=FEED_RETRY_DELAY_S,
+               opener=urlopen, sleep=time.sleep):
+    """Read the channel feed, retrying transient failures (5xx and network errors).
+
+    YouTube answers the public Atom feed with a bare 503 from time to time; a single
+    failed attempt used to fail the whole daily sync. Non-transient responses (4xx)
+    still raise immediately, and the last error is re-raised once attempts run out.
+    """
+    last = None
+    for attempt in range(1, attempts + 1):
+        try:
+            with opener(url, timeout=20) as response:
+                return response.read(MAX_BYTES + 1)
+        except HTTPError as exc:
+            if exc.code < 500:
+                raise
+            last = exc
+        except URLError as exc:
+            last = exc
+        if attempt < attempts:
+            print(f'feed attempt {attempt} failed ({last}); retrying in {delay}s', flush=True)
+            sleep(delay)
+    raise last
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, default=Path('data/videos.json'))
@@ -50,8 +79,7 @@ def main():
     if args.feed_file:
         xml = args.feed_file.read_bytes()
     else:
-        with urlopen(FEED_URL, timeout=20) as response:
-            xml = response.read(MAX_BYTES + 1)
+        xml = fetch_feed()
     if len(xml) > MAX_BYTES:
         raise ValueError('YouTube feed exceeds size limit')
     new = refresh(xml, prior)
