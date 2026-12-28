@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T04:31:25Z",
+ "generated_at": "2026-12-28T05:40:40Z",
  "source_of_truth": "goldbullioneg (كل العيارات، وقت الرصد) — احتياطي: dahabalyoum عيار ٢٤ × النقاء",
  "rows_total": 16,
  "latest": [
@@ -45,7 +45,7 @@
   },
   {
    "instrument_id": "GOLD14K-EGP",
-   "observed_at": "2026-12-28T04:31:19Z",
+   "observed_at": "2026-12-28T05:40:35Z",
    "value": 3753.0,
    "unit": "EGP",
    "source_id": "goldbullioneg",
@@ -55,7 +55,7 @@
   },
   {
    "instrument_id": "GOLD18K-EGP",
-   "observed_at": "2026-12-28T04:31:19Z",
+   "observed_at": "2026-12-28T05:40:35Z",
    "value": 4826.0,
    "unit": "EGP",
    "source_id": "goldbullioneg",
@@ -65,7 +65,7 @@
   },
   {
    "instrument_id": "GOLD21K-EGP",
-   "observed_at": "2026-12-28T04:31:19Z",
+   "observed_at": "2026-12-28T05:40:35Z",
    "value": 5630.0,
    "unit": "EGP",
    "source_id": "goldbullioneg",
@@ -75,7 +75,7 @@
   },
   {
    "instrument_id": "GOLD22K-EGP",
-   "observed_at": "2026-12-28T04:31:19Z",
+   "observed_at": "2026-12-28T05:40:35Z",
    "value": 5898.0,
    "unit": "EGP",
    "source_id": "goldbullioneg",
@@ -85,7 +85,7 @@
   },
   {
    "instrument_id": "GOLD24K-EGP",
-   "observed_at": "2026-12-28T04:31:19Z",
+   "observed_at": "2026-12-28T05:40:35Z",
    "value": 6434.0,
    "unit": "EGP",
    "source_id": "goldbullioneg",
@@ -95,7 +95,7 @@
   },
   {
    "instrument_id": "GOLDPOUND-EGP",
-   "observed_at": "2026-12-28T04:31:19Z",
+   "observed_at": "2026-12-28T05:40:35Z",
    "value": 45040.0,
    "unit": "EGP",
    "source_id": "goldbullioneg",
@@ -135,8 +135,8 @@
   },
   {
    "instrument_id": "XAG-USD-OZ",
-   "observed_at": "2026-12-28T04:31:16Z",
-   "value": 41.767502,
+   "observed_at": "2026-12-28T05:40:16Z",
+   "value": 41.918499,
    "unit": "USD",
    "source_id": "gold-api",
    "source_kind": "spot",
@@ -155,8 +155,8 @@
   },
   {
    "instrument_id": "XAU-USD-OZ",
-   "observed_at": "2026-12-28T04:31:17Z",
-   "value": 3595.550049,
+   "observed_at": "2026-12-28T05:40:17Z",
+   "value": 3598.649902,
    "unit": "USD",
    "source_id": "gold-api",
    "source_kind": "spot",
