@@ -22,6 +22,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import coil.compose.AsyncImagePainter
+import coil.compose.SubcomposeAsyncImage
+import coil.compose.SubcomposeAsyncImageContent
 
 fun openUrl(ctx: Context, url: String) {
     if (url.isBlank()) return
@@ -96,9 +99,21 @@ fun NewsCard(n: NewsItem, hero: Boolean = false, saved: Boolean = false, onClick
     ) {
         Column {
             if (n.img.isNotEmpty()) {
-                AsyncImage(
+                // مساحة الصورة بتتحجز بس لو الصورة موجودة فعلًا: أثناء التحميل بلوك هادي،
+                // ولو الصورة فشلت المساحة بتتشال خالص — مفيش فراغ أبيض في الكارت.
+                val imgH = if (hero) 195.dp else 150.dp
+                SubcomposeAsyncImage(
                     model = n.img, contentDescription = null, contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxWidth().height(if (hero) 195.dp else 150.dp)
+                    modifier = Modifier.fillMaxWidth(),
+                    content = { state ->
+                        when (state) {
+                            is AsyncImagePainter.State.Success ->
+                                Box(Modifier.fillMaxWidth().height(imgH)) { SubcomposeAsyncImageContent() }
+                            is AsyncImagePainter.State.Loading ->
+                                Box(Modifier.fillMaxWidth().height(imgH).background(MaterialTheme.colorScheme.surfaceVariant))
+                            else -> Unit
+                        }
+                    }
                 )
             }
             Column(Modifier.padding(12.dp)) {

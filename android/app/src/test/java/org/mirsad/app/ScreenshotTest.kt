@@ -57,6 +57,13 @@ class ScreenshotTest {
             }
         }
         compose.waitForIdle()
+        // الصور بتيجي من الشبكة؛ اللقطة بتاخد قبل ما توصل = بلوك فاضي في الصورة.
+        // بنستنى لحد ٨ ثواني عشان اللقطة تعكس اللي المستخدم بيشوفه فعلًا.
+        val deadline = System.currentTimeMillis() + 8_000
+        while (System.currentTimeMillis() < deadline) {
+            Thread.sleep(200)
+            compose.waitForIdle()
+        }
         compose.onRoot().captureRoboImage("build/roborazzi/$name.png")
     }
 

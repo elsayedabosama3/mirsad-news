@@ -1,5 +1,6 @@
 package org.mirsad.app
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -21,6 +22,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import coil.compose.AsyncImagePainter
+import coil.compose.SubcomposeAsyncImage
+import coil.compose.SubcomposeAsyncImageContent
 
 @Composable
 fun TileCard(label: String, count: String, onClick: () -> Unit) {
@@ -120,9 +124,18 @@ fun ArticleScreen(vm: AppVm, n: NewsItem, pop: () -> Unit, push: (Dest) -> Unit)
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
             item {
                 if (n.img.isNotEmpty()) {
-                    AsyncImage(
+                    SubcomposeAsyncImage(
                         model = n.img, contentDescription = null, contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxWidth().height(215.dp)
+                        modifier = Modifier.fillMaxWidth(),
+                        content = { state ->
+                            when (state) {
+                                is AsyncImagePainter.State.Success ->
+                                    Box(Modifier.fillMaxWidth().height(215.dp)) { SubcomposeAsyncImageContent() }
+                                is AsyncImagePainter.State.Loading ->
+                                    Box(Modifier.fillMaxWidth().height(215.dp).background(MaterialTheme.colorScheme.surfaceVariant))
+                                else -> Unit
+                            }
+                        }
                     )
                 }
             }
