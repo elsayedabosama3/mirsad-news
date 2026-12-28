@@ -45,6 +45,10 @@ android {
                 storePassword storePasswordValue
                 keyAlias keyAliasValue
                 keyPassword keyPasswordValue
+                // توقيع v1 (JAR) جانب v2: AGP بيوقف v1 لوحده لما minSdk ≥ 24،
+                // وبعض المستثبِتات على أجهزة قديمة بترفض APK من غير v1.
+                enableV1Signing true
+                enableV2Signing true
             }
         }
     }
