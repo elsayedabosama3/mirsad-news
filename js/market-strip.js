@@ -31,6 +31,14 @@
     return isNaN(t) ? null : (Date.now() - t) / 3600000;
   }
   function stale(r) { var h = ageH(r); return h === null || h > 2; }
+  // سعر الدولار مرجعي يومي (بيتحدث مرة في اليوم)، فحارس الساعتين مش مناسب ليه
+  function staleDaily(r) { var h = ageH(r); return h === null || h > 48; }
+  function day(iso) {
+    if (!iso) return '';
+    var d = new Date(String(iso).replace(' ', 'T'));
+    if (isNaN(d)) return '';
+    try { return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' }); } catch (e) { return ''; }
+  }
   function draw() {
     var v = document.getElementById('v');
     if (!v || !D || !D.latest) return;
@@ -40,7 +48,7 @@
     D.latest.forEach(function (r) { by[r.instrument_id] = r; });
     var usd = by['USD-EGP'];
     // حارس الطزاجة: قراءة أقدم من ساعتين مبتتعرضش في الشريط كأنها سعر لحظي
-    var staleUsd = FORCED_STALE || !usd || stale(usd);
+    var staleUsd = FORCED_STALE || !usd || staleDaily(usd);
     if (staleUsd) {
       var st = usd ? when(usd.observed_at) : '';
       var sn = '<small class="mkn" style="color:#b3261e">قديم — آخر قراءة ' + (st || '—') +
@@ -54,7 +62,8 @@
       return;
     }
     // الذهب ليه قسمه المفصّل تحت (بمصادره وآخر قراءة)، فالشريط هنا للدولار بس عشان مفيش تكرار
-    var html = card('الدولار', usd && usd.value, 'جنيه', 2, '');
+    var html = card('الدولار', usd && usd.value, 'جنيه', 2,
+                    usd && usd.observed_at ? ('سعر مرجعي · ' + day(usd.observed_at)) : '');
     if (!html) return;
     var t = usd ? when(usd.observed_at) : '';
     var inner = html +
