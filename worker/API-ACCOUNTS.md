@@ -360,7 +360,7 @@ Google Play بيلزم إن أي تطبيق فيه حسابات يوفّر مس�
   النسخ المحلية.
 - `legal/privacy.html` و`legal/terms.html` و`legal/index.html` جوه `mirsad-news` نص قديم
   بيقول إن «مرصد» بدون حسابات. يوم نزول الواجهة: تتشال أو تتحوّل لتحويل (redirect) على
-  https://elsayedabosama1-cmyk.github.io/policies/mirsad.html — ممنوع تفضل نسختين مختلفتين
+  https://elsayed-app-support.github.io/policies/mirsad.html — ممنوع تفضل نسختين مختلفتين
   من نفس السياسة.
 - دومين `policies` مافيهوش صفحة شروط استخدام لحد الآن؛ زر «شروط الاستخدام» في صفحة الحذف
   بيوصل على فهرس `policies/` مؤقتًا. لما تتعمل صفحة شروط، يتغيّر اللينك ليها.
