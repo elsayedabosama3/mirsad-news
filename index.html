@@ -361,7 +361,7 @@ function renderCat(){
  const BR=S.brand&&brOf(S.brand),t=BR?BR.name:S.cat==='الكل'?lbl('all'):S.cat==='محفوظ'?lbl('saved'):lbl('c:'+S.cat);
  const feed=BR&&!S.q?brandFeed(BR):(l.length?l.map(card).join(''):'');
  const thin=!BR&&!S.q&&l.length<3;
- $('#v').innerHTML=`<div class="bar"><button onclick="toHome()">رجوع</button><b style="flex:1;align-self:center">${esc(t)}</b></div>${BR?`${brandCover(BR)?`<div class="brcover" style="aspect-ratio:1640/624;height:auto;background-image:url(${imgU(brandCover(BR))});background-size:cover;background-position:center"></div>`:''}${BR.fb&&safeU(BR.fb)?`<a class="pb" style="display:block;text-align:center;text-decoration:none;margin:8px 0" href="${esc(BR.fb)}" target="_blank" rel="noopener">فتح صفحة ${esc(BR.name)} على فيسبوك</a>`:''}${BR.desc?`<p class="mut">${esc(BR.desc)}</p>`:''}`:''}${authed()?`<button class="pb" style="display:block;width:100%;margin:8px 0" onclick="newIn()">+ خبر جديد${BR?' لـ '+esc(BR.name):S.cat!=='الكل'&&S.cat!=='محفوظ'?' في «'+esc(t)+'»':''}</button>`:''}${!BR&&GOVC.includes(S.cat)?`<select class="gsel" onchange="S.gov=this.value;render()"><option value="">كل المحافظات</option>${GOVS.map(g=>`<option ${g===S.gov?'selected':''}>${g}</option>`).join('')}</select>`:''}`+(S.q?`<p class="mut">نتائج البحث عن "${esc(S.q)}" <button class="ob" onclick="S.q='';render()">مسح</button></p>`:'')+(feed?`<div class="catlist">${feed}</div>`:'')+(thin?`<div class="catEmpty"><p class="mut" style="margin:8px 0 10px">لسه مفيش أخبار جديدة في «${esc(t)}». تحت أسعار الذهب ومؤشرات البورصة وآخر الأخبار.</p>${goldStrip()}${egxStrip()}<h4 class="sech">آخر الأخبار</h4><div class="mr">${pub().slice(0,6).map(n=>`<div class="lrow2" onclick="openN('${n.id}')">${th(n)}<div><b>${titleHTML(n.t)}</b><small>${ago(n.at)}</small></div></div>`).join('')}</div></div>`:(feed?'':`<p class="empty">لا توجد أخبار هنا بعد.${BR?'<br><small>الأخبار بتظهر هنا لما تتنشر وتتحدد العلامة دي في الخبر.</small>':''}</p>`))}
+ $('#v').innerHTML=`<div class="bar"><button onclick="toHome()">رجوع</button><b style="flex:1;align-self:center">${esc(t)}</b></div>${BR?`${brandCover(BR)?`<div class="brcover" style="aspect-ratio:1640/624;height:auto;background-image:url(${imgU(brandCover(BR))});background-size:cover;background-position:center"></div>`:''}${BR.fb&&safeU(BR.fb)?`<a class="pb" style="display:block;text-align:center;text-decoration:none;margin:8px 0" href="${esc(BR.fb)}" target="_blank" rel="noopener">فتح صفحة ${esc(BR.name)} على فيسبوك</a>`:''}${BR.desc?`<p class="mut">${esc(BR.desc)}</p>`:''}`:''}${S.cat==='أسعار الذهب'?goldPanel():''}${authed()?`<button class="pb" style="display:block;width:100%;margin:8px 0" onclick="newIn()">+ خبر جديد${BR?' لـ '+esc(BR.name):S.cat!=='الكل'&&S.cat!=='محفوظ'?' في «'+esc(t)+'»':''}</button>`:''}${!BR&&GOVC.includes(S.cat)?`<select class="gsel" onchange="S.gov=this.value;render()"><option value="">كل المحافظات</option>${GOVS.map(g=>`<option ${g===S.gov?'selected':''}>${g}</option>`).join('')}</select>`:''}`+(S.q?`<p class="mut">نتائج البحث عن "${esc(S.q)}" <button class="ob" onclick="S.q='';render()">مسح</button></p>`:'')+((feed&&S.cat==='أسعار الذهب')?`<h4 class="sech">أخبار من مصادر خارجية عن الذهب</h4>`:'')+(feed?`<div class="catlist">${feed}</div>`:'')+(thin?`<div class="catEmpty"><p class="mut" style="margin:8px 0 10px">لسه مفيش أخبار جديدة في «${esc(t)}». تحت أسعار الذهب ومؤشرات البورصة وآخر الأخبار.</p>${goldStrip()}${egxStrip()}<h4 class="sech">آخر الأخبار</h4><div class="mr">${pub().slice(0,6).map(n=>`<div class="lrow2" onclick="openN('${n.id}')">${th(n)}<div><b>${titleHTML(n.t)}</b><small>${ago(n.at)}</small></div></div>`).join('')}</div></div>`:(feed?'':`<p class="empty">لا توجد أخبار هنا بعد.${BR?'<br><small>الأخبار بتظهر هنا لما تتنشر وتتحدد العلامة دي في الخبر.</small>':''}</p>`))}
 function fileCard(x){const u=RAW+x.url,nw=x.ts>SINCE?'<span class="newchip">جديد</span>':'';return x.kind==='img'?`<div class="card" onclick="viewImg('${x.id}')"><div class="im" style="background-image:url(${u})"></div><div class="cb"><b>${titleHTML(x.title)}</b>${nw}</div></div>`:`<a class="row filea" href="${u}">${icon('file')}<b>${titleHTML(x.title)}</b>${nw}</a>`}
 function viewImg(id){const f=curF(),x=(f.files||[]).find(y=>y.id===id);if(x)sheet(`<div class="art"><div class="bar"><button onclick="closeSheet()">رجوع</button></div><h3>${titleHTML(x.title)}</h3><img class="thumb" src="${RAW+x.url}" alt=""></div>`)}
 function renderFol(){const f=curF();if(!f){S.view='home';return renderHome()}
@@ -621,6 +621,18 @@ function egxStrip(){if(!EGX){try{EGX=JSON.parse(localStorage.getItem('rmEGX')||'
 /* سطر أسعار الذهب المحلي: بيقرا data/gold.json اللي بيكتبه scripts/gold.py */
 let GOLD=null;
 async function goldLoad(){try{const r=await fetch(RAW+'data/gold.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.details)return;if(JSON.stringify(j)===JSON.stringify(GOLD))return;GOLD=j;try{localStorage.setItem('rmGOLD',JSON.stringify(j))}catch(e){}if(!S.admin&&!$('#sh').className)render()}catch(e){}}
+function goldPanel(){
+ const d=GOLD;if(!d)return`<div class="bx"><h4 class="sech">أسعار مرصد الذهب</h4><p class="mut">الأسعار بتتحمّل… <button class="ob" onclick="goldLoad()">تحديث</button></p></div>`;
+ const money=n=>Number(n).toLocaleString('en-US');
+ const dt=x=>{try{return new Date(x).toLocaleString('ar-EG',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}catch(e){return String(x||'')}};
+ const conf=d.confirmed===true?`<span class="gconf ok">مؤكد${d.confirmed_by?' · '+esc(String(d.confirmed_by)):''}</span>`:`<span class="gconf bad">غير مؤكد${d.unconfirmed_reason?' · '+esc(String(d.unconfirmed_reason)):''}</span>`;
+ const kar=[['24','عيار 24'],['21','عيار 21'],['18','عيار 18']].filter(k=>d.details&&d.details[k[0]]&&d.details[k[0]].sell!=null)
+  .map(k=>`<div class="gdc"><small>${k[1]}</small><b dir="ltr">${money(d.details[k[0]].sell)}</b><small>جنيه/جرام</small></div>`).join('');
+ const pound=d.pound&&d.pound.sell!=null?`<div class="gdc"><small>الجنيه الذهب</small><b dir="ltr">${money(d.pound.sell)}</b><small>جنيه</small></div>`:'';
+ const ounce=d.ounceUsd!=null?`<div class="gdc"><small>الأونصة</small><b dir="ltr">$${money(d.ounceUsd)}</b><small>دولار</small></div>`:'';
+ const usd=d.usdGoldDollar!=null?`<div class="gdc"><small>الدولار</small><b dir="ltr">${money(d.usdGoldDollar)}</b><small>جنيه</small></div>`:'';
+ const srcs=(d.sources||[]).map(x=>typeof x==='string'?x:(x&&(x.name||x.label))||'').filter(Boolean).join(' · ')||'جولد بيليون · جراماتي';
+ return `<div class="bx goldpanel"><h4 class="sech">أسعار مرصد الذهب</h4><div class="gpmeta"><small>آخر قراءة: ${dt(d.updatedAt)}</small>${conf}</div><div class="gdcs">${kar}${pound}${ounce}${usd}</div><div class="gpmeta"><small>المصادر: ${esc(srcs)}</small></div></div>`}
 function goldStrip(){if(!GOLD){try{GOLD=JSON.parse(localStorage.getItem('rmGOLD')||'null')}catch(e){}}const d=GOLD;if(!d||!d.details)return'';
  const ks=['24','22','21','18','14'].filter(k=>{const x=d.details[k];return x&&x.sell!=null});
  if(!ks.length)return'';
@@ -860,6 +872,14 @@ html.forcemob,html.forcemob body{max-width:100%;overflow-x:hidden}
  .home-actions b{font-size:.76rem}
  .egxc b{font-size:.95rem}
 }
+
+.goldpanel{border-top:3px solid var(--gold)}
+.gpmeta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:4px 2px 8px;color:var(--mut)}
+.gconf{font-weight:700;font-size:.78rem;padding:2px 8px;border-radius:20px}
+.gconf.ok{background:#0a8f4d18;color:#0a8f4d}.gconf.bad{background:#c8102e14;color:#c8102e}
+.gdcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.gdcs .gdc{margin:0}
+@media(min-width:700px){.gdcs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <script>(function(){try{
 var sw=Math.min(screen.width||0,screen.height||0),iw=window.innerWidth||0;
