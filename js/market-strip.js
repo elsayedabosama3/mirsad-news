@@ -38,13 +38,13 @@
     if (!pg) return;
     var by = {};
     D.latest.forEach(function (r) { by[r.instrument_id] = r; });
-    var k24 = by['GOLD24K-EGP'], k21 = by['GOLD21K-EGP'], usd = by['USD-EGP'], lb = by['GOLDPOUND-EGP'];
+    var usd = by['USD-EGP'];
     // حارس الطزاجة: قراءة أقدم من ساعتين مبتتعرضش في الشريط كأنها سعر لحظي
-    var staleGold = FORCED_STALE || !k24 || stale(k24);
-    if (staleGold) {
-      var st = k24 ? when(k24.observed_at) : '';
+    var staleUsd = FORCED_STALE || !usd || stale(usd);
+    if (staleUsd) {
+      var st = usd ? when(usd.observed_at) : '';
       var sn = '<small class="mkn" style="color:#b3261e">قديم — آخر قراءة ' + (st || '—') +
-        ' · الأرقام مش لحظية · <a href="' + PAGE + '" style="color:inherit;text-decoration:underline">السوق والعملات</a></small>';
+        ' · الدولار مش لحظي · <a href="' + PAGE + '" style="color:inherit;text-decoration:underline">السوق والعملات</a></small>';
       var sold = document.getElementById('mxStrip');
       if (sold) { if (sold.getAttribute('data-sig') !== sn) { sold.innerHTML = sn; sold.setAttribute('data-sig', sn); } return; }
       var sw = document.createElement('div');
@@ -53,14 +53,12 @@
       pg.parentNode.insertBefore(sw, pg);
       return;
     }
-    var html = card('الدهب عيار ٢٤', k24 && k24.value, 'جنيه/جرام', 0, '') +
-               card('الدهب عيار ٢١', k21 && k21.value, 'جنيه/جرام', 0, (k21 && k21.reliability === 'quoted') ? '' : 'محسوبة من ٢٤') +
-               card('الدولار', usd && usd.value, 'جنيه', 2, '') +
-               card('الجنيه الذهب', lb && lb.value, 'جنيه', 0, '٨ جم × ٢١');
+    // الذهب ليه قسمه المفصّل تحت (بمصادره وآخر قراءة)، فالشريط هنا للدولار بس عشان مفيش تكرار
+    var html = card('الدولار', usd && usd.value, 'جنيه', 2, '');
     if (!html) return;
-    var t = k24 ? when(k24.observed_at) : '';
+    var t = usd ? when(usd.observed_at) : '';
     var inner = html +
-      '<small class="mkn">من منصة مِرصد' + (t ? ' · قراءة عيار ٢٤ ' + t : '') +
+      '<small class="mkn">من منصة مِرصد' + (t ? ' · قراءة الدولار ' + t : '') +
       ' · <a href="' + PAGE + '" style="color:inherit;text-decoration:underline">السوق والعملات</a></small>';
     var old = document.getElementById('mxStrip');
     if (old) {
