@@ -775,7 +775,7 @@ function openCommunityRoom(id){const r=COMM.rooms.find(x=>x.id===id);if(!r)retur
 function sendCommunityMessage(id){const r=COMM.rooms.find(x=>x.id===id),t=document.getElementById('cmRoomMessage').value.trim();if(!r||!t)return toast('اكتب المشاركة');r.messages.push({name:document.getElementById('cmRoomName').value.trim()||'مشارك',text:t,time:new Date().toLocaleString('ar-EG')});saveCommunity();openCommunityRoom(id)}
 
 loadCommunity();
-</script><script src="js/market-strip.js?v=2" defer></script><style>
+</script><script src="js/market-strip.js?v=3" defer></script><style>
 /* ===== responsive hardening: phones and narrow webviews ===== */
 img,svg,video,iframe,canvas{max-width:100%}
 .wmk,.wmk>div{min-width:0}
@@ -833,4 +833,4 @@ for(var i=0;i<st.length;i++){var s=st[i].textContent;for(var j=0;j<pairs.length;
 document.documentElement.style.zoom=z;
 document.documentElement.classList.add('forcemob');
 }catch(e){}})()</script>
-<script src="js/account.js?v=2" defer></script></body></html>
+<script src="js/account.js?v=3" defer></script></body></html>
