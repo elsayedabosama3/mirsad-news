@@ -314,7 +314,7 @@ function paintHero(){const e=$('#hs');if(!e){clearInterval(HT);return}const l=he
 function resetHT(){clearInterval(HT);HT=setInterval(()=>{HI++;paintHero()},6000)}
 function heroP(){const l=heroSlides();if(!l.length)return`<div class="lead leadE"><div class="leadT"><h2>مِرصد .. نرصد الحدث وننقل الحقيقة</h2><small>أول ما تتنشر أخبار هتظهر هنا</small></div></div>`;
  return`<div class="lead" id="hs"><div class="leadT" id="hsT"></div><div class="dots" id="hsD"></div></div>`}
-const th=n=>n.img?`<img src="${imgU(n.img)}" alt="" loading="lazy" onerror="this.outerHTML='<i class=&quot;nth src&quot;>'+esc(this.dataset.s||'')+'</i>'" data-s="${esc(n.src||'')}">`:`<i class="nth${n.src?' src':''}">${esc(n.src||'')}</i>`;
+const th=n=>n.img?`<img src="${imgU(n.img)}" alt="" loading="lazy" onerror="this.remove()">`:'';
 function boxH(cls,t,ic){return`<div class="bh ${cls}"><span>${esc(t)}</span>${ic||''}</div>`}
 function mostP(){const l=pub().slice(1,6);if(!l.length)return'';return`<section class="bx" style="grid-area:most">${boxH('nv','الأبرز')}<div class="mr">${l.map((n,k)=>`<div class="lrow2" onclick="openN('${n.id}')"><i class="no">${k+1}</i>${th(n)}<b>${titleHTML(n.t)}</b></div>`).join('')}</div></section>`}
 function secL(){return`<section class="bx side" style="grid-area:sec">${boxH('nv','أقسام الموقع')}<div class="sl">${[['news',lbl('all'),"openCat('الكل')"]].concat(navList().map(c=>[CI[c]||'news',lbl('c:'+c),`openCat('${c}')`])).slice(0,11).map(x=>`<button onclick="${x[2]}">${icon(x[0])}<span>${esc(x[1])}</span></button>`).join('')}</div></section>`}
@@ -351,7 +351,7 @@ function renderOwn(){
 function viewOwn(id){const x=ownItems().find(y=>y.id===id);if(!x)return;sheet(`<div class="art"><div class="bar"><button onclick="closeSheet()">رجوع</button>${x.url?`<button onclick="window.open('${fbUrl(x.url)}','_blank','noopener')">فتح على فيسبوك</button>`:''}</div><h3>${titleHTML(x.title)}</h3><p class="mut">${esc(x.pn)}${x.at?' · '+ago(x.at):''}</p>${x.img?`<img class="thumb" src="${esc(ownSrc(x.img))}" alt="">`:''}${x.video&&/^https?:/.test(x.video)?`<video controls playsinline style="width:100%;border-radius:12px" src="${esc(x.video)}"></video>`:''}${x.text?`<p>${esc(x.text).replace(/\n/g,'<br>')}</p>`:''}${x.src?`<p class="mut">نقلا عن: ${esc(x.src)}</p>`:''}</div>`)}
 function renderHome(){
  if(S.view==='vid')return renderVid();if(S.view==='own')return renderOwn();if(S.view==='cat')return renderCat();if(S.view==='fol')return renderFol();
- $('#v').innerHTML=`<section class="home-intro"><div><span class="home-kicker">مِرصد الإخباري</span><h2>المشهد الإخباري</h2><p>نرصد الحدث.. وننقل الحقيقة</p></div><span class="home-live"><i></i> متابعة مستمرة</span></section><div class="home-actions"><button onclick="openCat('الكل')"><span class="ha-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg></span><b>كل الأخبار</b></button><button onclick="openCat('محفوظ')"><span class="ha-icon"><svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg></span><b>المحفوظات</b></button><button onclick="openVid()"><span class="ha-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/></svg></span><b>مرصد الاقتصادية</b></button><button onclick="openOwn()"><span class="ha-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></span><b>خاص لمرصد</b></button></div><div class="pg">${heroP()}${egxStrip()}${goldStrip()}${latP()}${vidP()}${stripP()}${mostP()}${secL()}</div>${brandStrip()}${catBlocks()}${brandScreens()}${(X.market||[]).length?marketStrip():''}${welP()}${socF()}`;
+ $('#v').innerHTML=`<section class="home-intro"><div><span class="home-kicker">مِرصد الإخباري</span><h2>المشهد الإخباري</h2><p>نرصد الحدث.. وننقل الحقيقة</p></div><span class="home-live"><i></i> متابعة مستمرة</span></section><div class="home-actions"><button onclick="openCat('الكل')"><span class="ha-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg></span><b>كل الأخبار</b></button><button onclick="openCat('محفوظ')"><span class="ha-icon"><svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg></span><b>المحفوظات</b></button><button onclick="openVid()"><span class="ha-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/></svg></span><b>مرصد الاقتصادية</b></button><button onclick="openOwn()"><span class="ha-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></span><b>خاص لمرصد</b></button></div>${brandStrip()}<div class="pg">${heroP()}${egxStrip()}${goldStrip()}${latP()}${vidP()}${stripP()}${mostP()}${secL()}</div>${catBlocks()}${brandScreens()}${(X.market||[]).length?marketStrip():''}${welP()}${socF()}`;
  if(heroSlides().length){paintHero();resetHT()}else clearInterval(HT)}
 function renderCat(){
  let l=pub();if(S.cat==='محفوظ')l=l.filter(n=>D.saved.includes(n.id));else if(S.cat!=='الكل')l=l.filter(n=>n.cat===S.cat);
@@ -822,6 +822,41 @@ img,svg,video,iframe,canvas{max-width:100%}
  .wmk svg{width:40px;height:40px}
 }
 html.forcemob,html.forcemob body{max-width:100%;overflow-x:hidden}
+
+/* ===== إصلاحات العرض (390px): ممنوع كسر كلمة أو رقم، وممنوع فراغ ===== */
+.bnr{flex-wrap:nowrap}
+.bbs{flex-wrap:nowrap}
+.home-actions b,.cstrip button span,.brchip span,.egxc b,.egxc small,.mk b,.mk small,.bsi span,.bsl span,.gdc,.tile strong,.lrow2 b,.no{white-space:nowrap;overflow-wrap:normal;word-break:keep-all;hyphens:none}
+.home-actions b,.cstrip button span{text-overflow:ellipsis;overflow:hidden;display:block;max-width:100%}
+.mkt{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.mkt .mkn{grid-column:1/-1}
+.lrow2 img{flex:none}
+@media (max-width:760px){
+ .bnr{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;min-height:56px}
+ .wmk{gap:7px}.wmk b{font-size:1.85rem;line-height:1}.wmk svg{width:32px;height:32px}
+ .bbs{gap:5px;justify-content:flex-start;align-items:center}
+ .bbs .bb{width:33px;height:33px}
+ .bbs .bb svg{width:16px;height:16px}
+ .acct-btn{padding:5px 8px;gap:4px}
+ .acct-btn span[style]{font-size:11px!important}
+ .home-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .home-actions button{min-height:60px;padding:8px 6px}
+ .home-actions b{font-size:.82rem}
+ .cstrip{grid-template-columns:repeat(3,1fr);padding:6px 0}
+ .cstrip button{font-size:.74rem;padding:4px 2px;gap:3px}
+ .cstrip button span{font-size:.74rem}
+ .cstrip svg{width:24px;height:24px}
+ .egxbar{gap:8px}
+ .egxc{min-width:0;flex:1 1 0;padding:6px 8px}
+ .egxc b{font-size:1.02rem}
+ .brstrip{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible;padding:4px 0 8px}
+ .brchip{width:100%;min-height:44px;border-radius:12px;padding:4px 10px 4px 5px}
+}
+@media (max-width:380px){
+ .wmk b{font-size:1.7rem}
+ .home-actions b{font-size:.76rem}
+ .egxc b{font-size:.95rem}
+}
 </style>
 <script>(function(){try{
 var sw=Math.min(screen.width||0,screen.height||0),iw=window.innerWidth||0;
