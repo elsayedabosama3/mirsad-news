@@ -132,7 +132,7 @@ jobs:
           AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
           test -x "$AAPT"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='org.mirsad.app' versionCode='15' versionName='2.2.0'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='org.mirsad.app' versionCode='16' versionName='2.2.0'"
           SHA256="$(sha256sum "$APK" | awk '{print $1}')"
           echo "Verified release APK SHA-256: $SHA256"
           echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
@@ -175,7 +175,7 @@ jobs:
           retention-days: 3
 
   publish-release:
-    name: Publish verified Mirsad Android 2.2.0
+    name: Publish verified Mirsad Android 2.2.0 build 16
     if: github.event_name == 'push' && contains(github.event.head_commit.message, '[publish-mirsad-2.2.0]')
     needs: android-quality
     runs-on: ubuntu-latest
@@ -193,20 +193,20 @@ jobs:
           set -euo pipefail
           APK="$(find release-assets -type f -name app-release.apk -print -quit)"
           test -n "$APK"
-          cp "$APK" release-assets/mirsad-2.2.0-15.apk
-          test -s release-assets/mirsad-2.2.0-15.apk
+          cp "$APK" release-assets/mirsad-2.2.0-16.apk
+          test -s release-assets/mirsad-2.2.0-16.apk
 
       - name: Create GitHub release
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65  # v2
         with:
-          tag_name: mirsad-v2.2.0-build15
+          tag_name: mirsad-v2.2.0-build16
           name: مِرصد 2.2.0
           body: |
             إصدار Android: 2.2.0
-            Version code: 15
+            Version code: 16
             SHA-256: ${{ needs.android-quality.outputs.apk_sha256 }}
             تم التحقق من توقيع APK ومطابقته للشهادة الأصلية في بوابة البناء.
-          files: release-assets/mirsad-2.2.0-15.apk
+          files: release-assets/mirsad-2.2.0-16.apk
           fail_on_unmatched_files: true
           make_latest: true
         env:

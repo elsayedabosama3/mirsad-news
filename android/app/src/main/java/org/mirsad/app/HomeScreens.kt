@@ -125,10 +125,9 @@ fun HomeScreen(vm: AppVm, push: (Dest) -> Unit) {
     val egyptianCategories = setOf("أخبار مصر", "محافظة الغربية", "المحلة الكبرى", "المحليات", "سياسة وبرلمان", "اقتصاد وأعمال", "حوادث وقضايا", "صحة", "تعليم", "رياضة")
     val egyptianItems = items.filter { it.cat in egyptianCategories }.sortedByDescending { it.at }
     val homeItems = egyptianItems + items.filterNot { it.cat in egyptianCategories }
+    // بلوك «مميز» بيتعرض بس لو فيه خبر مميز بصورته — مفيش بلوك فاضي ولا صورة بديلة.
     val featured = egyptianItems.firstOrNull { it.img.isNotEmpty() }
-        ?: egyptianItems.firstOrNull()
         ?: homeItems.firstOrNull { it.img.isNotEmpty() }
-        ?: homeItems.firstOrNull()
     val kws = Stats.keywords(items, 12)
     val coverage = Stats.topCoverage(items)
     val maxCov = coverage.maxOfOrNull { it.second } ?: 0

@@ -675,7 +675,7 @@ def fetch_image(n):
 
 # السقوف الطبيعية (رجعت بعد ما التغطية وصلت ١٥.٤٪ بدون صورة — الباقي صفحات
 # مفيهاش صورة أصلًا، فالسقف الأعلى مش هيزود حاجة).
-IMAGE_CAP = 60
+IMAGE_CAP = int(os.environ.get('IMAGE_CAP', '60'))
 IMAGE_LOCALISE_CAP = int(os.environ.get('IMAGE_LOCALISE_CAP', '120'))
 LEAD_CAP = 30
 # فك روابط جوجل بيتبعت لجوجل، وله سقف في كل تشغيل عشان ما نضربش 429.
@@ -683,7 +683,7 @@ GOOGLE_RESOLVE_CAP = 40
 LEAD_GOOGLE_CAP = 20
 # محاولة تانية واحدة بالاستخراج الموسّع (image_src / أول <img> كبير) للأخبار
 # اللي اتجرّبت قبل كده ومجابتش صورة — مرة واحدة بس، بعدها مفيش إعادة.
-IMG_RETRY_CAP = 130
+IMG_RETRY_CAP = int(os.environ.get('IMG_RETRY_CAP', '130'))
 _direct, _google, _retry = [], [], []
 for n in nlist:
     # الأخبار المنشورة كمان: الشرط كان على عناصر المراجعة بس، فـ٨١٪ من المنشور

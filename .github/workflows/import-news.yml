@@ -10,6 +10,14 @@ on:
         description: 'كام صورة قديمة تتخزن عندنا في التشغيل ده (افتراضي ١٢٠)'
         required: false
         default: '120'
+      image_cap:
+        description: 'كام خبر جديد نحاول نجيب له صورة في التشغيل ده (افتراضي ٦٠)'
+        required: false
+        default: '60'
+      retry_cap:
+        description: 'كام خبر اتجرّب قبل كده نعيد المحاولة له (افتراضي ١٣٠)'
+        required: false
+        default: '130'
 permissions:
   contents: write
   # عشان نقدر نطلق الـworkflows التانية من هنا (dispatch) بالتوكن المدمج
@@ -57,7 +65,10 @@ jobs:
           git config user.email "mirsad-bot@users.noreply.github.com"
           for i in 1 2 3 4; do
             git fetch -q origin main && git reset -q --hard origin/main
-            IMAGE_LOCALISE_CAP="${{ github.event.inputs.localise_cap || '120' }}" python3 scripts/import_rss.py
+            IMAGE_LOCALISE_CAP="${{ github.event.inputs.localise_cap || '120' }}" \
+            IMAGE_CAP="${{ github.event.inputs.image_cap || '60' }}" \
+            IMG_RETRY_CAP="${{ github.event.inputs.retry_cap || '130' }}" \
+            python3 scripts/import_rss.py
             # المسودات بتخرج من الملف العام قبل التوليد والـcommit
             python3 scripts/split_drafts.py
             python3 scripts/gen_pages.py
