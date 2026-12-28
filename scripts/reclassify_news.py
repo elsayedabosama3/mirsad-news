@@ -10,6 +10,7 @@ import re
 import sys
 
 GOLD_WORDS = ('ذهب', 'عيار', 'جرام', 'جرامات', 'الجنيه الذهب', 'مصنعية', 'الأونصة', 'الاونصة', 'أونصة', 'اونصة')
+GOLD_STRONG = ('عيار', 'الجنيه الذهب', 'مصنعية', 'الأونصة', 'الاونصة', 'أونصة', 'اونصة')
 GOLD_EXCLUDE = ('البورصة', 'الأسهم', 'الاسهم', 'مؤشر', 'المؤشر', 'سهم ')
 MAHALLA_WORDS = ('المحلة الكبرى', 'المحلة', 'غزل المحلة', 'الغربية', 'طنطا')
 ACCIDENT_WORDS = ('حبس', 'جريمة', 'قتل', 'ضبط', 'نيابة', 'محكمة', 'مقتل', 'حريق', 'إصابة', 'اصابة')
@@ -22,21 +23,86 @@ def _norm(t):
     return t
 
 
+_AR = r'\u0621-\u064a'
+
+
+def _has(text, words):
+    """مطابقة كلمة كاملة: «عيار» مش جوه «معيار»."""
+    if not text:
+        return False
+    for w in words:
+        if re.search(r'(?<![' + _AR + r'])(?:ال)?' + re.escape(w) + r'(?![' + _AR + r'])', text):
+            return True
+    return False
+
+
+def _count(text, words):
+    n = 0
+    for w in words:
+        if re.search(r'(?<![' + _AR + r'])(?:ال)?' + re.escape(w) + r'(?![' + _AR + r'])', text):
+            n += 1
+    return n
+
+
 def cat_for(item):
-    """يرجّع التصنيف الصح حسب النص، أو None لو مفيش قاعدة تنطبق."""
+    """التصنيف: العنوان أولًا، ونص الخبر بشرط كلمتين أو كلمة ذهب قوية.
+
+    «ذهب» في العربي فعل كمان («ذهب إلى»)، فمطابقة كلمة واحدة في النص بتجيب أخبار غلط.
+    """
     cat = item.get('cat') or ''
     if cat == 'ريل':
         return None
-    text = _norm(' '.join([str(item.get('t') or ''), str(item.get('b') or ''), str(item.get('kw') or '')]))
-    low = text
-    has_gold = any(w in low for w in GOLD_WORDS)
-    if has_gold and not any(w in low for w in GOLD_EXCLUDE):
-        return 'أسعار الذهب'
-    if any(w in low for w in MAHALLA_WORDS):
+    title = _norm(item.get('t'))
+    body = _norm(' '.join([str(item.get('b') or ''), str(item.get('kw') or '')]))
+    both = title + ' ' + body
+    no_market = not _has(both, GOLD_EXCLUDE)
+    if no_market:
+        if _has(title, GOLD_WORDS):
+            return 'أسعار الذهب'
+        if _has(body, GOLD_STRONG):
+            return 'أسعار الذهب'
+        if _count(body, GOLD_WORDS) >= 2:
+            return 'أسعار الذهب'
+    if _has(title, MAHALLA_WORDS):
         return 'المحلة الكبرى'
-    if any(w in low for w in ACCIDENT_WORDS) and any(w in low for w in LOCAL_WORDS):
+    if _has(both, ACCIDENT_WORDS) and _has(both, LOCAL_WORDS):
         return 'حوادث وقضايا'
     return None
+
+
+
+def fallback_for(item, old_cat):
+    """لو الخبر كان في قسم والتصنيف الجديد مابقاش ينطبق عليه: رجّعه لقسم معقول."""
+    t = _norm(' '.join([str(item.get('t') or ''), str(item.get('b') or '')]))
+    if old_cat == 'أسعار الذهب':
+        if any(w in t for w in ('نقاب', 'قانون', 'النواب', 'برلمان', 'وزير', 'حكومة')):
+            return 'سياسة وبرلمان'
+        if any(w in t for w in ('المغرب', 'الجزائر', 'تونس', 'ليبيا', 'السعودية', 'أمريكا', 'الولايات', 'إسرائيل', 'غزة', 'سوريا', 'العراق', 'اليمن', 'السودان', 'تركيا', 'إيران', 'روسيا', 'أوكرانيا', 'الصين', 'أوروبا')):
+            return 'أخبار عالمية'
+        return 'اقتصاد وأعمال'
+    if old_cat == 'المحلة الكبرى':
+        return 'أخبار مصر'
+    if old_cat == 'حوادث وقضايا':
+        return 'أخبار مصر'
+    return None
+
+
+def dedupe_images(items):
+    """صورة واحدة مش تتكرر على أكتر من خبر: أول خبر بياخدها، والباقي من غير صورة."""
+    seen = set()
+    cleared = 0
+    for it in items:
+        key = it.get('imgLocal') or it.get('img') or ''
+        if not key:
+            continue
+        if key in seen:
+            it['img'] = ''
+            it['imgLocal'] = ''
+            it['imgs'] = []
+            cleared += 1
+        else:
+            seen.add(key)
+    return cleared
 
 
 def main(path):
@@ -44,13 +110,18 @@ def main(path):
     items = data.get('news') or []
     moved = {}
     for it in items:
+        old_cat = it.get('cat') or '?'
         new = cat_for(it)
-        if new and new != it.get('cat'):
-            moved[(it.get('cat') or '?', new)] = moved.get((it.get('cat') or '?', new), 0) + 1
+        if not new and old_cat in ('أسعار الذهب', 'المحلة الكبرى', 'حوادث وقضايا'):
+            new = fallback_for(it, old_cat)
+        if new and new != old_cat:
+            moved[(old_cat, new)] = moved.get((old_cat, new), 0) + 1
             it['cat'] = new
-    if moved:
+    cleared = dedupe_images(items)
+    if moved or cleared:
         data['version'] = int(data.get('version', 0)) + 1
         json.dump(data, open(path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('images cleared (duplicates):', cleared)
     counts = {}
     for it in items:
         c = it.get('cat') or '?'

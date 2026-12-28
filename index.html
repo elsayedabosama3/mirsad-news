@@ -625,7 +625,7 @@ function goldPanel(){
  const d=GOLD;if(!d)return`<div class="bx"><h4 class="sech">أسعار مرصد الذهب</h4><p class="mut">الأسعار بتتحمّل… <button class="ob" onclick="goldLoad()">تحديث</button></p></div>`;
  const money=n=>Number(n).toLocaleString('en-US');
  const dt=x=>{try{return new Date(x).toLocaleString('ar-EG',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}catch(e){return String(x||'')}};
- const conf=d.confirmed===true?`<span class="gconf ok">مؤكد${d.confirmed_by?' · '+esc(String(d.confirmed_by)):''}</span>`:`<span class="gconf bad">غير مؤكد${d.unconfirmed_reason?' · '+esc(String(d.unconfirmed_reason)):''}</span>`;
+ const conf=d.confirmed===true?`<span class="gconf ok">مؤكد من مصدرين</span>`:`<span class="gconf bad">مصدر واحد — السعر مش مؤكد</span>`;
  const kar=[['24','عيار 24'],['21','عيار 21'],['18','عيار 18']].filter(k=>d.details&&d.details[k[0]]&&d.details[k[0]].sell!=null)
   .map(k=>`<div class="gdc"><small>${k[1]}</small><b dir="ltr">${money(d.details[k[0]].sell)}</b><small>جنيه/جرام</small></div>`).join('');
  const pound=d.pound&&d.pound.sell!=null?`<div class="gdc"><small>الجنيه الذهب</small><b dir="ltr">${money(d.pound.sell)}</b><small>جنيه</small></div>`:'';
@@ -633,7 +633,7 @@ function goldPanel(){
  const usd=d.usdGoldDollar!=null?`<div class="gdc"><small>الدولار</small><b dir="ltr">${money(d.usdGoldDollar)}</b><small>جنيه</small></div>`:'';
  const _src=(v)=>{try{if(!v)return'';if(Array.isArray(v))return v.map(x=>typeof x==='string'?x:(x&&(x.name||x.label))||'').filter(Boolean).join(' · ');if(typeof v==='object')return Object.keys(v).join(' · ');return String(v)}catch(e){return ''}};
  const srcs=(Array.isArray(d.sources)&&d.sources.length?_src(d.sources):'')||'جولد بيليون · جراماتي (تأكيد)';
- return `<div class="bx goldpanel"><h4 class="sech">أسعار مرصد الذهب</h4><div class="gpmeta"><small>آخر قراءة: ${dt(d.updatedAt)}</small>${conf}</div><div class="gdcs">${kar}${pound}${ounce}${usd}</div><div class="gpmeta"><small>المصادر: ${esc(srcs)}</small></div></div>`}
+ return `<div class="bx goldpanel"><h4 class="sech">أسعار مرصد الذهب</h4><div class="gpmeta"><small>آخر قراءة: ${dt(d.updatedAt)}</small>${conf}</div><div class="gdcs">${kar}${pound}${ounce}${usd}</div></div>`}
 function goldStrip(){if(!GOLD){try{GOLD=JSON.parse(localStorage.getItem('rmGOLD')||'null')}catch(e){}}const d=GOLD;if(!d||!d.details)return'';
  const ks=['24','22','21','18','14'].filter(k=>{const x=d.details[k];return x&&x.sell!=null});
  if(!ks.length)return'';
