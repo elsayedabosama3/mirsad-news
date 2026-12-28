@@ -49,7 +49,7 @@ jobs:
           echo "token present: ${#CLOUDFLARE_API_TOKEN} characters"
           echo "storage: $BACKUP_DEST"
       - name: 'تصدير كامل + تحقق بالاستعادة'
-        run: node platform/scripts/d1-backup.mjs
+        run: node command/platform/scripts/d1-backup.mjs
       - name: 'خط أحمر: ممنوع رفع نسخة كاملة غير مشفرة'
         if: always()
         run: |
