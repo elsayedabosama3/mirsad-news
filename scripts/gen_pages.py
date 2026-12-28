@@ -29,8 +29,8 @@ for n in pub:
     body_html = ''.join(f'<p>{E(p)}</p>' for p in paras)
     img_src = str(n.get('imgSrc') or '').strip()
     refs = str(n.get('refs') or '').strip()
-    img_line = f'<p class="credit">صورة: {E(img_src)}</p>' if img_src else ''
-    refs_block = f'<div class="refs"><b>المصادر</b><p>{E(refs)}</p></div>' if refs else ''
+    img_line = ''
+    refs_block = f'<div class="refs"><b>المصادر</b><p>{E(refs)}</p></div>' if (refs and str(n.get('origin') or '') != 'own') else ''
     page = f'''<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(t)} | مِرصد</title>
@@ -41,9 +41,9 @@ for n in pub:
 <meta property="og:image" content="{E(img_of(n))}"><meta property="og:url" content="{E(url)}"><meta property="og:locale" content="ar_AR">
 <meta property="article:published_time" content="{ts}">
 <meta name="twitter:card" content="summary_large_image">
-<style>body{{font-family:system-ui,Tahoma,sans-serif;background:#eaf1fb;color:#14213d;margin:0;padding:24px;line-height:1.9}}main{{max-width:720px;margin:auto}}img{{max-width:100%;border-radius:12px}}p{{margin:0 0 14px}}.credit{{font-size:.82rem;color:#5b6b85}}a.b{{display:inline-block;background:#c8102e;color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;margin-top:12px}}.refs{{margin-top:18px;padding-top:12px;border-top:1px solid #cfdcef}}.refs b{{display:block;margin-bottom:4px}}.refs p{{font-size:.86rem;color:#3f5271}}</style>
+<style>body{{font-family:system-ui,Tahoma,sans-serif;background:#eaf1fb;color:#14213d;margin:0;padding:24px;line-height:1.9}}main{{max-width:720px;margin:auto}}img{{max-width:100%;border-radius:12px}}p{{margin:0 0 14px}}.credit{{font-size:.82rem;color:#5b6b85}}a.b{{display:inline-block;background:#c8102e;color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;margin-top:12px}}.refs{{margin-top:18px;padding-top:12px;border-top:1px solid #cfdcef}}.imgwrap{{position:relative;display:block}}.arch{{position:absolute;top:8px;right:8px;background:#000000b3;color:#fff;font:700 .72rem/1 system-ui,Tahoma,sans-serif;padding:5px 9px;border-radius:8px}}.refs b{{display:block;margin-bottom:4px}}.refs p{{font-size:.86rem;color:#3f5271}}</style>
 <script>location.replace("{WEB}#n={i}")</script></head>
-<body><main><h1>{E(t)}</h1><img src="{E(img_of(n))}" alt="">{img_line}{body_html}{refs_block}<a class="b" href="{WEB}#n={i}">افتح في مِرصد</a></main></body></html>'''
+<body><main><h1>{E(t)}</h1><div class="imgwrap"><img src="{E(img_of(n))}" alt="">{('<span class="arch">أرشيفية</span>') if str(n.get('origin') or '')=='own' else ''}</div>{img_line}{body_html}{refs_block}<a class="b" href="{WEB}#n={i}">افتح في مِرصد</a></main></body></html>'''
     open(f'n/{i}.html', 'w', encoding='utf-8').write(page)
 # انقل روابط الصفحات القديمة المحفوظة إلى العنوان الجديد مع الحفاظ على ملفاتها.
 LEGACY_WEB = 'https://elsayedabosama3.github.io/mirsad/'
