@@ -109,12 +109,12 @@ check('GET بتوكن الاستيراد بس → 401', r.status === 401, r.stat
 
 // 11) CORS: الأصل المسموح بياخد هيدر، وغير المسموح لأ
 const pre = (origin) => worker.fetch(new Request('https://staging.example.com/api/review-queue', { method: 'OPTIONS', headers: { origin } }), env, ctx);
-r = await pre('https://elsayedabosama1-cmyk.github.io');
-check('OPTIONS من أصل مسموح → 204 + allow-origin', r.status === 204 && r.headers.get('access-control-allow-origin') === 'https://elsayedabosama1-cmyk.github.io', r.status);
+r = await pre('https://elsayedabosama3.github.io');
+check('OPTIONS من أصل مسموح → 204 + allow-origin', r.status === 204 && r.headers.get('access-control-allow-origin') === 'https://elsayedabosama3.github.io', r.status);
 r = await pre('https://evil.example');
 check('OPTIONS من أصل غريب → مفيش allow-origin', r.status === 204 && !r.headers.get('access-control-allow-origin'), r.status);
-r = await get({ origin: 'https://elsayedabosama1-cmyk.github.io', authorization: 'Bearer ' + TOKEN });
-check('GET بجلسة المالك من اللوحة بياخد allow-origin', r.headers.get('access-control-allow-origin') === 'https://elsayedabosama1-cmyk.github.io');
+r = await get({ origin: 'https://elsayedabosama3.github.io', authorization: 'Bearer ' + TOKEN });
+check('GET بجلسة المالك من اللوحة بياخد allow-origin', r.headers.get('access-control-allow-origin') === 'https://elsayedabosama3.github.io');
 
 // 12) اعتماد عنصر من الطابور
 const resolve = (headers, body, e = env) => worker.fetch(new Request('https://staging.example.com/api/review-queue/resolve', {
