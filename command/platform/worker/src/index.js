@@ -2955,7 +2955,7 @@ export default {
       // وسيرفر الاستيراد بيكمل على الكاش زي ما هو، من غير ما يفشل.
       if (path === '/api/review-queue' || path === '/api/review-queue/resolve') {
         const origin = String(request.headers.get('origin') || '');
-        const allowed = ['https://elsayedabosama1-cmyk.github.io', 'https://media-command-center.elsayedabosama1.workers.dev'];
+        const allowed = ['https://elsayedabosama3.github.io', 'https://media-command-center.elsayedabosama1.workers.dev'];
         const cors = allowed.indexOf(origin) >= 0 ? {
           'access-control-allow-origin': origin,
           'access-control-allow-headers': 'authorization, content-type, x-import-token',
