@@ -30,12 +30,12 @@ println "mirsad: release signing ${hasReleaseSigning ? 'enabled' : 'not configur
 
 android {
     namespace 'org.mirsad.app'
-    compileSdk 34
+    compileSdk 36
     defaultConfig {
         applicationId 'org.mirsad.app'
         minSdk 24
-        targetSdk 34
-        versionCode 13
+        targetSdk 36
+        versionCode 14
         versionName '2.2.0'
     }
     signingConfigs {
