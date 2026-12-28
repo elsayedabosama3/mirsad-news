@@ -20,10 +20,10 @@ function runSw() {
     self: {
       addEventListener: (t, fn) => { listeners[t] = fn; },
       skipWaiting: async () => {}, clients: { claim: async () => {} },
-      location: { origin: 'https://elsayedabosama1-cmyk.github.io' },
+      location: { origin: 'https://elsayedabosama3.github.io' },
     },
     caches: { open: async () => cache, keys: async () => [], delete: async () => {} },
-    location: { origin: 'https://elsayedabosama1-cmyk.github.io' },
+    location: { origin: 'https://elsayedabosama3.github.io' },
     URL, Request, Response, fetch: async () => new Response('ok', { status: 200 }), console,
   };
   ctx.self.location = ctx.location;
