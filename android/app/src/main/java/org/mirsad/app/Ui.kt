@@ -108,7 +108,7 @@ fun NewsCard(n: NewsItem, hero: Boolean = false, saved: Boolean = false, onClick
                         Box(Modifier.fillMaxWidth().height(imgH).background(MaterialTheme.colorScheme.surfaceVariant))
                     },
                     success = {
-                        Box(Modifier.fillMaxWidth().height(imgH)) { SubcomposeAsyncImageContent() }
+                        SubcomposeAsyncImageContent(modifier = Modifier.fillMaxWidth().height(imgH))
                     },
                     error = { }
                 )

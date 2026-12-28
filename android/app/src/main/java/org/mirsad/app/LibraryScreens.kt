@@ -130,7 +130,7 @@ fun ArticleScreen(vm: AppVm, n: NewsItem, pop: () -> Unit, push: (Dest) -> Unit)
                             Box(Modifier.fillMaxWidth().height(215.dp).background(MaterialTheme.colorScheme.surfaceVariant))
                         },
                         success = {
-                            Box(Modifier.fillMaxWidth().height(215.dp)) { SubcomposeAsyncImageContent() }
+                            SubcomposeAsyncImageContent(modifier = Modifier.fillMaxWidth().height(215.dp))
                         },
                         error = { }
                     )
