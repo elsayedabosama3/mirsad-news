@@ -398,7 +398,7 @@ class Repo(private val ctx: Context) {
 
     suspend fun checkUpdate(): Update? {
         val manifest = JSONObject(
-            Api.text("https://elsayedabosama1-cmyk.github.io/policies/latest.json")
+            Api.text("https://elsayed-app-support.github.io/policies/latest.json")
         )
         val app = manifest.optJSONObject("apps")?.optJSONObject("mirsad") ?: return null
         val version = app.optString("version").trim()
