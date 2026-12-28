@@ -617,6 +617,47 @@ def gnews_resolve(url):
 
 _resolve_failed = set()
 
+# ===== تخزين صور الأخبار عندنا =====
+# الصور كانت بتتحط كروابط للمصدر (hotlink)، فبتختفي لما المصدر يشيلها أو يمنع
+# التحميل من موقع تاني. بننزّلها هنا وبنخزّنها في photos/news، والخبر بيشاور
+# على نسختنا. الحد الأقصى ٩٠٠ ك.ب للصورة، وأي حاجة مش صورة حقيقية بتترمي.
+PHOTO_DIR = 'photos/news'
+PHOTO_MAX = 900000
+PHOTO_BASE = 'https://elsayedabosama3.github.io/mirsad-news/'
+
+
+def save_image(nid, url):
+    """نزّل صورة الخبر وخزّنها عندنا. بيرجّع المسار النسبي، أو '' لو مش صورة صالحة."""
+    if not nid or not url or not re.match(r'^https?://', url):
+        return ''
+    try:
+        req = urllib.request.Request(url, headers={
+            'User-Agent': 'Mozilla/5.0 (compatible; MirsadBot/1.0)',
+            'Accept': 'image/avif,image/webp,image/*,*/*;q=0.8'})
+        data = safe_urlopen(req, timeout=12).read(PHOTO_MAX + 1)
+    except Exception:
+        return ''
+    if not data or len(data) < 3000 or len(data) > PHOTO_MAX:
+        return ''
+    if data[:3] == b'\xff\xd8\xff':
+        ext = 'jpg'
+    elif data[:8] == b'\x89PNG\r\n\x1a\n':
+        ext = 'png'
+    elif data[:4] == b'RIFF' and data[8:12] == b'WEBP':
+        ext = 'webp'
+    else:
+        return ''
+    try:
+        os.makedirs(PHOTO_DIR, exist_ok=True)
+        rel = PHOTO_DIR + '/' + str(nid) + '.' + ext
+        if not (os.path.exists(rel) and os.path.getsize(rel) == len(data)):
+            with open(rel, 'wb') as f:
+                f.write(data)
+        return rel
+    except Exception:
+        return ''
+
+
 
 def fetch_image(n):
     u = n['srcUrl']
@@ -635,6 +676,7 @@ def fetch_image(n):
 # السقوف الطبيعية (رجعت بعد ما التغطية وصلت ١٥.٤٪ بدون صورة — الباقي صفحات
 # مفيهاش صورة أصلًا، فالسقف الأعلى مش هيزود حاجة).
 IMAGE_CAP = 60
+IMAGE_LOCALISE_CAP = int(os.environ.get('IMAGE_LOCALISE_CAP', '120'))
 LEAD_CAP = 30
 # فك روابط جوجل بيتبعت لجوجل، وله سقف في كل تشغيل عشان ما نضربش 429.
 GOOGLE_RESOLVE_CAP = 40
@@ -661,6 +703,10 @@ for n in nlist:
         _direct.append(n)
 for n in _retry:
     n['imgTry2'] = 1
+# أخبار عندها رابط صورة للمصدر بس من غير نسخة عندنا: ننزّلها ونخزّنها.
+_localise = [n for n in nlist
+             if n.get('img') and not n.get('imgLocal') and re.match(r'^https?://', n.get('img') or '')
+             and (n.get('imgFail') or 0) < 3][:IMAGE_LOCALISE_CAP]
 image_candidates = (_direct + _google)[:IMAGE_CAP] + _retry
 with ThreadPoolExecutor(max_workers=5) as pool:
     image_results = list(pool.map(fetch_image, image_candidates))
@@ -670,10 +716,25 @@ for n, u in zip(image_candidates, image_results):
         continue
     n['imgTried'] = 1
     if u:
-        n['img'] = u
-        n['imgs'] = [u]
+        rel = save_image(n.get('id'), u)
+        if rel:
+            n['img'] = PHOTO_BASE + rel
+            n['imgLocal'] = rel
+        else:
+            n['img'] = u
+        n['imgs'] = [n['img']]
         pub += 0
         filled = True
+localised = 0
+for n in _localise:
+    rel = save_image(n.get('id'), n.get('img'))
+    if rel:
+        n['img'] = PHOTO_BASE + rel
+        n['imgLocal'] = rel
+        n['imgs'] = [n['img']]
+        localised += 1
+if localised:
+    filled = True
 fetched = len(image_candidates)
 if fetched:
     NEWS['news'] = nlist
