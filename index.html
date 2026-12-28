@@ -214,7 +214,7 @@ body{padding-bottom:0!important}
 <button class="ib" aria-label="الإشعارات" onclick="topicsSheet()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16v-5a6 6 0 0 0-12 0v5l-2 2h16z"/><path d="M10 21h4"/></svg></button>
 <button class="ib" aria-label="الوضع الليلي" onclick="D.dark=!D.dark;save();render()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
 <button class="ib" aria-label="الإدارة" onclick="adm()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg></button></header>
-<div id="ins" style="display:none;background:var(--blue);color:#fff;padding:6px 12px;align-items:center;justify-content:space-between;gap:10px;font-weight:700"><span>ثبّت مِرصد على موبايلك</span><span style="display:flex;align-items:center;gap:6px;flex-shrink:0"><a id="apkBtn" href="https://github.com/elsayedabosama3/mirsad-news/releases/download/mirsad-v2.2.0-build15/mirsad-2.2.0-15.apk" style="background:#fff;color:var(--blue);border-radius:8px;padding:4px 12px;text-decoration:none;font-weight:700">حمّل التطبيق</a><button onclick="hideIns()" aria-label="إغلاق" style="border:0;background:transparent;color:#fff;font-size:18px;line-height:1;padding:0 2px">×</button></span></div>
+<div id="ins" style="display:none;background:var(--blue);color:#fff;padding:6px 12px;align-items:center;justify-content:space-between;gap:10px;font-weight:700"><span>ثبّت مِرصد على موبايلك</span><span style="display:flex;align-items:center;gap:6px;flex-shrink:0"><a id="apkBtn" href="https://github.com/elsayedabosama3/mirsad-news/releases/download/mirsad-v2.2.0-build16/mirsad-2.2.0-16.apk" style="background:#fff;color:var(--blue);border-radius:8px;padding:4px 12px;text-decoration:none;font-weight:700">حمّل التطبيق</a><button onclick="hideIns()" aria-label="إغلاق" style="border:0;background:transparent;color:#fff;font-size:18px;line-height:1;padding:0 2px">×</button></span></div>
 <nav id="tabs"></nav><div id="tk"><b id="tkl">عاجل</b><span id="tt"></span></div><main id="v"></main><footer id="ft"></footer><div id="sh"></div><div id="ts"></div>
 <script>
 const CATS0=['عاجل','محافظة الغربية','المحلة الكبرى','صحة','منوعات','مقالات','أخبار عالمية','المحليات','أخبار عربية','شؤون عربية','شؤون إسرائيلية','شؤون دولية','البورصة','أسعار الذهب','رياضة','أخبار مصر','سياسة وبرلمان','اقتصاد وأعمال','حوادث وقضايا','تعليم','تكنولوجيا','ثقافة وفن','تحقيقات وتقارير','فيديوهات'];
@@ -748,8 +748,8 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
 /* تثبيت مِرصد: التطبيق الحقيقي هو ملف APK. الموقع نفسه مقصود إنه مش قابل للتثبيت
    كتطبيق ويب (display=browser في manifest.json)، فمفيش beforeinstallprompt ومفيش PWA.
    الرابط مثبّت على إصدار بعينه مش /releases/latest، لأن آخر release ممكن يكون فيديو ريل. */
-const APK_URL='https://github.com/elsayedabosama3/mirsad-news/releases/download/mirsad-v2.2.0-build15/mirsad-2.2.0-15.apk';
-const APK_VER='2.2.0 (15)';
+const APK_URL='https://github.com/elsayedabosama3/mirsad-news/releases/download/mirsad-v2.2.0-build16/mirsad-2.2.0-16.apk';
+const APK_VER='2.2.0 (16)';
 function showIns(){const b=$('#ins');if(!b)return;const a=$('#apkBtn');if(a)a.href=APK_URL;b.style.display='flex'}
 function hideIns(){const b=$('#ins');if(b)b.style.display='none';try{localStorage.setItem('mirsad_apk_hide','1')}catch(e){}}
 /* على أندرويد البانر بيظهر لوحده — تحميل الـAPK مش محتاج أي حدث من المتصفح */
