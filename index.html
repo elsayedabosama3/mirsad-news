@@ -779,7 +779,8 @@ loadCommunity();
 /* ===== responsive hardening: phones and narrow webviews ===== */
 img,svg,video,iframe,canvas{max-width:100%}
 .wmk,.wmk>div{min-width:0}
-.wmk small{overflow-wrap:anywhere}
+.wmk small{overflow-wrap:normal;white-space:nowrap}
+@media(max-width:760px){.wmk small{display:none}.bnr{flex-wrap:wrap;row-gap:8px}}
 .bbs{flex:0 0 auto}
 #ins{flex-wrap:wrap;row-gap:8px}
 #tk{min-width:0}
