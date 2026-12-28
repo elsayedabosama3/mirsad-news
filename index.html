@@ -632,7 +632,7 @@ function goldPanel(){
  const ounce=d.ounceUsd!=null?`<div class="gdc"><small>الأونصة</small><b dir="ltr">$${money(d.ounceUsd)}</b><small>دولار</small></div>`:'';
  const usd=d.usdGoldDollar!=null?`<div class="gdc"><small>الدولار</small><b dir="ltr">${money(d.usdGoldDollar)}</b><small>جنيه</small></div>`:'';
  const _src=(v)=>{try{if(!v)return'';if(Array.isArray(v))return v.map(x=>typeof x==='string'?x:(x&&(x.name||x.label))||'').filter(Boolean).join(' · ');if(typeof v==='object')return Object.keys(v).join(' · ');return String(v)}catch(e){return ''}};
- const srcs=_src(d.sources)||_src(d.price_source)||'جولد بيليون · جراماتي';
+ const srcs=(Array.isArray(d.sources)&&d.sources.length?_src(d.sources):'')||'جولد بيليون · جراماتي (تأكيد)';
  return `<div class="bx goldpanel"><h4 class="sech">أسعار مرصد الذهب</h4><div class="gpmeta"><small>آخر قراءة: ${dt(d.updatedAt)}</small>${conf}</div><div class="gdcs">${kar}${pound}${ounce}${usd}</div><div class="gpmeta"><small>المصادر: ${esc(srcs)}</small></div></div>`}
 function goldStrip(){if(!GOLD){try{GOLD=JSON.parse(localStorage.getItem('rmGOLD')||'null')}catch(e){}}const d=GOLD;if(!d||!d.details)return'';
  const ks=['24','22','21','18','14'].filter(k=>{const x=d.details[k];return x&&x.sell!=null});
