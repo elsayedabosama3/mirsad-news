@@ -22,7 +22,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import coil.compose.AsyncImagePainter
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 
@@ -105,15 +104,13 @@ fun NewsCard(n: NewsItem, hero: Boolean = false, saved: Boolean = false, onClick
                 SubcomposeAsyncImage(
                     model = n.img, contentDescription = null, contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxWidth(),
-                    content = { state ->
-                        when (state) {
-                            is AsyncImagePainter.State.Success ->
-                                Box(Modifier.fillMaxWidth().height(imgH)) { SubcomposeAsyncImageContent() }
-                            is AsyncImagePainter.State.Loading ->
-                                Box(Modifier.fillMaxWidth().height(imgH).background(MaterialTheme.colorScheme.surfaceVariant))
-                            else -> Unit
-                        }
-                    }
+                    loading = {
+                        Box(Modifier.fillMaxWidth().height(imgH).background(MaterialTheme.colorScheme.surfaceVariant))
+                    },
+                    success = {
+                        Box(Modifier.fillMaxWidth().height(imgH)) { SubcomposeAsyncImageContent() }
+                    },
+                    error = { }
                 )
             }
             Column(Modifier.padding(12.dp)) {
