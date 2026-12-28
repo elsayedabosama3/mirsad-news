@@ -23,6 +23,14 @@ for n in pub:
     desc = re.sub(r'\s+', ' ', n.get('b', '')).strip()[:200]
     url = f'{WEB}n/{i}.html'
     ts = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(int(n.get('at') or now) / 1000))
+    # جسم الخبر: فقرات، وممنوع أي لينك خام يتطبع في النص
+    body_raw = re.sub(r'https?://\S+', '', str(n.get('b') or ''))
+    paras = [p.strip() for p in re.split(r'\n+', body_raw) if p.strip()]
+    body_html = ''.join(f'<p>{E(p)}</p>' for p in paras)
+    img_src = str(n.get('imgSrc') or '').strip()
+    refs = str(n.get('refs') or '').strip()
+    img_line = f'<p class="credit">صورة: {E(img_src)}</p>' if img_src else ''
+    refs_block = f'<div class="refs"><b>المصادر</b><p>{E(refs)}</p></div>' if refs else ''
     page = f'''<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(t)} | مِرصد</title>
@@ -33,13 +41,15 @@ for n in pub:
 <meta property="og:image" content="{E(img_of(n))}"><meta property="og:url" content="{E(url)}"><meta property="og:locale" content="ar_AR">
 <meta property="article:published_time" content="{ts}">
 <meta name="twitter:card" content="summary_large_image">
-<style>body{{font-family:system-ui,Tahoma,sans-serif;background:#eaf1fb;color:#14213d;margin:0;padding:24px;line-height:1.8}}main{{max-width:720px;margin:auto}}img{{max-width:100%;border-radius:12px}}a.b{{display:inline-block;background:#c8102e;color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;margin-top:12px}}</style>
+<style>body{{font-family:system-ui,Tahoma,sans-serif;background:#eaf1fb;color:#14213d;margin:0;padding:24px;line-height:1.9}}main{{max-width:720px;margin:auto}}img{{max-width:100%;border-radius:12px}}p{{margin:0 0 14px}}.credit{{font-size:.82rem;color:#5b6b85}}a.b{{display:inline-block;background:#c8102e;color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;margin-top:12px}}.refs{{margin-top:18px;padding-top:12px;border-top:1px solid #cfdcef}}.refs b{{display:block;margin-bottom:4px}}.refs p{{font-size:.86rem;color:#3f5271}}</style>
 <script>location.replace("{WEB}#n={i}")</script></head>
-<body><main><h1>{E(t)}</h1><img src="{E(img_of(n))}" alt=""><p>{E(n.get('b',''))}</p><a class="b" href="{WEB}#n={i}">افتح في مِرصد</a></main></body></html>'''
+<body><main><h1>{E(t)}</h1><img src="{E(img_of(n))}" alt="">{img_line}{body_html}{refs_block}<a class="b" href="{WEB}#n={i}">افتح في مِرصد</a></main></body></html>'''
     open(f'n/{i}.html', 'w', encoding='utf-8').write(page)
 # انقل روابط الصفحات القديمة المحفوظة إلى العنوان الجديد مع الحفاظ على ملفاتها.
 LEGACY_WEB = 'https://elsayedabosama3.github.io/mirsad/'
 for article_file in glob.glob('n/*.html'):
+    if os.path.basename(article_file) in keep:
+        continue  # اتكتبت فوق دلوقتي بالعنوان الجديد
     try:
         old_page = open(article_file, encoding='utf-8').read()
         migrated_page = old_page.replace(LEGACY_WEB, WEB)
