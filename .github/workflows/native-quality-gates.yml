@@ -123,6 +123,29 @@ jobs:
           fi
           echo "Verified release signing certificate fingerprint: $ACTUAL_FINGERPRINT"
 
+      - name: Re-sign the release APK with v1+v2+v3 together
+        if: github.event_name != 'pull_request'
+        env:
+          MIRSAD_KEYSTORE_PASSWORD: ${{ secrets.MIRSAD_KEYSTORE_PASSWORD }}
+          MIRSAD_KEY_ALIAS: ${{ secrets.MIRSAD_KEY_ALIAS }}
+          MIRSAD_KEY_PASSWORD: ${{ secrets.MIRSAD_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -x "$APKSIGNER"
+          : "${MIRSAD_KEYSTORE_FILE:?Missing keystore path}"
+          "$APKSIGNER" sign \
+            --ks "$MIRSAD_KEYSTORE_FILE" --ks-pass env:MIRSAD_KEYSTORE_PASSWORD \
+            --ks-key-alias "$MIRSAD_KEY_ALIAS" --key-pass env:MIRSAD_KEY_PASSWORD \
+            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+            --min-sdk-version 24 --out "$RUNNER_TEMP/mirsad-resigned.apk" "$APK"
+          cp "$RUNNER_TEMP/mirsad-resigned.apk" "$APK"
+          "$APKSIGNER" verify --verbose --print-certs --min-sdk-version 21 "$APK" | tee "$RUNNER_TEMP/mirsad-apksigner-v3.txt"
+          grep -q 'Verified using v3 scheme (APK Signature Scheme v3): true' "$RUNNER_TEMP/mirsad-apksigner-v3.txt"
+          ACTUAL="$(awk -F': ' '/certificate SHA-256 digest:/ {print tolower($NF); exit}' "$RUNNER_TEMP/mirsad-apksigner-v3.txt" | tr -d ':[:space:]')"
+          test "$ACTUAL" = "44c016ac638ba8b5ec7911770c21bfdd40cfaac43086ca88835b28b9d85ece67"
+
       - name: Verify release APK version and calculate SHA-256
         if: github.event_name != 'pull_request'
         id: release-metadata
@@ -132,7 +155,7 @@ jobs:
           AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
           test -x "$AAPT"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='org.mirsad.app' versionCode='19' versionName='2.3.1'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='org.mirsad.app' versionCode='20' versionName='2.3.2'"
           SHA256="$(sha256sum "$APK" | awk '{print $1}')"
           echo "Verified release APK SHA-256: $SHA256"
           echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
@@ -185,8 +208,8 @@ jobs:
           retention-days: 3
 
   publish-release:
-    name: Publish verified Mirsad Android 2.3.1 build 19
-    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[publish-mirsad-2.3.1]')
+    name: Publish verified Mirsad Android 2.3.2 build 20
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[publish-mirsad-2.3.2]')
     needs: android-quality
     runs-on: ubuntu-latest
     permissions:
@@ -203,20 +226,20 @@ jobs:
           set -euo pipefail
           APK="$(find release-assets -type f -name app-release.apk -print -quit)"
           test -n "$APK"
-          cp "$APK" release-assets/mirsad-2.3.1-19.apk
-          test -s release-assets/mirsad-2.3.1-19.apk
+          cp "$APK" release-assets/mirsad-2.3.2-20.apk
+          test -s release-assets/mirsad-2.3.2-20.apk
 
       - name: Create GitHub release
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65  # v2
         with:
-          tag_name: mirsad-v2.3.1-build19
-          name: مِرصد 2.3.1
+          tag_name: mirsad-v2.3.2-build20
+          name: مِرصد 2.3.2
           body: |
-            إصدار Android: 2.3.1
-            Version code: 19
+            إصدار Android: 2.3.2
+            Version code: 20
             SHA-256: ${{ needs.android-quality.outputs.apk_sha256 }}
             تم التحقق من توقيع APK ومطابقته للشهادة الأصلية في بوابة البناء.
-          files: release-assets/mirsad-2.3.1-19.apk
+          files: release-assets/mirsad-2.3.2-20.apk
           fail_on_unmatched_files: true
           make_latest: true
         env:
