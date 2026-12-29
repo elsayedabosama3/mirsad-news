@@ -279,3 +279,34 @@
 
   if (signed()) { setTimeout(function () { acctSync(0); acctPrefsPull(); }, 1200); }
 })();
+
+/* ===== دعوة يوتيوب: كارت «شوف على يوتيوب» + اشتراك في القناة =====
+   بيتحط في صفحة الفيديوهات وآخر كل خبر، من غير ما نلمس index.html. */
+(function(){
+  var YT='https://www.youtube.com/@mirsad.economy';
+  function card(){
+    return '<div class="ytc"><h4>شوف على يوتيوب</h4>'
+      +'<p>فيديوهات وتحليلات مرصد الاقتصادية كلها على القناة — اشترك عشان يوصلك كل جديد.</p>'
+      +'<div class="yta"><a class="pb" href="'+YT+'/videos" target="_blank" rel="noopener">▶ شوف على يوتيوب</a>'
+      +'<a class="ob" href="'+YT+'?sub_confirmation=1" target="_blank" rel="noopener">اشترك في القناة</a></div></div>';
+  }
+  function node(){ var d=document.createElement('div'); d.innerHTML=card(); return d.firstChild; }
+  function inArticle(){
+    var art=document.querySelector('#sh .art'); if(!art||art.querySelector('.ytc'))return;
+    var sig=art.querySelector('.sig');
+    if(sig) art.insertBefore(node(),sig); else art.appendChild(node());
+  }
+  function inVideos(){
+    var v=document.querySelector('#v'); if(!v||v.querySelector('.ytc'))return;
+    var intro=v.querySelector('.mut');
+    if(intro&&intro.nextSibling) v.insertBefore(node(),intro.nextSibling); else v.insertBefore(node(),v.firstChild);
+  }
+  function patch(name,fn){
+    var orig=window[name]; if(typeof orig!=='function')return false;
+    window[name]=function(){ var r=orig.apply(this,arguments); try{fn()}catch(e){} return r; };
+    return true;
+  }
+  function boot(){ patch('openN',inArticle); patch('renderVid',inVideos); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+  setTimeout(boot,1500);
+})();
