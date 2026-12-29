@@ -15,6 +15,11 @@ import java.net.URL
 /** الموقع هو مصدر البيانات الوحيد: نفس الملفات اللي الموقع بيقرا منها. */
 const val SITE = "https://elsayedabosama3.github.io/mirsad-news/"
 
+/** قناة مرصد الاقتصادية على يوتيوب: نفس القناة اللي الموقع بيعرض فيديوهاتها. */
+const val YT_CHANNEL = "https://www.youtube.com/@mirsad.economy"
+const val YT_VIDEOS = "https://www.youtube.com/@mirsad.economy/videos"
+const val YT_SUBSCRIBE = "https://www.youtube.com/@mirsad.economy?sub_confirmation=1"
+
 val Context.store by preferencesDataStore("mirsad")
 private val LAST_OK = longPreferencesKey("last_ok_ms")
 
