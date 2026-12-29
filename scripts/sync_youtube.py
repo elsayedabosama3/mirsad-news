@@ -18,8 +18,8 @@ ATOM = '{http://www.w3.org/2005/Atom}'
 YT = '{http://www.youtube.com/xml/schemas/2015}'
 VIDEO_ID = re.compile(r'[A-Za-z0-9_-]{11}')
 MAX_BYTES = 1_000_000
-FEED_ATTEMPTS = 3
-FEED_RETRY_DELAY_S = 30
+FEED_ATTEMPTS = 4                                  # أول محاولة + ٣ إعادات
+FEED_RETRY_DELAYS_S = (30, 60, 120)                # فاصل متزايد بين المحاولات
 
 
 def refresh(xml, prior):
@@ -45,15 +45,18 @@ def refresh(xml, prior):
             'videos': sorted(archive.values(), key=lambda v: (-v['at'], v['id']))}
 
 
-def fetch_feed(url=FEED_URL, attempts=FEED_ATTEMPTS, delay=FEED_RETRY_DELAY_S,
+def fetch_feed(url=FEED_URL, attempts=FEED_ATTEMPTS, delays=FEED_RETRY_DELAYS_S,
                opener=urlopen, sleep=time.sleep):
-    """Read the channel feed, retrying transient failures (5xx and network errors).
+    """Read the channel feed, retrying transient failures with growing delays.
 
-    YouTube answers the public Atom feed with a bare 503 from time to time; a single
-    failed attempt used to fail the whole daily sync. Non-transient responses (4xx)
-    still raise immediately, and the last error is re-raised once attempts run out.
+    YouTube answers the public Atom feed with a bare 503 in some windows (the 06:00 UTC
+    run failed three days in a row on 27-29 Dec 2026) while every other slot succeeds, so
+    a short fixed delay was not enough. Attempts now wait 30s, then 60s, then 120s and
+    log the status code plus any Retry-After header for diagnosis. Non-transient responses
+    (4xx) still raise immediately, and the last error is re-raised once attempts run out.
     """
     last = None
+    detail = ''
     for attempt in range(1, attempts + 1):
         try:
             with opener(url, timeout=20) as response:
@@ -62,11 +65,18 @@ def fetch_feed(url=FEED_URL, attempts=FEED_ATTEMPTS, delay=FEED_RETRY_DELAY_S,
             if exc.code < 500:
                 raise
             last = exc
+            retry_after = (exc.headers or {}).get('Retry-After')
+            detail = f'HTTP {exc.code}'
+            if retry_after:
+                detail += f', Retry-After: {retry_after}'
         except URLError as exc:
             last = exc
+            detail = f'network error: {exc.reason}'
         if attempt < attempts:
-            print(f'feed attempt {attempt} failed ({last}); retrying in {delay}s', flush=True)
-            sleep(delay)
+            wait = delays[min(attempt - 1, len(delays) - 1)]
+            print(f'feed attempt {attempt}/{attempts} failed ({detail}); retrying in {wait}s', flush=True)
+            sleep(wait)
+    print(f'feed failed after {attempts} attempts ({detail})', flush=True)
     raise last
 
 
