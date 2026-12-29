@@ -160,6 +160,8 @@ def build_index(official_name, tv_symbol, label, daily, intraday, tv):
     change = round((value - base) / base * 100, 2) if base else None
 
     curve = [p["v"] for p in intraday] if intraday else [last_close]
+    # رسم اليوم: نفس سلسلة getIndexChartData الرسمية (period=0) — آخر ٣٠٠ نقطة كحد أقصى
+    chart = [[p["t"].isoformat(timespec="minutes"), round(p["v"], 2)] for p in intraday][-300:]
     blk = {
         "name": label,
         "value": round(value, 2),
@@ -173,6 +175,7 @@ def build_index(official_name, tv_symbol, label, daily, intraday, tv):
         "live": live,
         "readAt": now_iso(),
         "source": "%s?index=%s&period=0&gtk=0" % (OFFICIAL, official_name),
+        "chart": chart,
     }
     t = tv.get(tv_symbol)
     if t and t.get("close"):
@@ -309,4 +312,3 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
-

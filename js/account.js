@@ -310,3 +310,12 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
   setTimeout(boot,1500);
 })();
+
+/* ===== تحميل شاشة الاقتصاد التفاعلية (كروت البورصة والذهب) ===== */
+(function(){
+  if(window.__econLoaded) return;
+  window.__econLoaded=1;
+  var s=document.createElement('script');
+  s.src='js/economy.js?v=1'; s.defer=true;
+  document.head.appendChild(s);
+})();

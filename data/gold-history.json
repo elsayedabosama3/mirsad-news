@@ -1,0 +1,7 @@
+{
+ "schema": 1,
+ "sample": "hourly",
+ "max_days": 30,
+ "updated": 0,
+ "points": []
+}
