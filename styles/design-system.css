@@ -109,3 +109,13 @@ body{font-family:var(--font-ar);font-size:var(--fs-body);line-height:var(--lh-bo
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* ---- كارت يوتيوب (صفحة الفيديوهات + صفحة الخبر) ---- */
+.ytc{margin:var(--s4) 0;padding:var(--s4);border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-2);box-shadow:var(--sh-1)}
+.ytc h4{margin:0 0 var(--s1);font-size:var(--fs-h3);line-height:var(--lh-h3);color:var(--text)}
+.ytc p{margin:0 0 var(--s3);font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--text-muted)}
+.ytc .yta{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.ytc .yta a{flex:1 1 150px;min-height:var(--control);min-width:var(--tap);display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);border-radius:var(--r-md);font-size:var(--fs-sm);font-weight:700;text-decoration:none;border:1px solid var(--border-control);transition:filter var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
+.ytc .yta a.pb{background:var(--danger);border-color:var(--danger);color:var(--text-inverse)}
+.ytc .yta a.ob{background:var(--surface);color:var(--text)}
+.ytc .yta a:active{transform:translateY(1px);filter:brightness(.94)}
