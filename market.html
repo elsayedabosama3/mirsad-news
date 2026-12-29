@@ -107,7 +107,8 @@ async function j(u){ const r = await fetch(u + (u.includes('?')?'&':'?') + 't=' 
     const d = gold.details, fs = gold.field_sources || {};
     const gT = Date.parse(String(gold.checkedAt || gold.updatedAt || '').replace(' ','T'));
     const gStale = isNaN(gT) || (Date.now() - gT)/3600000 > 2;
-    const whenG = when(gold.updatedAt);
+    const whenG = when(gold.checkedAt || gold.updatedAt);
+    const whenChg = when(gold.updatedAt);
     const label = {'24':'عيار 24 — سعر السوق','22':'عيار 22','21':'عيار 21','18':'عيار 18','14':'عيار 14'};
     const out = [];
     ['24','22','21','18','14'].forEach(k => {
@@ -129,7 +130,7 @@ async function j(u){ const r = await fetch(u + (u.includes('?')?'&':'?') + 't=' 
     if(gold.check === 'primary_unavailable') bits.push('الأرقام من جولد بيليون — الذهب اليوم واقف' + (gold.primary_age_minutes ? ' من ' + Math.round(gold.primary_age_minutes) + ' دقيقة' : ''));
     if((gold.mismatches||[]).length) bits.push('المصدرين مختلفين على ' + gold.mismatches.length + ' عيار');
     if((gold.errors||[]).length) bits.push('خطأ قراءة: ' + esc(gold.errors.join('; ')));
-    $('#checkBox').innerHTML = `<div class="${gold.confirmed === true ? 'ok' : 'note'}">${bits.length ? bits.join(' · ') : 'الأسعار مؤكدة من المصدرين'} · آخر فحص ${esc(when(gold.checkedAt))}</div>`;
+    $('#checkBox').innerHTML = `<div class="${gold.confirmed === true ? 'ok' : 'note'}">${bits.length ? bits.join(' · ') : 'الأسعار مؤكدة من المصدرين'} · آخر فحص ${esc(whenG)} · آخر تغيير للسعر ${esc(whenChg)}</div>`;
   } else {
     $('#goldCards').innerHTML = '<div class="card wide">تعذّر تحميل أسعار الذهب</div>';
   }
