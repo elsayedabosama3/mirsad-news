@@ -179,9 +179,44 @@ fun ArticleScreen(vm: AppVm, n: NewsItem, pop: () -> Unit, push: (Dest) -> Unit)
                     }
                 }
             }
+            item { YoutubeCta() }
             if (related.isNotEmpty()) {
                 item { SectionTitle("أخبار ذات صلة", "من قسم ${n.cat}") }
                 items(related) { r -> NewsCard(r, saved = vm.isSaved(r.id)) { push(Dest.Article(r)) } }
+            }
+        }
+    }
+}
+
+/** دعوة يوتيوب: زرار مشاهدة + اشتراك في القناة (نفس اللي في الموقع). */
+@Composable
+fun YoutubeCta() {
+    val ctx = LocalContext.current
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceVariant,
+        shape = RoundedCornerShape(16.dp),
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        modifier = Modifier.fillMaxWidth().padding(14.dp)
+    ) {
+        Column(Modifier.padding(14.dp)) {
+            Text("شوف على يوتيوب", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+            Spacer(Modifier.height(4.dp))
+            Text(
+                "فيديوهات وتحليلات مرصد الاقتصادية كلها على القناة — اشترك عشان يوصلك كل جديد.",
+                fontSize = 13.sp, lineHeight = 21.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(10.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                Button(
+                    onClick = { openUrl(ctx, YT_VIDEOS) },
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                ) { Text("▶ شوف على يوتيوب", fontSize = 13.sp) }
+                OutlinedButton(
+                    onClick = { openUrl(ctx, YT_SUBSCRIBE) },
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                ) { Text("اشترك في القناة", fontSize = 13.sp) }
             }
         }
     }
