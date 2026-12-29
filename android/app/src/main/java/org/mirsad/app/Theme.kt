@@ -32,15 +32,17 @@ val LightScheme = lightColorScheme(
     onSurface = Color(0xFF14213D),
     surfaceVariant = Color(0xFFF2F6FC),
     onSurfaceVariant = Color(0xFF5D6A85),
-    outline = Color(0xFFD8E1EF),
+    outline = Color(0xFF80868F),
     outlineVariant = Color(0xFFE4EAF4),
     error = Red,
     onError = Color.White,
+    tertiary = Color(0xFFD9A93A),
+    onTertiary = Color(0xFF0A1428),
 )
 
 val DarkScheme = darkColorScheme(
     primary = BlueLight,
-    onPrimary = Color(0xFF08152B),
+    onPrimary = Color(0xFF0A1428),
     primaryContainer = Color(0xFF1E3A66),
     onPrimaryContainer = Color(0xFFDCE7FA),
     secondary = Color(0xFFFF8A97),
@@ -51,10 +53,12 @@ val DarkScheme = darkColorScheme(
     onSurface = Color(0xFFEEF1FA),
     surfaceVariant = Color(0xFF1A2A4A),
     onSurfaceVariant = Color(0xFF9AA5C0),
-    outline = Color(0xFF243450),
+    outline = Color(0xFF6B7380),
     outlineVariant = Color(0xFF1E2C48),
     error = Color(0xFFFF8A97),
     onError = Color(0xFF3A0710),
+    tertiary = Color(0xFFD9A93A),
+    onTertiary = Color(0xFF0A1428),
 )
 
 @Composable
