@@ -7,7 +7,7 @@ workers_dev = true
 
 # الدخول بحساب Google: معرّف العميل العام (مش سر) والبريد المسموح له بالدخول.
 [vars]
-GOOGLE_CLIENT_ID = "327407124260-39dv0k6esadl93966l962dhpj5472v6q.apps.googleusercontent.com"
+GOOGLE_CLIENT_ID = "246067573213-sqrg8gkfod236jbkkmmoa0pq8d0npt2c.apps.googleusercontent.com"
 OWNER_EMAIL = "elsayed.app.support@gmail.com"
 
 [[d1_databases]]
