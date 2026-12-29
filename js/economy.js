@@ -162,7 +162,8 @@
         + '<div class="ecrows">'
         + '<div class="ecrow"><small>الفرق عن آخر قراءة</small><b dir="ltr">' + (vs ? (vs.d > 0 ? '+' : '') + money(Math.round(vs.d)) + ' (' + (vs.pct > 0 ? '+' : '') + fmt2(vs.pct) + '%)' : '—') + '</b></div>'
         + '<div class="ecrow"><small>الفرق عن أمس</small><b dir="ltr">' + (yesterday ? ((value - yesterday.v) > 0 ? '+' : '') + money(Math.round(value - yesterday.v)) + ' (' + fmt2((value - yesterday.v) / yesterday.v * 100) + '%)' : '—') + '</b></div>'
-        + '<div class="ecrow"><small>آخر تحديث</small><b>' + clock(d.updatedAt) + ' · ' + since(d.updatedAt) + '</b></div>'
+        + '<div class="ecrow"><small>آخر قراءة</small><b>' + clock(d.checkedAt || d.updatedAt) + ' · ' + since(d.checkedAt || d.updatedAt) + '</b></div>'
+        + '<div class="ecrow"><small>آخر تغيير للسعر</small><b>' + clock(d.updatedAt) + ' · ' + since(d.updatedAt) + '</b></div>'
         + '<div class="ecrow"><small>حالة التأكيد</small><b>' + confLine + '<br><small>اتأكد من: ' + esc(by) + (d.check ? ' · ' + esc(d.check) : '') + '</small></b></div>'
         + '<div class="ecrow"><small>المصدر</small><b>' + esc(d.price_source || 'goldbullioneg') + ' · تأكيد: جراماتي</b></div>'
         + (karat && karat !== 24 ? '<div class="ecrow"><small>ملاحظة</small><b>العيار ده محسوب من عيار ٢٤ × النقاء، مش سعر مقروء.</b></div>' : '')
@@ -174,7 +175,7 @@
   /* ---------- مؤشر «آخر قراءة» + تحديث تلقائي ---------- */
   function chip() {
     var d = egxData(), g = goldData();
-    var at = (d && d.updatedAt) || (g && g.updatedAt) || '';
+    var at = (d && d.updatedAt) || (g && (g.checkedAt || g.updatedAt)) || '';
     if (!at) return '';
     return '<span class="econ-live"><i></i>آخر قراءة ' + clock(at) + ' · ' + since(at) + '</span>';
   }
