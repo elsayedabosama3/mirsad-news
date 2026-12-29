@@ -5,6 +5,11 @@ main = "src/entry.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
 
+# الدخول بحساب Google: معرّف العميل العام (مش سر) والبريد المسموح له بالدخول.
+[vars]
+GOOGLE_CLIENT_ID = "327407124260-39dv0k6esadl93966l962dhpj5472v6q.apps.googleusercontent.com"
+OWNER_EMAIL = "elsayed.app.support@gmail.com"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "mirsad_db"
