@@ -293,8 +293,9 @@
   function node(){ var d=document.createElement('div'); d.innerHTML=card(); return d.firstChild; }
   function inArticle(){
     var art=document.querySelector('#sh .art'); if(!art||art.querySelector('.ytc'))return;
-    var sig=art.querySelector('.sig');
-    if(sig) art.insertBefore(node(),sig); else art.appendChild(node());
+    // فوق التعليقات (بعد جسم الخبر والمصادر) مش تحتهم — عشان اللينك يبان في كل مقال
+    var anchor=art.querySelector('.cm-section')||art.querySelector('.sig');
+    if(anchor) art.insertBefore(node(),anchor); else art.appendChild(node());
   }
   function inVideos(){
     var v=document.querySelector('#v'); if(!v||v.querySelector('.ytc'))return;
