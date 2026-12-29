@@ -31,6 +31,11 @@ for n in pub:
     refs = str(n.get('refs') or '').strip()
     img_line = ''
     refs_block = f'<div class="refs"><b>المصادر</b><p>{E(refs)}</p></div>' if (refs and str(n.get('origin') or '') != 'own') else ''
+    # دعوة يوتيوب في آخر كل خبر: زرار مشاهدة + اشتراك في القناة
+    yt_block = ('<div class="yt"><b>شوف على يوتيوب</b>'
+                '<p>تابع فيديوهات وتحليلات مرصد الاقتصادية على القناة، واشترك عشان يوصلك كل جديد.</p>'
+                '<a class="b" href="https://www.youtube.com/@mirsad.economy/videos" target="_blank" rel="noopener">▶ شوف على يوتيوب</a> '
+                '<a class="b yts" href="https://www.youtube.com/@mirsad.economy?sub_confirmation=1" target="_blank" rel="noopener">اشترك في القناة</a></div>')
     page = f'''<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(t)} | مِرصد</title>
@@ -41,9 +46,9 @@ for n in pub:
 <meta property="og:image" content="{E(img_of(n))}"><meta property="og:url" content="{E(url)}"><meta property="og:locale" content="ar_AR">
 <meta property="article:published_time" content="{ts}">
 <meta name="twitter:card" content="summary_large_image">
-<style>body{{font-family:system-ui,Tahoma,sans-serif;background:#eaf1fb;color:#14213d;margin:0;padding:24px;line-height:1.9}}main{{max-width:720px;margin:auto}}img{{max-width:100%;border-radius:12px}}p{{margin:0 0 14px}}.credit{{font-size:.82rem;color:#5b6b85}}a.b{{display:inline-block;background:#c8102e;color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;margin-top:12px}}.refs{{margin-top:18px;padding-top:12px;border-top:1px solid #cfdcef}}.imgwrap{{position:relative;display:block}}.arch{{position:absolute;top:8px;right:8px;background:#000000b3;color:#fff;font:700 .72rem/1 system-ui,Tahoma,sans-serif;padding:5px 9px;border-radius:8px}}.refs b{{display:block;margin-bottom:4px}}.refs p{{font-size:.86rem;color:#3f5271}}</style>
+<style>body{{font-family:system-ui,Tahoma,sans-serif;background:#eaf1fb;color:#14213d;margin:0;padding:24px;line-height:1.9}}main{{max-width:720px;margin:auto}}img{{max-width:100%;border-radius:12px}}p{{margin:0 0 14px}}.credit{{font-size:.82rem;color:#5b6b85}}a.b{{display:inline-block;background:#c8102e;color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;margin-top:12px}}.refs{{margin-top:18px;padding-top:12px;border-top:1px solid #cfdcef}}.imgwrap{{position:relative;display:block}}.arch{{position:absolute;top:8px;right:8px;background:#000000b3;color:#fff;font:700 .72rem/1 system-ui,Tahoma,sans-serif;padding:5px 9px;border-radius:8px}}.refs b{{display:block;margin-bottom:4px}}.refs p{{font-size:.86rem;color:#3f5271}}.yt{{margin-top:18px;padding:14px;border:1px solid #d8e1ef;border-radius:14px;background:#f2f6fc}}.yt b{{display:block;font-size:1rem;margin-bottom:4px}}.yt p{{font-size:.86rem;color:#5d6a85;margin:0 0 10px}}.yt a.b{{margin-top:0}}.yt a.yts{{background:#fff;color:#14213d;border:1px solid #80868f}}</style>
 <script>location.replace("{WEB}#n={i}")</script></head>
-<body><main><h1>{E(t)}</h1><div class="imgwrap"><img src="{E(img_of(n))}" alt="">{('<span class="arch">أرشيفية</span>') if str(n.get('origin') or '')=='own' else ''}</div>{img_line}{body_html}{refs_block}<a class="b" href="{WEB}#n={i}">افتح في مِرصد</a></main></body></html>'''
+<body><main><h1>{E(t)}</h1><div class="imgwrap"><img src="{E(img_of(n))}" alt="">{('<span class="arch">أرشيفية</span>') if str(n.get('origin') or '')=='own' else ''}</div>{img_line}{body_html}{refs_block}{yt_block}<a class="b" href="{WEB}#n={i}">افتح في مِرصد</a></main></body></html>'''
     open(f'n/{i}.html', 'w', encoding='utf-8').write(page)
 # انقل روابط الصفحات القديمة المحفوظة إلى العنوان الجديد مع الحفاظ على ملفاتها.
 LEGACY_WEB = 'https://elsayedabosama3.github.io/mirsad/'
