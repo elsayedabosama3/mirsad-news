@@ -48,12 +48,10 @@ jobs:
           node --check command/platform/worker/src/index.js
 
       - name: deploy production Worker
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          workingDirectory: command/platform/worker
-          command: deploy
-          wranglerVersion: '4'
+        working-directory: command/platform/worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4 deploy
 
       - name: verify deployed application shell
         run: |
