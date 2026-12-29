@@ -53,6 +53,7 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           workingDirectory: command/platform/worker
           command: deploy
+          wranglerVersion: '4'
 
       - name: verify deployed application shell
         run: |
