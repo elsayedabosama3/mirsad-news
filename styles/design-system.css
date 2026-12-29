@@ -1,0 +1,111 @@
+/* ============================================================================
+   نظام التصميم الموحّد — الإصدار 1.0 · ٢٩ ديسمبر ٢٠٢٦
+   تطبيق مِرصد: الهوية ذهبي #D9A93A + كحلي #0A1428 (زي ما هي).
+   الملف ده هو المصدر الوحيد للتوكنز والخط والحالات. مفيش لون مكتوب بالإيد
+   بره البلوك ده، ومفيش أي لون هوية بيتستخدم كنص تحت ٤.٥:١.
+   ============================================================================ */
+
+/* الخط: Alexandria عربي مستضاف مع الموقع — مفيش CDN. */
+@font-face{
+  font-family:Alexandria;font-style:normal;font-weight:100 900;font-display:swap;
+  src:url("../assets/fonts/alexandria-arabic.woff2") format("woff2");
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;
+}
+@font-face{
+  font-family:Alexandria;font-style:normal;font-weight:100 900;font-display:swap;
+  src:url("../assets/fonts/alexandria-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  /* ---- الهوية ---- */
+  --brand-gold:#d9a93a;          /* ذهبي مِرصد */
+  --brand-gold-strong:#b98c26;   /* أغمق ١٢٪ — ضغط */
+  --brand-gold-soft:#d9a93a1f;   /* ١٢٪ */
+  --brand-navy:#0a1428;          /* كحلي مِرصد — القيمة الوحيدة بعد التوحيد */
+  --brand-navy-soft:#0a14281a;
+  /* الذهبي على الأبيض ٢.١:١ — فمينفعش نص. البديل ده للنص: ٤.٦:١ */
+  --brand-accessible:#8a6512;
+  /* النص فوق الذهبي: كحلي غامق (تباين ٨.٦:١) */
+  --on-brand:#0a1428;
+
+  /* ---- الحياد (نفس قيم مِرصد الحالية، متسجّلة مرة واحدة هنا) ---- */
+  --bg:#eaf1fb;
+  --surface:#ffffff;
+  --surface-2:#f2f6fc;
+  --border:#d8e1ef;              /* فواصل بس */
+  --border-control:#80868f;      /* حدود الحقول والأزرار — ٣:١ على الخلفية */
+  --text:#14213d;
+  --text-muted:#5d6a85;
+  --text-inverse:#ffffff;
+
+  /* ---- الحالات ---- */
+  --success:#188038;
+  --warning:#b26a00;
+  --danger:#c8102e;
+  --info:#1b4a9c;
+
+  /* ---- الخط ---- */
+  --font-ar:Alexandria,"IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,sans-serif;
+  --fs-display:2rem;
+  --fs-h1:26px;
+  --fs-h2:21px;
+  --fs-h3:18px;
+  --fs-body:16px;
+  --fs-sm:14px;
+  --fs-xs:12px;
+  --lh-display:1.25;--lh-h1:1.3;--lh-h2:1.35;--lh-h3:1.4;--lh-body:1.75;--lh-sm:1.6;--lh-xs:1.5;
+
+  /* ---- المسافات: مقياس 4px ---- */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s12:48px;--s16:64px;
+
+  /* ---- الأنصاف ---- */
+  --r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:22px;--r-full:999px;
+
+  /* ---- الظلال: tonal elevation + حد ١px أبيض ٨٪ (مش أسود خفيف) ---- */
+  --ring:inset 0 0 0 1px rgb(255 255 255 / .08);
+  --sh-1:0 1px 2px rgb(10 20 40 / .06),var(--ring);
+  --sh-2:0 4px 12px rgb(10 20 40 / .10),var(--ring);
+  --sh-3:0 12px 32px rgb(10 20 40 / .16),var(--ring);
+
+  /* ---- الحركة ---- */
+  --t-fast:120ms;--t-base:200ms;--t-slow:320ms;--ease:cubic-bezier(.2,.8,.2,1);
+
+  /* ---- القياسات: هدف اللمس غير ارتفاع المكوّن ---- */
+  --tap:44px;          /* أقل مساحة لمس */
+  --control:48px;      /* ارتفاع الزر/الحقل */
+  --measure:1100px;
+
+  /* ---- أسماء قديمة، مربوطة بالتوكنز (مفيش قيمة مكرّرة) ---- */
+  --navy:var(--brand-navy);
+  --blue:var(--info);
+  --red:var(--danger);
+  --gold:var(--danger);          /* الاسم القديم كان مضروب على الأحمر فعلاً */
+  --card:var(--surface);
+  --tx:var(--text);
+  --mut:var(--text-muted);
+  --ln:var(--border);
+  --brand-ink:var(--brand-navy);
+  --brand-red:var(--danger);
+  --brand-gold-legacy:var(--brand-gold);
+
+  color-scheme:light;
+}
+
+/* ---- الأساس ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--font-ar);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--text);background:var(--bg)}
+.num,[data-num],time{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+
+/* ---- الحالات: default · hover · active · focus-visible · disabled · pressed ---- */
+:where(a,button,[role="button"],input,select,textarea,summary,[tabindex]):focus-visible{
+  outline:3px solid var(--brand-accessible);outline-offset:2px;
+}
+:where(button,[role="button"]){font-family:inherit;min-height:var(--control);min-width:var(--tap)}
+:where(button,[role="button"]):disabled,:where([aria-disabled="true"]){opacity:.55;cursor:not-allowed}
+:where(button,[role="button"]):active{transform:translateY(1px)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
