@@ -44,14 +44,14 @@ jobs:
 
       - name: validate worker and UI scripts
         run: |
-          node platform/worker/scripts/check-ui-script.cjs
-          node --check platform/worker/src/index.js
+          node command/platform/worker/scripts/check-ui-script.cjs
+          node --check command/platform/worker/src/index.js
 
       - name: deploy production Worker
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          workingDirectory: platform/worker
+          workingDirectory: command/platform/worker
           command: deploy
 
       - name: verify deployed application shell
@@ -59,7 +59,7 @@ jobs:
           URL="https://media-command-center.elsayedabosama1.workers.dev/"
           for i in 1 2 3 4 5 6; do
             sleep 20
-            if node platform/worker/scripts/check-ui-script.cjs "$URL"; then
+            if node command/platform/worker/scripts/check-ui-script.cjs "$URL"; then
               body=$(curl -sS -m 25 "$URL")
               if echo "$body" | grep -q 'id="app"'; then
                 echo "Production Worker UI verified."
