@@ -100,7 +100,10 @@ fun SettingsScreen(vm: AppVm, push: (Dest) -> Unit) {
         item { SectionTitle("عن التطبيق") }
         item { SettingRow("عن مِرصد", "مين إحنا وبنشتغل إزاي", onClick = { push(Dest.About) }) }
         item { SettingRow("الخصوصية والأمان", "إيه بيتحفظ على الجهاز", onClick = { push(Dest.Privacy) }) }
-        item { SettingRow("سياسة الخصوصية المنشورة", "الصفحة العامة للسياسة", onClick = { openUrl(ctx, POLICY_URL) }) }
+        item {
+            val ctx = LocalContext.current
+            SettingRow("سياسة الخصوصية المنشورة", "الصفحة العامة للسياسة", onClick = { openUrl(ctx, POLICY_URL) })
+        }
         item { SettingRow("إصدار التطبيق", "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})") }
         item {
             SettingRow(
