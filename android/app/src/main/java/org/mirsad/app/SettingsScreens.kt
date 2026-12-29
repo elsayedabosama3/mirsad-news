@@ -157,6 +157,12 @@ fun AboutScreen(vm: AppVm, pop: () -> Unit) {
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) { Text("السياسات والشفافية") }
+                Spacer(Modifier.height(8.dp))
+                OutlinedButton(
+                    onClick = { openUrl(ctx, YT_CHANNEL) },
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) { Text("قناة مرصد الاقتصادية على يوتيوب") }
             }
         }
     }
