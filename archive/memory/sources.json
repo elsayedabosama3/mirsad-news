@@ -3,42 +3,10 @@
  "sources": [
   {
    "active": true,
-   "cat": "أخبار عالمية",
-   "id": "src-3fd34478f8",
-   "mode": "auto",
-   "name": "يورونيوز عربي",
-   "ok_last_run": null
-  },
-  {
-   "active": true,
-   "cat": "أخبار عربية",
-   "id": "src-9fe83a08ee",
-   "mode": "auto",
-   "name": "الشرق الأوسط",
-   "ok_last_run": null
-  },
-  {
-   "active": true,
    "cat": "أخبار عربية",
    "id": "src-cc671674a7",
    "mode": "auto",
    "name": "سكاي نيوز عربية",
-   "ok_last_run": null
-  },
-  {
-   "active": true,
-   "cat": "أخبار مصر",
-   "id": "src-ef91d2cd97",
-   "mode": "auto",
-   "name": "الوطن",
-   "ok_last_run": null
-  },
-  {
-   "active": true,
-   "cat": "أخبار عالمية",
-   "id": "src-c830933087",
-   "mode": "auto",
-   "name": "فرانس 24",
    "ok_last_run": null
   },
   {
@@ -51,26 +19,18 @@
   },
   {
    "active": true,
-   "cat": "رياضة",
-   "id": "src-61fae57e27",
+   "cat": "أخبار عالمية",
+   "id": "src-4d26cd8dce",
    "mode": "auto",
-   "name": "اليوم السابع",
+   "name": "BBC عربي",
    "ok_last_run": null
   },
   {
    "active": true,
    "cat": "أخبار مصر",
-   "id": "src-9970632f55",
+   "id": "src-61fae57e27",
    "mode": "auto",
-   "name": "العربية",
-   "ok_last_run": null
-  },
-  {
-   "active": true,
-   "cat": "رياضة",
-   "id": "src-811afa2769",
-   "mode": "auto",
-   "name": "FilGoal",
+   "name": "اليوم السابع",
    "ok_last_run": null
   },
   {
@@ -92,33 +52,41 @@
   {
    "active": true,
    "cat": "أخبار مصر",
-   "id": "src-3141b06f11",
+   "id": "src-1e2583bdc7",
    "mode": "auto",
-   "name": "المصري اليوم",
+   "name": "Masrawy",
+   "ok_last_run": null
+  },
+  {
+   "active": true,
+   "cat": "أخبار عربية",
+   "id": "src-9fe83a08ee",
+   "mode": "auto",
+   "name": "الشرق الأوسط",
    "ok_last_run": null
   },
   {
    "active": true,
    "cat": "أخبار عالمية",
-   "id": "src-4d26cd8dce",
+   "id": "src-c830933087",
    "mode": "auto",
-   "name": "BBC عربي",
-   "ok_last_run": null
-  },
-  {
-   "active": true,
-   "cat": "المحلة الكبرى",
-   "id": "src-ecaab8a8fc",
-   "mode": "auto",
-   "name": "مرصد",
+   "name": "فرانس 24",
    "ok_last_run": null
   },
   {
    "active": true,
    "cat": "أخبار مصر",
-   "id": "src-eb3dadc736",
+   "id": "src-ef91d2cd97",
    "mode": "auto",
-   "name": "بوابة الشروق",
+   "name": "الوطن",
+   "ok_last_run": null
+  },
+  {
+   "active": true,
+   "cat": "رياضة",
+   "id": "src-811afa2769",
+   "mode": "auto",
+   "name": "FilGoal",
    "ok_last_run": null
   },
   {
@@ -127,6 +95,14 @@
    "id": "src-5bfb1e6aa7",
    "mode": "auto",
    "name": "DW عربية",
+   "ok_last_run": null
+  },
+  {
+   "active": true,
+   "cat": "أخبار عالمية",
+   "id": "src-3fd34478f8",
+   "mode": "auto",
+   "name": "يورونيوز عربي",
    "ok_last_run": null
   },
   {
@@ -140,9 +116,41 @@
   {
    "active": true,
    "cat": "أخبار مصر",
+   "id": "src-eb3dadc736",
+   "mode": "auto",
+   "name": "بوابة الشروق",
+   "ok_last_run": null
+  },
+  {
+   "active": true,
+   "cat": "أخبار مصر",
    "id": "src-c73392d728",
    "mode": "auto",
    "name": "بوابة الأهرام",
+   "ok_last_run": null
+  },
+  {
+   "active": true,
+   "cat": "أخبار مصر",
+   "id": "src-3141b06f11",
+   "mode": "auto",
+   "name": "المصري اليوم",
+   "ok_last_run": null
+  },
+  {
+   "active": true,
+   "cat": "رياضة",
+   "id": "src-9970632f55",
+   "mode": "auto",
+   "name": "العربية",
+   "ok_last_run": null
+  },
+  {
+   "active": true,
+   "cat": "المحلة الكبرى",
+   "id": "src-ecaab8a8fc",
+   "mode": "auto",
+   "name": "مرصد",
    "ok_last_run": null
   },
   {
@@ -159,14 +167,6 @@
    "id": "src-103608b843",
    "mode": "auto",
    "name": "CNN Arabic",
-   "ok_last_run": null
-  },
-  {
-   "active": true,
-   "cat": "أخبار مصر",
-   "id": "src-1e2583bdc7",
-   "mode": "auto",
-   "name": "Masrawy",
    "ok_last_run": null
   },
   {
