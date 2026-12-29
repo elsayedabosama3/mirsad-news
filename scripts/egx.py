@@ -259,7 +259,10 @@ def same_reading(a, b):
     """هل نفس الأرقام؟ (بيتجاهل updatedAt/readAt عشان الـAction مايكومتش كل مرة)"""
     def key(d):
         idx = d.get("indices") or {}
-        rows = tuple(sorted((k, v.get("value"), v.get("changePct"), v.get("asOf"), v.get("live"))
+        def chart_key(v):
+            ch = v.get("chart") or []
+            return (len(ch), ch[-1][0] if ch else None)
+        rows = tuple(sorted((k, v.get("value"), v.get("changePct"), v.get("asOf"), v.get("live"), chart_key(v))
                             for k, v in idx.items()))
         session = d.get("session") or {}
         return rows, session.get("asOf"), session.get("state")
