@@ -1,7 +1,9 @@
 import unittest
 import xml.etree.ElementTree as ET
 
-from sync_youtube import CHANNEL_ID, CHANNEL_URL, refresh
+from urllib.error import HTTPError, URLError
+
+from sync_youtube import CHANNEL_ID, CHANNEL_URL, fetch_feed, refresh
 
 
 def feed(entries, channel=CHANNEL_ID[2:]):
@@ -40,6 +42,61 @@ class PublicVideoFeedTests(unittest.TestCase):
                 refresh(xml, self.archive)
         with self.assertRaises(ET.ParseError):
             refresh(b'<invalid', self.archive)
+
+
+class FetchFeedRetryTests(unittest.TestCase):
+    def _opener(self, errors, payload=b'<feed/>'):
+        calls = []
+
+        def opener(url, timeout=20):
+            calls.append(url)
+            if len(calls) <= len(errors):
+                raise errors[len(calls) - 1]
+            class Response:
+                def __enter__(self_inner):
+                    return self_inner
+
+                def __exit__(self_inner, *exc):
+                    return False
+
+                def read(self_inner, size):
+                    return payload
+            return Response()
+        return opener, calls
+
+    def test_retries_5xx_with_growing_delays(self):
+        sleeps = []
+        err = HTTPError('u', 503, 'Service Unavailable', {}, None)
+        opener, calls = self._opener([err, err])
+        out = fetch_feed(opener=opener, sleep=sleeps.append)
+        self.assertEqual(out, b'<feed/>')
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(sleeps, [30, 60])
+
+    def test_network_error_also_retried(self):
+        sleeps = []
+        opener, calls = self._opener([URLError('timed out')])
+        fetch_feed(opener=opener, sleep=sleeps.append)
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(sleeps, [30])
+
+    def test_gives_up_after_last_attempt(self):
+        sleeps = []
+        err = HTTPError('u', 503, 'Service Unavailable', {}, None)
+        opener, calls = self._opener([err] * 4)
+        with self.assertRaises(HTTPError):
+            fetch_feed(opener=opener, sleep=sleeps.append)
+        self.assertEqual(len(calls), 4)
+        self.assertEqual(sleeps, [30, 60, 120])
+
+    def test_client_error_raises_immediately(self):
+        sleeps = []
+        err = HTTPError('u', 404, 'Not Found', {}, None)
+        opener, calls = self._opener([err])
+        with self.assertRaises(HTTPError):
+            fetch_feed(opener=opener, sleep=sleeps.append)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(sleeps, [])
 
 
 if __name__ == '__main__':
