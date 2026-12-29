@@ -1,5 +1,5 @@
 {
- "items_considered": 33733,
+ "items_considered": 33793,
  "note": "مشتق ويُعاد بناؤه. عدد الجهات يعني كام جهة نشرت، لا يعني صحة الخبر.",
  "schema": 1,
  "stories": [
@@ -21302,6 +21302,38 @@
    "title": "محافظ القليوبية يستقبل رئيس التخطيط العمرانى ويستعرض إنجاز الأحوزة العمرانية"
   },
   {
+   "first_at": 1798548960000,
+   "id": "s2035980e39",
+   "independent_outlets": 3,
+   "items": [
+    {
+     "at": 1798548960000,
+     "id": "a6f6251b45a4c",
+     "outlet": "اليوم السابع",
+     "url": "https://news.google.com/rss/articles/CBMi_wNBVV95cUxPcTNLSXc5azBPb3V4SFBoRUtqUHRtdUYyaGVscTBncE5UaEZHQXZGT0tSb3AydXJ3R0x4NWZvM25XWGJLR1ZfZEUzdW5XZld4VDZBb01JdGRlYm00a3RJMzFxUXhqZjZzdWkwMlA4a2h5OW92ZEI5ODNVV0RIMWdZRHRjNWV0WWZMSWdXU2lMOGc0OEVuczB0RlBYOUV3TUVrc0ZONHJIdGVFWHBuTGFZVmE0eUxRMmg4NW14RjJDZjhQSXM5bGpPVEVua3ZfZWZZeEt5YnRoSjhLc29wTURFcXNmam1LaEJzc3JlMll6V2FNajk0ZjZ1WkRhem5TNHBHbmZTTVJhMmRDTFVLSE5NdVdDVmQzcWMwYjdqR1lERkgwR3BIMUdvV0tNajZRcnBib3lCb3E5Y2pPemQtQ3dfNkJHMTFFZHpJOEIxQkVuVGZZT1VwNEJiNGVXcTFXc1RwMmluSFVEc3Z6aFFZRW9MZXpCQlpkMjE3ZDZUcURVUWtseXoybTBvNWtKRjRvZGFQLXFwQjk0WTJhNWYzRnZPcGxCc1c2YVRfTFpINzRCZl91c2hreEdkcXNrRkF0WG13MTdaSzl5b3BVaEVjTXVfeFh5VDFHaHRkdEpxM0tMcjRVMklrUmpFVnJ3M3R3dGc2Z1lPNjZYWms1UGF3RUgw0gH6A0FVX3lxTE0yR2lsX29Wc0VrY3pOYWVFRHE2RndMS0xqSWJTY3hnMzVRaUlnZHpGSlBJODN5OVVxQzR3emdaRS1XZkJldWh1Q0cxX21aR05yMk1XeGdpUHR4YmNnWmp6Nl9kWlNaeWpVeTB3VkNmd1ZSMUpGYWdFV3kxNm5aM1Z0TnFSTlFpRGpmS2tWckFuRUtOTnE3akdEWm5QSHZBZk1JMFhBdU45dFRMaGlhY2VEZFh4SFJ3ekNQRHVMcTJqZDVzNlRGazZUaENOTnlTUDh0VkdCVF9oRWl4d1hjZ1pIeExEelh3Ulp3OVppZUJPdFoyM0c4X2hfMHJ3ellxazBpYkw0VWZsRmlDRHVvYkh4N2Y4ZTNlb2lwLWk1Rms1QVlHRWtUZEpvaEdkck5rZ1BaLWlnbTk3bFhCeVdmbzJHdlJ3c2hXVHc3YXpGcEdublBleVAtV0k4Y3lPdlpXVlVhOWJSZkQxcFd6TmFXZ2Z4b1FFVV9pNGh6d3k0NDY5eWJ3TTBWZnNRdm1tVUdINkhBNVd3QkJaZ3pSQl9xVTBwU09kMURsdmd6RVU0V1pkQ0VpM2dSWEN1WmJRdmZZUDNicTVWVlYySG9NRkthLU1HMzZiS012dEhpWTNBMjhCLUFOOUowVnR4QkRKaW5uM21BeW94Q3ZQaHJ3?oc=5"
+    },
+    {
+     "at": 1798561920000,
+     "id": "a42d96decd64f",
+     "outlet": "الشرق الأوسط",
+     "url": "https://news.google.com/rss/articles/CBMivwRBVV95cUxNNHFCT0JuV3gzYVFCcGRHRmxobTN2RVhvZWNCc3BNZ0xJejhLRmpRRkhWNjR0c1FURWN3VjJOQS1idEx0dWhuVjV2Vk55OGJmYlRVQUp1YUhzWl9ITVBERVZTR3lrdDhETUJpMjZ4MHZyU2VYZnhkdnFBY25kWFppN2tqMmp5bzE5WS00c2xqcFFlbTRQdWJKcmxHWTQzenFDYjIzcTBfbFMyS0xhdkoxWWJtZU5vbV9IcXdkSUNYV2tPYjNxTFVUMU5mMDlUNEkyUnhLYUMxcnNLREg0QTFnNTRyWjZQZFpQcmZ5RFdoYy1RclprNUZKY1JIb0ZZbGl3SkdLVjAyYUNoV0JzVmYtbE1BWUhIOGYxVHkxUW1nd0U3OHdJRUZjWm9TWllMVWlqNW8tTGtUeEFGQ1B5M3lTSUQzM29BdE5rR2JCSmdpYUhXbjlFZlVYVUlHdDdMTUlrWTdqWEJaOTNfQVF0akR1OEUycFRrRmN1ZkRrNjdoc3drSzVieEp5MU9PZGdzUFB3QjhEY2IwWTlVNVJfQ0h2NzVFdG1JR2N2VWZMRW10RFNZMW8xOGhOZzJmMXdwVHIyempwV2d3ckphbXJsb3pmVUVCcWJEaHI3VDVaMXd2RV9LVmY1blowS3JqTWZCMnhQU200R0h1RTM1NGZsMjRrT2ltWk5OdFBTclQzMS13SlQ0ZGthZDdXdDlKemJFZTNBVVpMNFBaWWxiWDVtZHBWbUxKY3R6RndfLUJNSXZ2VQ?oc=5"
+    },
+    {
+     "at": 1798568868000,
+     "id": "a094699f5a8fc",
+     "outlet": "CNN Arabic",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQRXRFcFFZeExEY0xNNlV0ZUo5ZjZRUDJCTTRsX3ZDcjl4bGM0S0F0MjZ3SF9KUlFvdm1uZGJuNHN5bHlQODNLVUctaDFDY0pDdW1NUncxOFFlNlNnN0Vfd2kxTWZXbHhjd3R1V1M3V3FWTXZKS1g0bTZPMFJuV0xWSnQ3V3FvOFctMllTWXRiU0xZOU5SRm4yZ0RqSDJvMldMYzdPYmQ4RnNTS3Y0YllNVnhDRGc?oc=5"
+    }
+   ],
+   "last_at": 1798568868000,
+   "outlets": [
+    "CNN Arabic",
+    "الشرق الأوسط",
+    "اليوم السابع"
+   ],
+   "title": "فخامة الرئيس السيسى: مصر تعتبر الأمن القومي العربي وحدة واحدة لا تتجزأ"
+  },
+  {
    "first_at": 1798444860000,
    "id": "sa2eb347f3a",
    "independent_outlets": 3,
@@ -26966,38 +26998,6 @@
     "المؤشر"
    ],
    "title": "6.4 مليار دولار إيرادات متوقّعة لـ”قناة السويس” بنهاية 2026"
-  },
-  {
-   "first_at": 1797510096000,
-   "id": "s2df8a7e040",
-   "independent_outlets": 3,
-   "items": [
-    {
-     "at": 1797510096000,
-     "id": "rb45f46be9ef0",
-     "outlet": "إكسترا نيوز (يوتيوب)",
-     "url": "https://www.youtube.com/watch?v=NRNHhsQwtyU"
-    },
-    {
-     "at": 1797513486000,
-     "id": "a235029841311",
-     "outlet": "بوابة الشروق",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPanFLb1NscUVzRTZzVDdkSU5mVnBIVnM3bGdSU08tdmE1R0pKY2JrUHZSZE1vMXRHUkpmMF8xdW1hcVZTd3ptanhtR1ZTZUVOcDJhUm82UlpuaFhDQks3eTd5dGt6NklMYXpNSnNhS1JrOC1EY21XUF9ucVZfcmhwVGo2R3FXMTlacXNWbjQtLVlHY3BWT01vd3ZYTXRwWGVUYlgwdW01UQ?oc=5"
-    },
-    {
-     "at": 1797514200000,
-     "id": "r960f21231e4e",
-     "outlet": "بوابة دار المعارف",
-     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE54b1N2bXhiejZ5NDZFXzh3Q0RGTzRQQl9mWkRsQ1ppUWFCTlpOVnNUVDhfMUNhR0hmTllqem5kb2pEdzBJNzJVcHdMRVR6QXZjSWc?oc=5"
-    }
-   ],
-   "last_at": 1797514200000,
-   "outlets": [
-    "إكسترا نيوز (يوتيوب)",
-    "بوابة الشروق",
-    "بوابة دار المعارف"
-   ],
-   "title": "وزير الصحة لإكسترا نيوز: معدلات الوفيات بأورام الكبد انخفضت بنسبة واضحة"
   }
  ]
 }
