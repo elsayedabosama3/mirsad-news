@@ -198,7 +198,12 @@ def collect(use_tv=True):
     for key, oname, sym, label in INDICES:
         try:
             daily = official_series(oname, 10)
-            intraday = official_series(oname, 0)
+            try:
+                intraday = official_series(oname, 0)
+            except Exception as e2:  # noqa: BLE001 - الجلسة الحية مش شرط؛ الإقفال يكفي
+                print("تنبيه: %s: قراءة الجلسة فشلت (%s) — بنكتب إقفال آخر جلسة بس."
+                      % (oname, e2), file=sys.stderr)
+                intraday = []
             series = [p["v"] for p in daily][-5:]
             if egx30 is None:
                 egx30 = series
@@ -283,6 +288,26 @@ def main():
     if errors:
         print("أخطاء في السحب: " + " | ".join(errors), file=sys.stderr)
     missing = [k for k, _, _, _ in INDICES if k not in blocks]
+    if missing:
+        # محاولة تانية للمؤشرات الناقصة: خدمة البورصة بتقطع الاتصال أحياناً من غير سبب
+        print("محاولة تانية للمؤشرات الناقصة (%s)…" % ", ".join(missing), file=sys.stderr)
+        time.sleep(15)
+        retry_errors = []
+        for key, oname, sym, label in INDICES:
+            if key in blocks:
+                continue
+            try:
+                daily = official_series(oname, 10)
+                try:
+                    intraday = official_series(oname, 0)
+                except Exception:  # noqa: BLE001
+                    intraday = []
+                blocks[key] = build_index(oname, sym, label, daily, intraday, {})
+            except Exception as e:  # noqa: BLE001
+                retry_errors.append("%s: %s" % (oname, e))
+        if retry_errors:
+            print("أخطاء في المحاولة التانية: " + " | ".join(retry_errors), file=sys.stderr)
+        missing = [k for k, _, _, _ in INDICES if k not in blocks]
     if missing:
         print("ناقص: %s — مفيش كتابة خالص (الملف مايتكتبش ببيانات جزئية)."
               % ", ".join(missing), file=sys.stderr)

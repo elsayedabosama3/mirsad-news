@@ -5,8 +5,11 @@ on:
     # الكرون على كل الأيام، وفلتر أيام التداول جوه الـjob (بوابة الأحد–الخميس تحت)
     # عشان الجدولة ما تقفش لما اليوم يكون محدد في الكرون.
     - cron: '*/30 8-12 * * *'
-    # قراءة بعد الإغلاق: ١٥:٠٠ القاهرة = ١٣:٠٠ UTC
+    # قراءات بعد الإغلاق: ١٥:٠٠ و١٥:٣٠ و١٦:٠٠ القاهرة = ١٣:٠٠ و١٣:٣٠ و١٤:٠٠ UTC
+    # (التلاتة عشان لو قراءة الإغلاق فشلت يكون فيه إعادة تلقائية قبل بكرة)
     - cron: '0 13 * * *'
+    - cron: '30 13 * * *'
+    - cron: '0 14 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -37,7 +40,16 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3 4; do
             git fetch -q origin main && git reset -q --hard origin/main
-            python3 scripts/egx.py --out data/egx.json --only-if-changed
+            ok=0
+            for a in 1 2 3; do
+              if python3 scripts/egx.py --out data/egx.json --only-if-changed; then ok=1; break; fi
+              echo "محاولة القراءة $a فشلت — إعادة بعد ٢٠ ثانية"
+              sleep 20
+            done
+            if [ "$ok" != "1" ]; then
+              echo "::error::تعذّر قراءة مؤشرات البورصة بعد ٣ محاولات."
+              exit 1
+            fi
             git add data/egx.json
             if git diff --cached --quiet; then echo "مفيش تغيير — مفيش كوميت"; exit 0; fi
             git commit -q -m "تحديث مؤشرات البورصة EGX30/EGX70/EGX100"
