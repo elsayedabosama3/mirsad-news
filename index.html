@@ -208,7 +208,21 @@ body{padding-bottom:0!important}
  .home-intro{margin-top:18px;margin-bottom:12px}
  .home-actions{margin-bottom:14px;grid-template-columns:repeat(4,minmax(130px,1fr))}
 }
-</style><link rel="stylesheet" href="styles/design-system.css"></head><body>
+</style><link rel="stylesheet" href="styles/design-system.css"><style>
+.ytcta{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px 14px;margin:0 0 14px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#0a1428,#16294a);border:1px solid #21334f;color:#fff;box-shadow:0 4px 14px #0a14281f}
+.ytcta-ic{width:44px;height:44px;border-radius:12px;background:#e00;display:grid;place-items:center;flex:0 0 auto}
+.ytcta-ic svg{width:26px;height:26px;display:block}
+.ytcta-tx{min-width:0}
+.ytcta-tx b{display:block;font-size:1rem;margin-bottom:2px}
+.ytcta-tx p{margin:0;font-size:.82rem;line-height:1.6;color:#c9d6ea}
+.ytcta-ac{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.ytbtn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;font:inherit;font-size:.82rem;font-weight:700;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.ytbtn.ytplay{background:#e00;color:#fff}
+.ytbtn.ytsub{background:#fff;color:#0a1428;border-color:#80868f}
+body.dark .ytcta{background:linear-gradient(135deg,#0b1730,#152743);border-color:#243450}
+body.dark .ytbtn.ytsub{background:#eef1fa;color:#0a1428}
+@media(max-width:560px){.ytcta{padding:12px}.ytcta-ac .ytbtn{flex:1;justify-content:center}}
+</style></head><body>
 <nav id="bn"></nav><div id="topbar"></div><div id="ban"></div><header><img src="logo.png" alt=""><h1 id="hTitle">مِرصد</h1>
 <button class="ib" aria-label="بحث" onclick="srch()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
 <button class="ib" aria-label="الإشعارات" onclick="topicsSheet()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16v-5a6 6 0 0 0-12 0v5l-2 2h16z"/><path d="M10 21h4"/></svg></button>
@@ -327,6 +341,10 @@ function stripP(){return`<div class="cstrip" style="grid-area:strip">${navList()
 function socF(){const k=[['fb','#1877f2','f'],['yt','#e00','▶'],['xx','#000','X'],['wa','#25d366','W']].filter(x=>lbl(x[0]));return`<footer class="sfoot"><span>© ${new Date().getFullYear()} مرصد .. جميع الحقوق محفوظة</span><span class="lg"><a href="${WEB}legal/privacy.html" target="_blank">الخصوصية</a> · <a href="${WEB}legal/terms.html" target="_blank">الشروط</a> · <a href="${WEB}legal/copyright.html" target="_blank">حقوق النشر</a> · <a href="${WEB}legal/transparency.html" target="_blank">الشفافية</a></span><span class="soc">${k.map(x=>`<a href="${esc(lbl(x[0]))}" target="_blank" rel="noopener" style="background:${x[1]}">${x[2]}</a>`).join('')}</span></footer>`}
 let VID=null;
 const VURL='https://elsayedabosama3.github.io/mirsad-news/data/videos.json';
+// قناة مرصد الاقتصادية على يوتيوب: نفس القناة اللي data/videos.json بيتحدّث منها (sync_youtube.py)
+const YT_URL='https://www.youtube.com/@mirsad.economy',YT_VIDEOS=YT_URL+'/videos',YT_SUB=YT_URL+'?sub_confirmation=1';
+const YTSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.5A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.8 1.8C4.7 19 12 19 12 19s7.3 0 8.8-.5a2.5 2.5 0 0 0 1.8-1.8C23 15.2 23 12 23 12z"/><path fill="#e00" d="M10 15.5v-7l6 3.5z"/></svg>';
+function ytCta(){return `<section class="ytcta" aria-label="قناة مرصد الاقتصادية على يوتيوب"><span class="ytcta-ic">${YTSVG}</span><div class="ytcta-tx"><b>مرصد الاقتصادية على يوتيوب</b><p>فيديوهات وتحليلات اقتصادية كل يوم. شوف أحدث الفيديوهات، واشترك في القناة عشان يوصلك كل جديد.</p></div><div class="ytcta-ac"><a class="ytbtn ytplay" href="${YT_VIDEOS}" target="_blank" rel="noopener">▶ شوف على يوتيوب</a><a class="ytbtn ytsub" href="${YT_SUB}" target="_blank" rel="noopener">اشترك في القناة</a></div></section>`}
 async function vidLoad(){try{const r=await fetch(VURL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!Array.isArray(j.videos))return;if(JSON.stringify(j)===JSON.stringify(VID))return;VID=j;try{localStorage.setItem('rmVID',JSON.stringify(j))}catch(e){}if(!S.admin&&!$('#sh').className&&(S.view==='vid'||(S.view==='cat'&&S.brand)))render()}catch(e){}}
 function openVid(){S.view='vid';S.q='';S.gov='';S.brand='';render();scrollTo(0,0);vidLoad()}
 setInterval(()=>{if(S.view==='vid')vidLoad()},300000);
@@ -351,7 +369,7 @@ function renderOwn(){
 function viewOwn(id){const x=ownItems().find(y=>y.id===id);if(!x)return;sheet(`<div class="art"><div class="bar"><button onclick="closeSheet()">رجوع</button>${x.url?`<button onclick="window.open('${fbUrl(x.url)}','_blank','noopener')">فتح على فيسبوك</button>`:''}</div><h3>${titleHTML(x.title)}</h3><p class="mut">${esc(x.pn)}${x.at?' · '+ago(x.at):''}</p>${x.img?`<img class="thumb" src="${esc(ownSrc(x.img))}" alt="">`:''}${x.video&&/^https?:/.test(x.video)?`<video controls playsinline style="width:100%;border-radius:12px" src="${esc(x.video)}"></video>`:''}${x.text?`<p>${esc(x.text).replace(/\n/g,'<br>')}</p>`:''}${x.src?`<p class="mut">نقلا عن: ${esc(x.src)}</p>`:''}</div>`)}
 function renderHome(){
  if(S.view==='vid')return renderVid();if(S.view==='own')return renderOwn();if(S.view==='cat')return renderCat();if(S.view==='fol')return renderFol();
- $('#v').innerHTML=`<section class="home-intro"><div><span class="home-kicker">مِرصد الإخباري</span><h2>المشهد الإخباري</h2><p>نرصد الحدث.. وننقل الحقيقة</p></div><span class="home-live"><i></i> متابعة مستمرة</span></section><div class="home-actions"><button onclick="openCat('الكل')"><span class="ha-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg></span><b>كل الأخبار</b></button><button onclick="openCat('محفوظ')"><span class="ha-icon"><svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg></span><b>المحفوظات</b></button><button onclick="openVid()"><span class="ha-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/></svg></span><b>مرصد الاقتصادية</b></button><button onclick="openOwn()"><span class="ha-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></span><b>خاص لمرصد</b></button></div>${brandStrip()}<div class="pg">${heroP()}${egxStrip()}${goldStrip()}${latP()}${vidP()}${stripP()}${mostP()}${secL()}</div>${catBlocks()}${brandScreens()}${(X.market||[]).length?marketStrip():''}${welP()}${socF()}`;
+ $('#v').innerHTML=`<section class="home-intro"><div><span class="home-kicker">مِرصد الإخباري</span><h2>المشهد الإخباري</h2><p>نرصد الحدث.. وننقل الحقيقة</p></div><span class="home-live"><i></i> متابعة مستمرة</span></section><div class="home-actions"><button onclick="openCat('الكل')"><span class="ha-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg></span><b>كل الأخبار</b></button><button onclick="openCat('محفوظ')"><span class="ha-icon"><svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg></span><b>المحفوظات</b></button><button onclick="openVid()"><span class="ha-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/></svg></span><b>مرصد الاقتصادية</b></button><button onclick="openOwn()"><span class="ha-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></span><b>خاص لمرصد</b></button></div>${ytCta()}${brandStrip()}<div class="pg">${heroP()}${egxStrip()}${goldStrip()}${latP()}${vidP()}${stripP()}${mostP()}${secL()}</div>${catBlocks()}${brandScreens()}${(X.market||[]).length?marketStrip():''}${welP()}${socF()}`;
  if(heroSlides().length){paintHero();resetHT()}else clearInterval(HT)}
 function renderCat(){
  let l=pub();if(S.cat==='محفوظ')l=l.filter(n=>D.saved.includes(n.id));else if(S.cat!=='الكل')l=l.filter(n=>n.cat===S.cat);
