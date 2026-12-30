@@ -1,10 +1,10 @@
 {
- "added_last_run": 60,
- "duplicates_last_run": 250,
- "last_run_ms": 1798613265850,
+ "added_last_run": 0,
+ "duplicates_last_run": 310,
+ "last_run_ms": 1798617431831,
  "rejected_last_run": 0,
  "schema": 1,
  "source_items_seen": 310,
- "total_before": 33851,
+ "total_before": 33911,
  "total_items": 33911
 }
