@@ -44,8 +44,8 @@ def _iso_to_ms(iso):
     return int(d.timestamp() * 1000)
 
 
-def sources_line(article):
-    return " | ".join(f"{s['name']}: {s['url']}" for s in article.get("sources", []))
+# المصادر بتتحفظ كبيانات في ملف المقال (content/articles/<slug>.json) للمراجعة
+# والتدقيق، ومش بتتحط في عنصر النشر: مفيش لينكات جوه نص الخبر ولا في المنشور.
 
 
 def to_scheduled_item(article):
@@ -66,7 +66,7 @@ def to_scheduled_item(article):
         "by": config.ARTICLE_BY,
         "status": "queued",
         "origin": config.ARTICLE_ORIGIN,
-        "refs": sources_line(article),
+        "refs": "",
     }
 
 
@@ -109,7 +109,7 @@ def to_news_item(article):
         "by": config.ARTICLE_BY,
         "auto": 0,
         "autoPublished": 0,
-        "refs": sources_line(article),
+        "refs": "",
     }
 
 
@@ -117,6 +117,8 @@ def export(article, write=False):
     ok, why = gate.can_publish(article)
     if not ok:
         return {"ok": False, "reason": why}
+    if re.search(r"https?://", art_mod.body_text(article)):
+        return {"ok": False, "reason": "نص الخبر فيه رابط — القاعدة: مفيش لينكات جوه نص الخبر"}
 
     scheduled_doc = store.read_json(config.SCHEDULED) or {}
     paused = bool(scheduled_doc.get("paused"))

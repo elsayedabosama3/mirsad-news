@@ -73,8 +73,8 @@ def check(article, index=None, verify=False):
     checks.append(_check("عدد المصادر", len(srcs) >= config.MIN_SOURCES, f"{len(srcs)} مصدر"))
     checks.append(_check("المصادر من نطاقات مختلفة", len(domains) >= 2, "، ".join(sorted(domains))))
     raw_urls = re.findall(r"https?://\S+", art_mod.body_text(article))
-    checks.append(_check("مفيش روابط خام في نص المقال", not raw_urls,
-                         f"{len(raw_urls)} رابط في النص" if raw_urls else "نضيف", "warn"))
+    checks.append(_check("مفيش روابط في نص الخبر", not raw_urls,
+                         f"{len(raw_urls)} رابط في النص" if raw_urls else "نضيف"))
 
     links = article.get("internal_links") or []
     site_links = [l for l in links if str(l.get("url", "")).startswith(config.SITE)]

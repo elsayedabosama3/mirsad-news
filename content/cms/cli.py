@@ -61,6 +61,17 @@ def cmd_submit(args):
     print(gate.submit(art_mod.load(args.slug)))
 
 
+def cmd_review(args):
+    art = art_mod.load(args.slug)
+    sources = None
+    if args.verify_sources:
+        sources = seo.verify_links([s["url"] for s in (art.get("sources") or [])])
+        bad = {u: r for u, r in sources.items() if not r["ok"]}
+        print("  المصادر:", f"{len(sources) - len(bad)}/{len(sources)} شغال" +
+              (f" | فاشل: {list(bad)}" if bad else ""))
+    print(gate.record_review(art, args.reviewer, args.verdict, args.notes, sources))
+
+
 def cmd_approve(args):
     art = art_mod.load(args.slug)
     res = gate.approve(art, args.actor, args.role, args.reason)
@@ -137,6 +148,14 @@ def main(argv=None):
     s = sub.add_parser("submit", help="إرسال للمراجعة")
     s.add_argument("slug")
     s.set_defaults(fn=cmd_submit)
+
+    rv = sub.add_parser("review", help="تسجيل مراجعة المحتوى (ChatGPT) + التحقق من المصادر")
+    rv.add_argument("slug")
+    rv.add_argument("--reviewer", required=True)
+    rv.add_argument("--verdict", required=True, choices=["pass", "fail"])
+    rv.add_argument("--notes", default="")
+    rv.add_argument("--verify-sources", action="store_true", help="افتح كل مصدر فعليًا وسجّل النتيجة")
+    rv.set_defaults(fn=cmd_review)
 
     ap = sub.add_parser("approve", help="اعتماد")
     ap.add_argument("slug")

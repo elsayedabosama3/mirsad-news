@@ -1,6 +1,7 @@
 """اختبارات النظام على بيانات حقيقية: التطبيع، التكرار، البوابة، التصدير."""
 import json
 import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -26,6 +27,28 @@ def make_article(**over):
     }
     base.update(over)
     return base
+
+
+def verified_sources(art, ok=True):
+    return {s["url"]: {"status": 200 if ok else 404, "ok": ok} for s in art["sources"]}
+
+
+class TempRepo(unittest.TestCase):
+    """الاختبارات ما تكتبش في المستودع: مسارات مؤقتة للمقالات والسجل والتقارير."""
+
+    def setUp(self):
+        self._tmp = tempfile.mkdtemp(prefix="cms-test-")
+        self._saved = (config.ARTICLES_DIR, config.DATA_DIR, config.OUT_DIR, config.AUDIT_FILE)
+        config.ARTICLES_DIR = os.path.join(self._tmp, "articles")
+        config.DATA_DIR = os.path.join(self._tmp, "data")
+        config.OUT_DIR = os.path.join(self._tmp, "out")
+        config.AUDIT_FILE = os.path.join(self._tmp, "data", "audit.jsonl")
+        for d in (config.ARTICLES_DIR, config.DATA_DIR, config.OUT_DIR):
+            os.makedirs(d, exist_ok=True)
+
+    def tearDown(self):
+        config.ARTICLES_DIR, config.DATA_DIR, config.OUT_DIR, config.AUDIT_FILE = self._saved
+        shutil.rmtree(self._tmp, ignore_errors=True)
 
 
 class TestArabic(unittest.TestCase):
@@ -55,22 +78,53 @@ class TestDedupe(unittest.TestCase):
         self.assertLess(score, config.DUP_WARN)
 
 
-class TestGate(unittest.TestCase):
+class TestGate(TempRepo):
     def test_export_refused_before_approval(self):
         art = make_article(status="submitted")
         ok, why = gate.can_publish(art)
         self.assertFalse(ok)
         self.assertIn("مش معتمدة", why)
 
-    def test_approve_then_export_allowed(self):
+    def test_approve_refused_without_review(self):
         art = make_article(status="submitted")
-        res = gate.approve(art, "Elsayed Mohamed", "chairman", "معتمد من صاحب الموقع بعد مراجعة الأرقام")
+        res = gate.approve(art, "Elsayed Mohamed", "chairman", "اعتماد بعد مراجعة الأرقام والمصادر")
+        self.assertFalse(res["ok"])
+        self.assertIn("مراجعة", res["reason"])
+
+    def test_approve_refused_when_sources_not_verified(self):
+        art = make_article(status="submitted")
+        gate.record_review(art, "ChatGPT", "pass", "المراجعة تمام", verified_sources(art, ok=False))
+        res = gate.approve(art, "Elsayed Mohamed", "chairman", "اعتماد بعد مراجعة الأرقام والمصادر")
+        self.assertFalse(res["ok"])
+        self.assertIn("المصادر", res["reason"])
+
+    def test_approve_refused_when_review_failed(self):
+        art = make_article(status="submitted")
+        gate.record_review(art, "ChatGPT", "fail", "فيه أرقام مش مدعومة", verified_sources(art))
+        res = gate.approve(art, "Elsayed Mohamed", "chairman", "اعتماد بعد مراجعة الأرقام والمصادر")
+        self.assertFalse(res["ok"])
+
+    def test_review_then_approve_then_export_allowed(self):
+        art = make_article(status="submitted")
+        rv = gate.record_review(art, "ChatGPT", "pass", "المراجعة تمام والمصادر مؤكدة", verified_sources(art))
+        self.assertTrue(rv["ok"])
+        self.assertTrue(rv["sources_verified"])
+        res = gate.approve(art, "Elsayed Mohamed", "chairman", "اعتماد آلي بعد مراجعة ناجحة للمحتوى والمصادر")
         self.assertTrue(res["ok"])
         ok, _ = gate.can_publish(art)
         self.assertTrue(ok)
 
+    def test_body_change_after_review_voids_it(self):
+        art = make_article(status="submitted")
+        gate.record_review(art, "ChatGPT", "pass", "المراجعة تمام والمصادر مؤكدة", verified_sources(art))
+        art["body"][1]["p"] = "نص مختلف تماما"
+        res = gate.approve(art, "Elsayed Mohamed", "chairman", "اعتماد بعد مراجعة الأرقام والمصادر")
+        self.assertFalse(res["ok"])
+        self.assertIn("اتغيّر", res["reason"])
+
     def test_body_change_after_approval_voids_it(self):
         art = make_article(status="submitted")
+        gate.record_review(art, "ChatGPT", "pass", "المراجعة تمام والمصادر مؤكدة", verified_sources(art))
         gate.approve(art, "Elsayed", "chairman", "اعتماد بعد مراجعة المصادر والأرقام")
         art["body"][1]["p"] = "نص مختلف تماما"
         ok, why = gate.can_publish(art)
@@ -98,17 +152,19 @@ class TestSeo(unittest.TestCase):
         checks = seo.check(make_article(), index=None)
         self.assertTrue(checks["passed"], checks["failures"])
 
-    def test_raw_url_in_body_warns(self):
+    def test_raw_url_in_body_fails(self):
         art = make_article()
         art["body"][1]["p"] = "شوف https://example.com/kbir للتفاصيل"
         checks = seo.check(art, index=None)
-        warn = [c for c in checks["items"] if c["name"] == "مفيش روابط خام في نص المقال"][0]
-        self.assertEqual(warn["status"], "warn")
+        item = [c for c in checks["items"] if c["name"] == "مفيش روابط في نص الخبر"][0]
+        self.assertEqual(item["status"], "fail")
+        self.assertFalse(checks["passed"])
 
 
-class TestExportShape(unittest.TestCase):
+class TestExportShape(TempRepo):
     def test_news_item_matches_repo_schema(self):
         art = make_article(status="submitted", publish_at="2027-01-10T10:00:00+02:00")
+        gate.record_review(art, "ChatGPT", "pass", "المراجعة تمام والمصادر مؤكدة", verified_sources(art))
         gate.approve(art, "Elsayed", "chairman", "اعتماد بعد مراجعة الأرقام والمصادر")
         item = schedule.to_news_item(art)
         real = json.load(open(os.path.join(os.environ.get("MIRSAD_REPO", "."), "data", "news.json"),
@@ -118,6 +174,23 @@ class TestExportShape(unittest.TestCase):
         self.assertEqual(item["origin"], "own")
         self.assertEqual(item["cat"], "مقالات")
         self.assertEqual(item["auto"], 0)
+
+    def test_exported_item_has_no_links_or_refs(self):
+        art = make_article(status="submitted", publish_at="2027-01-10T10:00:00+02:00")
+        gate.record_review(art, "ChatGPT", "pass", "المراجعة تمام والمصادر مؤكدة", verified_sources(art))
+        gate.approve(art, "Elsayed", "chairman", "اعتماد بعد مراجعة الأرقام والمصادر")
+        for item in (schedule.to_news_item(art), schedule.to_scheduled_item(art)):
+            self.assertEqual(item["refs"], "")
+            self.assertNotIn("http", item["b"])
+
+    def test_export_refuses_body_with_links(self):
+        art = make_article(status="submitted", publish_at="2027-01-10T10:00:00+02:00")
+        art["body"][1]["p"] = art["body"][1]["p"] + " https://example.com/x"
+        gate.record_review(art, "ChatGPT", "pass", "المراجعة تمام والمصادر مؤكدة", verified_sources(art))
+        gate.approve(art, "Elsayed", "chairman", "اعتماد بعد مراجعة الأرقام والمصادر")
+        res = schedule.export(art, write=False)
+        self.assertFalse(res["ok"])
+        self.assertIn("رابط", res["reason"])
 
     def test_item_id_is_stable(self):
         art = make_article()
@@ -131,6 +204,15 @@ class TestRealRepoData(unittest.TestCase):
     def setUp(self):
         if not os.path.exists(config.NEWS):
             self.skipTest("مفيش data/news.json")
+        self._tmp = tempfile.mkdtemp(prefix="cms-index-")
+        self._saved = (config.INDEX_FILE, config.OUT_DIR)
+        config.INDEX_FILE = os.path.join(self._tmp, "content_index.json")
+        config.OUT_DIR = self._tmp
+
+    def tearDown(self):
+        if getattr(self, "_saved", None):
+            config.INDEX_FILE, config.OUT_DIR = self._saved
+            shutil.rmtree(self._tmp, ignore_errors=True)
 
     def test_inventory_runs_on_real_data(self):
         idx = inventory.build()
