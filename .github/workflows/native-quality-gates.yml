@@ -13,6 +13,11 @@ on:
       - 'android/**'
       - '.github/workflows/native-quality-gates.yml'
   workflow_dispatch:
+    inputs:
+      publish:
+        description: 'انشر release للإصدار الحالي (3.0.0 / build 21) — الافتراضي لأ'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -209,7 +214,9 @@ jobs:
 
   publish-release:
     name: Publish verified Mirsad Android 3.0.0 build 21
-    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[publish-mirsad-3.0.0]')
+    # النشر مبقى مستحيل يتفتح بكوميت: لازم تشغيل يدوي (workflow_dispatch) مع تحديد publish=true.
+    # سبب التغيير: ٣١ ديسمبر كوميت رسالته فيها العلامة القديمة فتح النشر بالغلط.
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.publish == 'true'
     needs: android-quality
     runs-on: ubuntu-latest
     permissions:
