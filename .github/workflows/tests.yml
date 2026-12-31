@@ -30,6 +30,8 @@ jobs:
         run: python3 scripts/test_publish_scheduled.py
       - name: Test YouTube feed synchronization
         run: python3 scripts/test_sync_youtube.py
+      - name: Test the APK download link matches the shipped version
+        run: python3 scripts/test_apk_link.py
   worker-tests:
     runs-on: ubuntu-latest
     steps:

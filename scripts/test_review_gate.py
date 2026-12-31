@@ -80,6 +80,12 @@ def make_repo(titles=None, mode='auto', allow_auto=True, pol=None, rules=None, r
         json.dumps({'sources': [src]}, ensure_ascii=False), encoding='utf-8')
     (root / 'data' / 'news.json').write_text(
         json.dumps({'version': 1, 'news': []}, ensure_ascii=False), encoding='utf-8')
+    # كل مستودع اختبار بيطلع بقائمة موافقين زي الإنتاج بالظبط؛ غيابها حالة
+    # استثنائية بيتغطيها اختبار لوحده (فشل مغلق).
+    (root / 'data' / 'approvers.json').write_text(
+        json.dumps({'version': 1, 'approvers': [
+            {'ref': _ref('chief@mirsad.news'), 'name': 'رئيس التحرير', 'role': 'editor_in_chief'}
+        ]}, ensure_ascii=False), encoding='utf-8')
     if raw_policy is not None:
         (root / 'data' / 'publish_policy.json').write_text(raw_policy, encoding='utf-8')
     elif pol is not None:
@@ -297,12 +303,13 @@ def main():
     r3 = make_repo(allow_auto=False, pol=policy())
     run(IMPORT, r3)
     i3 = news_of(r3)[0]['id']
-    missing = str(Path(r3) / 'data' / 'approvers.json')
+    missing = str(Path(r3) / 'data' / 'no-approvers-here.json')
     proc = run(APPROVE, r3, '--approve', i3, *APPROVER, '--reason', REASON, approvers=missing)
     rows3 = [x for x in audit_of(r3) if x['action'] == 'approved']
-    check('غياب قائمة الموافقين ميكسرش النشر', proc.returncode == 0, (proc.stdout + proc.stderr)[-300:])
-    check('غياب القائمة بيتسجل verified=false في التدقيق',
-          bool(rows3) and rows3[0]['actor'].get('verified') is False,
+    check('غياب قائمة الموافقين يوقف الاعتماد (فشل مغلق)', proc.returncode != 0,
+          (proc.stdout + proc.stderr)[-300:])
+    check('غياب القائمة مابيسجّلش قرار اعتماد',
+          not [x for x in rows3 if x['action'] == 'approved'],
           json.dumps(rows3[:1], ensure_ascii=False))
 
     # ===== 9) سجل التدقيق: لصق ذري وقفل بين العمليات =====

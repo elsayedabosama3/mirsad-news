@@ -265,7 +265,8 @@ APPROVERS_PATH = os.environ.get('MIRSAD_APPROVERS_PATH', 'data/approvers.json')
 def load_approvers(path=None):
     """قائمة الموافقين المعتمدين: مرجع مجزّأ + اسم + دور. مفيش أي بريد فيها.
 
-    بترجع None لو الملف مش موجود (يعني التحقق المتشدد مش مفعّل)، أو قائمة.
+    بترجع None لو الملف مش موجود، و`validate_approver` بيرفض القرار في الحالة دي.
+    الغياب مش معناه «مفيش تحقق» — معناه إن الضابط نفسه مش متظبط.
     """
     p = path or APPROVERS_PATH
     if not os.path.exists(p):
@@ -287,10 +288,10 @@ def validate_approver(actor, approvers=None):
                         + ' / '.join(APPROVER_ROLES.values()) + ')')
     rows = load_approvers() if approvers is None else approvers
     if rows is None:
-        # مفيش قائمة موافقين: القرار بيمشي زي الأول، بس التدقيق بيسجّل إن الهوية
-        # ما اتحققتش من قائمة معتمدة.
-        a['identityVerified'] = False
-        return a
+        # فشل مغلق: غياب قائمة الموافقين كان بيخلي أي قرار يعدّي بهوية غير متحققة.
+        # الاعتماد بلا قائمة معتمدة = مفيش اعتماد.
+        raise GateError('قائمة الموافقين المعتمدين مش موجودة (data/approvers.json) — '
+                        'الاعتماد موقوف لحد ما القائمة ترجع.')
     ref = actor_ref(a['email'])
     match = next((r for r in rows if str((r or {}).get('ref') or '') == ref), None)
     if match is None:
