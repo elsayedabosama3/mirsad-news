@@ -1,5 +1,5 @@
 {
- "items_considered": 34221,
+ "items_considered": 34279,
  "note": "مشتق ويُعاد بناؤه. عدد الجهات يعني كام جهة نشرت، لا يعني صحة الخبر.",
  "schema": 1,
  "stories": [
@@ -21302,6 +21302,38 @@
    "title": "محافظ القليوبية يستقبل رئيس التخطيط العمرانى ويستعرض إنجاز الأحوزة العمرانية"
   },
   {
+   "first_at": 1798718640000,
+   "id": "s81a7e9367f",
+   "independent_outlets": 3,
+   "items": [
+    {
+     "at": 1798718640000,
+     "id": "a5395e0391863",
+     "outlet": "المصري اليوم",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9QbHAySXRxbktXeWxMUGNNTkhWQ2lPTVJFbFpiOXNiWUJOWmRUR2hUaElqZ3hpSlphSG1xei00UmcxcDJJcXdXV3V3cmZLQ0FFM3d1Z19TUWRSdHJFUmJr?oc=5"
+    },
+    {
+     "at": 1798728660000,
+     "id": "a03a72eee33e8",
+     "outlet": "annahar.com",
+     "url": "https://news.google.com/rss/articles/CBMitwNBVV95cUxQZHFrTzd4VDJpbS1RY3lFUkU5RFp6aUhiWFdTMjJ4MzNIOEpxZXpObE9vSnN3VEFpNGIzR1pIWmFOYk14YVZiX0ZUWi1DSldTWkxfQ0xlUVlFZVJrWGFlVEROV1RPT3l6eTJYY280anJvXzl6VG1MR2tFMU1EMjZqeXZVaDBwSDJYaVdWN3cxanRkTXVzZzJyUUR4eUUxcE5weFJIcnluSUxxWmxYOWw2clRrQkRKNVJiczZrSGs3Y1BObGE3X2JHWlh2Q2F4VXhmMWhUS2x2VDdIZUlaalR5N0dEYzFlZmFCNWVVQ1U0X0t1TGpwSTJoYVRWc202Y191QnN2VXk4MnkwR1RkRzhYdGNjTlN3UFV2Zk10SVFKay1nWmRuYk02eVdPUzdXaGZndUdfMExjOERTbzl1eEhrWG5vajlMam9lVFYwWjdMVDVlUEpWMnlkU3dkTEZXRmFKMTVOTk9YaUdXNWVFSi1wRURFZjRHTVdOR3gwdndZX3BDRFVRb0J4dVd1aHphb1M5SjliTWhxZXY2NV81bDZOSlpzZDE3XzVjSXNwQXpWODdYZ0d6a2ZN?oc=5"
+    },
+    {
+     "at": 1798732869000,
+     "id": "a88cb56f64de8",
+     "outlet": "الجزيرة نت",
+     "url": "https://news.google.com/rss/articles/CBMizgJBVV95cUxQZEJJOE9Wd0xDUkRLTjY3ZkVHWDU1am85YjVfTEVwbVludHhDbXIwdjVPR2k0aldWRGpqWVVsclJoQ1h6cVFQWGVOWkt4dmFWRUhLSW0zNTQxY1R1VGJIM3VhNG9UeVlNbXlUak5oVTNYY1k2cVk4VXhpTnQ4bTlCNzlCZ1ZtUmMyNUNtSWhTZWRaZ2FCOC1GLS1waEtnMi1BbmF0a0hMNFRJbGl5Rm1CZHRFb1RRajBnSzJwNGFOdERIQ3lPblBmbWtjcmJfcnFoTTVNSzMyRUswVzdTY0M1by01RXVHc1BUaTQ2cDUyOVhvc0RrYmw4MFZoRGdYSTF6M1NNY0g0N3hKZktFazVuU2ZjYU1yNVNxTVVlUnFBV2pqQ0g5VkhSamtsVl9qcUM0MHFvY2lTZmp5bEt1ZHZZUzFOZ2hWejJjMHZwblJ3?oc=5"
+    }
+   ],
+   "last_at": 1798732869000,
+   "outlets": [
+    "annahar.com",
+    "الجزيرة نت",
+    "المصري اليوم"
+   ],
+   "title": "معتمد جمال يعلن تشكيل الزمالك لمواجهة الشرقية إنبي في كأس مصر"
+  },
+  {
    "first_at": 1798560000000,
    "id": "sb52b45b799",
    "independent_outlets": 3,
@@ -26966,38 +26998,6 @@
     "بوابة الأهرام"
    ],
    "title": "القنوات الناقلة لنهائي كأس القارات للأندية.. باريس سان جيرمان ضد صن داونز"
-  },
-  {
-   "first_at": 1797482075000,
-   "id": "sb8f18fd6cf",
-   "independent_outlets": 3,
-   "items": [
-    {
-     "at": 1797482075000,
-     "id": "af9059b6fb59f",
-     "outlet": "شبكة تواصل الإخبارية",
-     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1pc2RXQnJEZ1BCeHptMFlTN0VhYjFXMXBVekZQbWhwWlRYbGhPNnowVzNEeFVVMHFURUpmVjFSa3lPQThLYVp4LTF1TnFkd2FGMlBZ?oc=5"
-    },
-    {
-     "at": 1797515371000,
-     "id": "a1f62d5a736d9",
-     "outlet": "البورصة نيوز",
-     "url": "https://alborsaanews.com/2026/12/17/2014371"
-    },
-    {
-     "at": 1797517492000,
-     "id": "a453cb5c5c664",
-     "outlet": "جريدة البورصة",
-     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBmZWpoejRtVDN0OUpMRWgwZC1NUk45WURLb0Q3TG5xUDNKdWFIcDhad2ZMZmZKdk5oVW9BY2lrUW1EQXJrbXhOd1hmZC1JRUg2QUxya0tB?oc=5"
-    }
-   ],
-   "last_at": 1797517492000,
-   "outlets": [
-    "البورصة نيوز",
-    "جريدة البورصة",
-    "شبكة تواصل الإخبارية"
-   ],
-   "title": "سعر الدولار اليوم مقابل الجنيه في مصر الخميس 17/12/2026.. ماذا حدث لـ\"الأخضر\" قبل إعلان الفائدة على الجنيه؟"
   }
  ]
 }
