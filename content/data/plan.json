@@ -1,0 +1,286 @@
+{
+ "built_at": 1798723722513,
+ "weeks": 2,
+ "cadence": "3 مقالات أسبوعيًا (أحد/ثلاثاء/خميس) 10:00 القاهرة",
+ "slots": [
+  {
+   "slot": 1,
+   "date": "2027-01-03",
+   "weekday_ar": "الأحد",
+   "publish_at": "2027-01-03T10:00:00+02:00",
+   "kind": "evergreen",
+   "category": "مقالات",
+   "topic": "سعر الدولار",
+   "demand_evidence": {
+    "google_suggestions": 36,
+    "intent_hits": 53,
+    "demand_score": 142,
+    "source": "google_suggest",
+    "sample_queries": [
+     "سعر الدولار",
+     "سعر الدولار 2026",
+     "سعر الدولار 2026 1 1",
+     "سعر الدولار 2026 اليوم",
+     "سعر الدولار 2026 شهر 2",
+     "سعر الدولار 2026 شهر 3"
+    ]
+   },
+   "our_coverage_items": 8,
+   "coverage_sample": [
+    "سعر الدولار في مصر يعود للارتفاع رغم التدفقات القياسية للأموال الساخنة",
+    "سعر الدولار يرتفع مقابل الجنيه في بنكين مع بداية تعاملات الخميس",
+    "سعر الذهب اليوم في مصر ينخفض مع بداية تعاملات الخميس"
+   ],
+   "dedupe_guard": {
+    "best_existing_similarity": 0.189,
+    "closest_existing": "سعر الدولار يرتفع مقابل الجنيه في بنكين مع بداية تعاملات الخميس",
+    "limit": 0.62
+   },
+   "internal_links": [
+    {
+     "anchor": "سعر الدولار يرتفع مقابل الجنيه في بنكين مع بداية تعاملات الخميس",
+     "url": "https://elsayedabosama3.github.io/mirsad-news/n/ae1551939def1.html"
+    },
+    {
+     "anchor": "سعر الدولار في مصر يعود للارتفاع رغم التدفقات القياسية للأموال الساخنة",
+     "url": "https://elsayedabosama3.github.io/mirsad-news/n/a347fd7cbe6ed.html"
+    },
+    {
+     "anchor": "سعر الذهب اليوم في مصر ينخفض مع بداية تعاملات الخميس",
+     "url": "https://elsayedabosama3.github.io/mirsad-news/n/a449e96e0e8eb.html"
+    },
+    {
+     "anchor": "سعر اليورو في مصر اليوم الاثنين 28/12/2026.. ختام التعاملات",
+     "url": "https://elsayedabosama3.github.io/mirsad-news/n/a9571b42306df.html"
+    }
+   ],
+   "angle": "شرح دائم: الأرقام الحالية + كيف تُحسب + ما الذي يحرّكها، بلغة قارئ غير متخصص."
+  },
+  {
+   "slot": 2,
+   "date": "2027-01-05",
+   "weekday_ar": "الثلاثاء",
+   "publish_at": "2027-01-05T10:00:00+02:00",
+   "kind": "trending",
+   "category": "مقالات",
+   "topic": "التصالح في مخالفات البناء",
+   "demand_evidence": {
+    "google_suggestions": 20,
+    "intent_hits": 9,
+    "demand_score": 38,
+    "source": "google_suggest",
+    "sample_queries": [
+     "آخر أخبار التصالح في مخالفات البناء اليوم",
+     "اخبار التصالح في مخالفات البناء اليوم",
+     "التصالح في مخالفات البناء",
+     "التصالح في مخالفات البناء 2024",
+     "التصالح في مخالفات البناء 2025",
+     "التصالح في مخالفات البناء 2026"
+    ]
+   },
+   "our_coverage_items": 0,
+   "coverage_sample": [],
+   "dedupe_guard": {
+    "best_existing_similarity": 0.019,
+    "closest_existing": "«تنظيم الاتصالات»: إتاحة الشريحة الإلكترونية للمصريين بالخارج لتفعيل التطبيقات البنكية",
+    "limit": 0.62
+   },
+   "internal_links": [],
+   "angle": "تحليل مرتبط بما يبحث عنه الناس الآن، بأرقام موثقة وتاريخ نشر واضح لكل معلومة."
+  },
+  {
+   "slot": 3,
+   "date": "2027-01-07",
+   "weekday_ar": "الخميس",
+   "publish_at": "2027-01-07T10:00:00+02:00",
+   "kind": "local",
+   "category": "مقالات",
+   "topic": "المحلة الكبرى",
+   "demand_evidence": {
+    "google_suggestions": 36,
+    "intent_hits": 11,
+    "demand_score": 58,
+    "source": "google_suggest",
+    "sample_queries": [
+     "أخبار المحلة الكبرى اليوم مباشر",
+     "الرمز البريدي المحلة الكبرى مصر",
+     "الطقس في المحلة الكبرى مصر",
+     "الفجر المحلة الكبرى اليوم",
+     "المحلة الكبرى",
+     "المحلة الكبرى postal code"
+    ]
+   },
+   "our_coverage_items": 7,
+   "coverage_sample": [
+    "المحلة الكبرى: ملفات مفتوحة على مياه ومصنع وعقود سكن",
+    "غزل المحلة تستحوذ على 40% من استثمارات المشروع القومي للغزل والنسيج.. والحكومة تتابع المرا",
+    "البرلسي يتقدم بطلب إحاطة لصرف بدل الغذاء نقديًا لعمال غزل المحلة"
+   ],
+   "dedupe_guard": {
+    "best_existing_similarity": 0.223,
+    "closest_existing": "المحلة الكبرى: ملفات مفتوحة على مياه ومصنع وعقود سكن",
+    "limit": 0.62
+   },
+   "internal_links": [
+    {
+     "anchor": "المحلة الكبرى: ملفات مفتوحة على مياه ومصنع وعقود سكن",
+     "url": "https://elsayedabosama3.github.io/mirsad-news/n/6d3916ea5a96c.html"
+    },
+    {
+     "anchor": "تراث المحلة مش هيتعوض.. وبعد سنتين توصيات البرلمان لسه من غير تنفيذ!",
+     "url": "https://elsayedabosama3.github.io/mirsad-news/n/c90f766a946a4.html"
+    },
+    {
+     "anchor": "ضعف وانقطاع مياه حي ثان المحلة اليوم من 6 صباحًا إلى 4 عصرًا لصيانة ال",
+     "url": "https://elsayedabosama3.github.io/mirsad-news/n/0f42c60febbe1.html"
+    },
+    {
+     "anchor": "البرلسي يتقدم بطلب إحاطة لصرف بدل الغذاء نقديًا لعمال غزل المحلة",
+     "url": "https://elsayedabosama3.github.io/mirsad-news/n/2d88e711c3c81.html"
+    }
+   ],
+   "angle": "زاوية محلية: الخبر من المحلة الكبرى وأثره العملي على السكان، بمصادر محلية."
+  },
+  {
+   "slot": 4,
+   "date": "2027-01-10",
+   "weekday_ar": "الأحد",
+   "publish_at": "2027-01-10T10:00:00+02:00",
+   "kind": "evergreen",
+   "category": "مقالات",
+   "topic": "سعر الذهب",
+   "demand_evidence": {
+    "google_suggestions": 37,
+    "intent_hits": 56,
+    "demand_score": 149,
+    "source": "google_suggest",
+    "sample_queries": [
+     "سعر الذهب",
+     "سعر الذهب 2026",
+     "سعر الذهب 2026 20/11",
+     "سعر الذهب 2026 اليوم",
+     "سعر الذهب 2026 شهر 1",
+     "سعر الذهب 2026 شهر 10"
+    ]
+   },
+   "our_coverage_items": 11,
+   "coverage_sample": [
+    "سعر الدولار في مصر يعود للارتفاع رغم التدفقات القياسية للأموال الساخنة",
+    "سعر الدولار يرتفع مقابل الجنيه في بنكين مع بداية تعاملات الخميس",
+    "سعر الذهب اليوم في مصر ينخفض مع بداية تعاملات الخميس"
+   ],
+   "dedupe_guard": {
+    "best_existing_similarity": 0.221,
+    "closest_existing": "سعر الذهب اليوم في مصر ينخفض مع بداية تعاملات الخميس",
+    "limit": 0.62
+   },
+   "internal_links": [
+    {
+     "anchor": "سعر الذهب اليوم في مصر ينخفض مع بداية تعاملات الخميس",
+     "url": "https://elsayedabosama3.github.io/mirsad-news/n/a449e96e0e8eb.html"
+    },
+    {
+     "anchor": "سعر الذهب في مصر أعلى من القيمة العادلة رغم التراجع العالمي",
+     "url": "https://elsayedabosama3.github.io/mirsad-news/n/a25782e8e4f30.html"
+    },
+    {
+     "anchor": "سعر الذهب يستقر مع ترقب محضر اجتماع الفيدرالي لتبين مسار الفائدة",
+     "url": "https://elsayedabosama3.github.io/mirsad-news/n/a9eebeebf87e3.html"
+    },
+    {
+     "anchor": "ارتفاع عالمي كبير الآن.. سعر الذهب اليوم الخميس 31-12-2026 آخر تحديث م",
+     "url": "https://elsayedabosama3.github.io/mirsad-news/n/ae58f96c7c32e.html"
+    }
+   ],
+   "angle": "شرح دائم: الأرقام الحالية + كيف تُحسب + ما الذي يحرّكها، بلغة قارئ غير متخصص."
+  },
+  {
+   "slot": 5,
+   "date": "2027-01-12",
+   "weekday_ar": "الثلاثاء",
+   "publish_at": "2027-01-12T10:00:00+02:00",
+   "kind": "evergreen",
+   "category": "مقالات",
+   "topic": "الغاز الطبيعي",
+   "demand_evidence": {
+    "google_suggestions": 39,
+    "intent_hits": 16,
+    "demand_score": 71,
+    "source": "google_suggest",
+    "sample_queries": [
+     "أسعار الغاز الطبيعي اليوم في مصر",
+     "أسعار الغاز الطبيعي اليوم للمنازل",
+     "اخبار الغاز الطبيعي اليوم",
+     "اسعار الغاز الطبيعي 2026",
+     "اسعار الغاز الطبيعي اليوم",
+     "اسعار الغاز الطبيعي اليوم للسيارات"
+    ]
+   },
+   "our_coverage_items": 2,
+   "coverage_sample": [
+    "مصر ترفع وارداتها من الغاز المسال إلى 10 شحنات في يناير 2027",
+    "ارتفاع صادرات روسيا من الغاز الطبيعي المسال 12.5 % في 2026"
+   ],
+   "dedupe_guard": {
+    "best_existing_similarity": 0.255,
+    "closest_existing": "ارتفاع صادرات روسيا من الغاز الطبيعي المسال 12.5 % في 2026",
+    "limit": 0.62
+   },
+   "internal_links": [
+    {
+     "anchor": "ارتفاع صادرات روسيا من الغاز الطبيعي المسال 12.5 % في 2026",
+     "url": "https://elsayedabosama3.github.io/mirsad-news/n/a68a7df5669f0.html"
+    },
+    {
+     "anchor": "مصر ترفع وارداتها من الغاز المسال إلى 10 شحنات في يناير 2027",
+     "url": "https://elsayedabosama3.github.io/mirsad-news/n/a3a14c25dfcaa.html"
+    }
+   ],
+   "angle": "شرح دائم: الأرقام الحالية + كيف تُحسب + ما الذي يحرّكها، بلغة قارئ غير متخصص."
+  },
+  {
+   "slot": 6,
+   "date": "2027-01-14",
+   "weekday_ar": "الخميس",
+   "publish_at": "2027-01-14T10:00:00+02:00",
+   "kind": "evergreen",
+   "category": "مقالات",
+   "topic": "البورصة المصرية",
+   "demand_evidence": {
+    "google_suggestions": 32,
+    "intent_hits": 13,
+    "demand_score": 58,
+    "source": "google_suggest",
+    "sample_queries": [
+     "اجازات البورصة المصرية 2026",
+     "اجازة البورصة المصرية 2026",
+     "افضل الاسهم في البورصة المصرية 2026",
+     "اكتتابات البورصة المصرية 2026",
+     "البورصة المصرية",
+     "البورصة المصرية 2026"
+    ]
+   },
+   "our_coverage_items": 1,
+   "coverage_sample": [
+    "المطارات المصرية تُعمّم إلغاء «كارت الجوازات الورقي» للمسافرين"
+   ],
+   "dedupe_guard": {
+    "best_existing_similarity": 0.097,
+    "closest_existing": "المطارات المصرية تُعمّم إلغاء «كارت الجوازات الورقي» للمسافرين",
+    "limit": 0.62
+   },
+   "internal_links": [
+    {
+     "anchor": "المطارات المصرية تُعمّم إلغاء «كارت الجوازات الورقي» للمسافرين",
+     "url": "https://elsayedabosama3.github.io/mirsad-news/n/a30b44d2c43ad.html"
+    }
+   ],
+   "angle": "شرح دائم: الأرقام الحالية + كيف تُحسب + ما الذي يحرّكها، بلغة قارئ غير متخصص."
+  }
+ ],
+ "guards": [
+  "لا كتابة في موضوع تشابهه مع عنوان منشور >= 0.62",
+  "كل مقال لازم مصدرين على الأقل بروابط تفتح",
+  "النشر مش هيحصل غير بعد اعتماد المستخدم من قناة موثوقة"
+ ]
+}
