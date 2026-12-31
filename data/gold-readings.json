@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T12:58:52Z",
+ "generated_at": "2026-12-31T13:55:06Z",
  "source_of_truth": "goldbullioneg (كل العيارات، وقت الرصد) — احتياطي: dahabalyoum عيار ٢٤ × النقاء",
  "rows_total": 14,
  "latest": [
@@ -35,8 +35,8 @@
   },
   {
    "instrument_id": "GOLD14K-EGP",
-   "observed_at": "2026-12-31T12:58:46Z",
-   "value": 3707.0,
+   "observed_at": "2026-12-31T13:55:00Z",
+   "value": 3713.0,
    "unit": "EGP",
    "source_id": "goldbullioneg",
    "source_kind": "market",
@@ -45,8 +45,8 @@
   },
   {
    "instrument_id": "GOLD18K-EGP",
-   "observed_at": "2026-12-31T12:58:46Z",
-   "value": 4766.0,
+   "observed_at": "2026-12-31T13:55:00Z",
+   "value": 4774.0,
    "unit": "EGP",
    "source_id": "goldbullioneg",
    "source_kind": "market",
@@ -55,8 +55,8 @@
   },
   {
    "instrument_id": "GOLD21K-EGP",
-   "observed_at": "2026-12-31T12:58:46Z",
-   "value": 5560.0,
+   "observed_at": "2026-12-31T13:55:00Z",
+   "value": 5570.0,
    "unit": "EGP",
    "source_id": "goldbullioneg",
    "source_kind": "market",
@@ -65,8 +65,8 @@
   },
   {
    "instrument_id": "GOLD22K-EGP",
-   "observed_at": "2026-12-31T12:58:46Z",
-   "value": 5825.0,
+   "observed_at": "2026-12-31T13:55:00Z",
+   "value": 5835.0,
    "unit": "EGP",
    "source_id": "goldbullioneg",
    "source_kind": "market",
@@ -75,8 +75,8 @@
   },
   {
    "instrument_id": "GOLD24K-EGP",
-   "observed_at": "2026-12-31T12:58:46Z",
-   "value": 6354.0,
+   "observed_at": "2026-12-31T13:55:00Z",
+   "value": 6366.0,
    "unit": "EGP",
    "source_id": "goldbullioneg",
    "source_kind": "market",
@@ -85,8 +85,8 @@
   },
   {
    "instrument_id": "GOLDPOUND-EGP",
-   "observed_at": "2026-12-31T12:58:46Z",
-   "value": 44480.0,
+   "observed_at": "2026-12-31T13:55:00Z",
+   "value": 44560.0,
    "unit": "EGP",
    "source_id": "goldbullioneg",
    "source_kind": "market",
@@ -125,8 +125,8 @@
   },
   {
    "instrument_id": "XAG-USD-OZ",
-   "observed_at": "2026-12-31T12:58:26Z",
-   "value": 41.961498,
+   "observed_at": "2026-12-31T13:54:56Z",
+   "value": 42.4025,
    "unit": "USD",
    "source_id": "gold-api",
    "source_kind": "spot",
@@ -135,8 +135,8 @@
   },
   {
    "instrument_id": "XAU-USD-OZ",
-   "observed_at": "2026-12-31T12:58:27Z",
-   "value": 3552.290039,
+   "observed_at": "2026-12-31T13:54:57Z",
+   "value": 3563.879883,
    "unit": "USD",
    "source_id": "gold-api",
    "source_kind": "spot",
