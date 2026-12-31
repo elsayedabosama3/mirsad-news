@@ -2,7 +2,7 @@
  "schema": 1,
  "sample": "hourly",
  "max_days": 30,
- "updated": 1798728141641,
+ "updated": 1798731003046,
  "points": [
   {
    "at": 1798540268643,
@@ -467,6 +467,18 @@
    "gold18": 4774.0,
    "goldPound": 44560.0,
    "ounceUsd": 3568.26,
+   "usd": 53.37,
+   "confirmed": true,
+   "check": "fresh",
+   "src": "bullion-live"
+  },
+  {
+   "at": 1798731003046,
+   "gold24": 6389.0,
+   "gold21": 5590.0,
+   "gold18": 4791.0,
+   "goldPound": 44720.0,
+   "ounceUsd": 3586.21,
    "usd": 53.37,
    "confirmed": true,
    "check": "fresh",
