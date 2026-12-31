@@ -1,0 +1,43 @@
+name: Content cycle (manual)
+# تشغيل يدوي فقط. مفيش cron هنا بقصد: الأتمتة بتتفعّل بعد ما المستخدم يوافق،
+# وبعد إثبات إن الجدولة والإشعارات شغالين. لما يتم الاتفاق، شيل التعليق عن schedule تحت.
+on:
+  workflow_dispatch:
+    inputs:
+      weeks:
+        description: 'عدد أسابيع الخطة'
+        required: false
+        default: '2'
+permissions:
+  contents: read
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: '3.11'
+      - name: Tests
+        run: cd content && MIRSAD_REPO=.. python3 -m unittest discover -s tests
+      - name: Index + demand + plan
+        run: |
+          cd content
+          MIRSAD_REPO=.. python3 -m cms.cli index
+          MIRSAD_REPO=.. python3 -m cms.cli demand
+          MIRSAD_REPO=.. python3 -m cms.cli plan --weeks "${{ inputs.weeks }}"
+          MIRSAD_REPO=.. python3 -m cms.cli perf
+          MIRSAD_REPO=.. python3 -m cms.cli report
+      - name: Upload review package
+        uses: actions/upload-artifact@v4
+        with:
+          name: content-review-package
+          path: |
+            content/out/review-package.md
+            content/out/inventory-report.md
+            content/out/demand-report.md
+            content/out/plan.md
+            content/out/performance.md
+          if-no-files-found: error
+#  schedule:
+#    - cron: '0 5 * * 0'   # الأحد 07:00 القاهرة — يتفتح بعد موافقة المستخدم

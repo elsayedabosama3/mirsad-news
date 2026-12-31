@@ -1,0 +1,2944 @@
+{
+ "built_at": 1798724062369,
+ "site": "https://elsayedabosama3.github.io/mirsad-news/",
+ "total": 298,
+ "categories": {
+  "أخبار مصر": 76,
+  "أخبار عالمية": 60,
+  "أخبار عربية": 60,
+  "رياضة": 60,
+  "اقتصاد وأعمال": 19,
+  "سياسة وبرلمان": 9,
+  "المحلة الكبرى": 7,
+  "أسعار الذهب": 3,
+  "محافظات": 1,
+  "شؤون إسرائيلية": 1,
+  "عاجل": 1,
+  "حوادث وقضايا": 1
+ },
+ "sources": {
+  "FilGoal": 23,
+  "الشرق الأوسط": 21,
+  "يلاكورة": 21,
+  "سكاي نيوز عربية": 18,
+  "العربية": 17,
+  "": 17,
+  "يورونيوز عربي": 15,
+  "فرانس 24": 14,
+  "الجزيرة نت": 13,
+  "BBC عربي": 12,
+  "DW عربية": 12,
+  "النائب أحمد بلال البرلسي": 11,
+  "اليوم السابع": 10,
+  "Masrawy": 10,
+  "المصري اليوم": 9,
+  "بوابة الأهرام": 9,
+  "الوطن": 8,
+  "الشرق بلومبرغ": 7,
+  "بوابة الشروق": 6,
+  "جريدة المال": 6,
+  "جريدة الدستور": 5,
+  "Facebook": 2,
+  "beIN SPORTS": 2,
+  "شينخوا": 2,
+  "صدى البلد": 2,
+  "Kooora": 2,
+  "مرصد": 2,
+  "البورصة نيوز": 2,
+  "www.alghad.tv": 1,
+  "نجوم إف إم": 1
+ },
+ "days": {
+  "2026-11-25": 2,
+  "2026-11-26": 2,
+  "2026-11-27": 1,
+  "2026-12-09": 2,
+  "2026-12-10": 2,
+  "2026-12-11": 2,
+  "2026-12-12": 3,
+  "2026-12-13": 3,
+  "2026-12-14": 1,
+  "2026-12-16": 5,
+  "2026-12-17": 1,
+  "2026-12-18": 1,
+  "2026-12-21": 1,
+  "2026-12-28": 6,
+  "2026-12-29": 7,
+  "2026-12-30": 147,
+  "2026-12-31": 112
+ },
+ "recent_14d": 274,
+ "with_image_pct": 57.7,
+ "duplicate_clusters": [
+  {
+   "size": 3,
+   "titles": [
+    "13 لاعبا في الأهلي والزمالك يحق لهم التوقيع مجانا من يناير",
+    "نجوم الأهلي والزمالك.. أبرز 15 لاعبا يحق لهم التوقيع مجانا في يناير (صور)",
+    "نجوم الأهلي والزمالك.. أبرز 15 لاعبا يحق له التوقيع مجانا في يناير (صور)"
+   ],
+   "ids": [
+    "a0265fa6de24b",
+    "a853fd09e0bbc",
+    "a6db24436387b"
+   ]
+  },
+  {
+   "size": 2,
+   "titles": [
+    "مواعيد مباريات الجولة الـ14 بالدوري المصري.. مواجهات قوية للأهلي والزمالك وبيراميدز",
+    "مواعيد مباريات الجولة 14 من الدوري المصري والقنوات الناقلة.. مواجهات قوية للأهلي والزمالك وبيراميدز"
+   ],
+   "ids": [
+    "acda5b7b60459",
+    "a7e2e15bcd022"
+   ]
+  },
+  {
+   "size": 2,
+   "titles": [
+    "الراية القطرية: نهائي السوبر المصري يوم 27 يناير في الدوحة",
+    "الراية القطرية: نهائي السوبر المصري بالدوحة 27 يناير"
+   ],
+   "ids": [
+    "af3e0a3d782e4",
+    "acc99cb0927b2"
+   ]
+  }
+ ],
+ "duplicate_cluster_count": 3,
+ "duplicate_item_count": 7,
+ "hot_topics": [
+  {
+   "topic": "حزب الله",
+   "sources": 6,
+   "items": 7
+  },
+  {
+   "topic": "السوبر المصري",
+   "sources": 5,
+   "items": 5
+  },
+  {
+   "topic": "الدوري المصري",
+   "sources": 4,
+   "items": 4
+  },
+  {
+   "topic": "الولايات المتحده",
+   "sources": 4,
+   "items": 4
+  },
+  {
+   "topic": "راس السنه",
+   "sources": 4,
+   "items": 4
+  },
+  {
+   "topic": "سعر الذهب",
+   "sources": 4,
+   "items": 4
+  },
+  {
+   "topic": "غزل المحله",
+   "sources": 4,
+   "items": 4
+  },
+  {
+   "topic": "مباريات الجوله",
+   "sources": 4,
+   "items": 4
+  },
+  {
+   "topic": "والزمالك وبيراميدز",
+   "sources": 4,
+   "items": 4
+  },
+  {
+   "topic": "استون فيلا",
+   "sources": 3,
+   "items": 3
+  },
+  {
+   "topic": "الاهلي والزمالك",
+   "sources": 3,
+   "items": 4
+  },
+  {
+   "topic": "الجوله الدوري",
+   "sources": 3,
+   "items": 3
+  },
+  {
+   "topic": "الذهب مصر",
+   "sources": 3,
+   "items": 3
+  },
+  {
+   "topic": "الرييس الكوبي",
+   "sources": 3,
+   "items": 4
+  },
+  {
+   "topic": "الشرقيه انبي",
+   "sources": 3,
+   "items": 3
+  },
+  {
+   "topic": "الكوبي يتعهد",
+   "sources": 3,
+   "items": 3
+  },
+  {
+   "topic": "بعدم الخضوع",
+   "sources": 3,
+   "items": 3
+  },
+  {
+   "topic": "قويه للاهلي",
+   "sources": 3,
+   "items": 3
+  },
+  {
+   "topic": "كاس مصر",
+   "sources": 3,
+   "items": 5
+  },
+  {
+   "topic": "كتايب حزب",
+   "sources": 3,
+   "items": 3
+  },
+  {
+   "topic": "للاهلي والزمالك",
+   "sources": 3,
+   "items": 3
+  },
+  {
+   "topic": "مواجهات قويه",
+   "sources": 3,
+   "items": 3
+  },
+  {
+   "topic": "يتعهد بعدم",
+   "sources": 3,
+   "items": 3
+  },
+  {
+   "topic": "300 عام",
+   "sources": 2,
+   "items": 2
+  },
+  {
+   "topic": "اتحاد الكره",
+   "sources": 2,
+   "items": 2
+  }
+ ],
+ "categories_in_nav": [
+  "عاجل",
+  "محافظات",
+  "صحة",
+  "منوعات",
+  "مقالات",
+  "أخبار عالمية",
+  "أخبار عربية",
+  "شؤون إسرائيلية",
+  "شؤون دولية",
+  "رياضة",
+  "أخبار مصر",
+  "سياسة وبرلمان",
+  "اقتصاد وأعمال",
+  "حوادث وقضايا",
+  "تعليم",
+  "تكنولوجيا",
+  "ثقافة وفن",
+  "تحقيقات وتقارير",
+  "ريل",
+  "أسعار الذهب"
+ ],
+ "items": [
+  {
+   "id": "a81ac740d1c57",
+   "title": "إثيوبيا تتهم الجيش السوداني بقتل عشرات المدنيين في قصف على بلدة حدودية",
+   "cat": "أخبار عالمية",
+   "src": "فرانس 24",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a81ac740d1c57.html",
+   "at": 1798720340000,
+   "origin": "rss"
+  },
+  {
+   "id": "a1d6456457dd5",
+   "title": "الاحتجاجات في لبنان مستمرة.. مناصرون لحزب الله يقطعون طرقًا رئيسية في بيروت",
+   "cat": "أخبار عالمية",
+   "src": "يورونيوز عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a1d6456457dd5.html",
+   "at": 1798720248000,
+   "origin": "rss"
+  },
+  {
+   "id": "ac8bca92a386a",
+   "title": "«الشرق الأوسط» تكشف عن نسختين متباينتين من «وثيقة حصر السلاح» في العراق",
+   "cat": "أخبار عربية",
+   "src": "الشرق الأوسط",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ac8bca92a386a.html",
+   "at": 1798720114000,
+   "origin": "rss"
+  },
+  {
+   "id": "a09889a7709cd",
+   "title": "\"خطف واغتصاب\".. تحقيق لـ\"الغارديان\" يكشف واقع نساء علويات في سوريا منذ سقوط نظام الأسد",
+   "cat": "أخبار عالمية",
+   "src": "يورونيوز عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a09889a7709cd.html",
+   "at": 1798719967000,
+   "origin": "rss"
+  },
+  {
+   "id": "a5ef8c95dd7b3",
+   "title": "كم يوماً يحتاج إليه جسمك للراحة أسبوعياً؟",
+   "cat": "أخبار عربية",
+   "src": "الشرق الأوسط",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a5ef8c95dd7b3.html",
+   "at": 1798719764000,
+   "origin": "rss"
+  },
+  {
+   "id": "ae18811414003",
+   "title": "فرق التوقيت بين مصر والسعودية صيفا وشتاء",
+   "cat": "أخبار مصر",
+   "src": "www.alghad.tv",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ae18811414003.html",
+   "at": 1798719652000,
+   "origin": "rss"
+  },
+  {
+   "id": "acda5b7b60459",
+   "title": "مواعيد مباريات الجولة الـ14 بالدوري المصري.. مواجهات قوية للأهلي والزمالك وبيراميدز",
+   "cat": "رياضة",
+   "src": "اليوم السابع",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/acda5b7b60459.html",
+   "at": 1798719600000,
+   "origin": "rss"
+  },
+  {
+   "id": "aaaf883d5104b",
+   "title": "الولايات المتحدة ترحّب بتخلّي تركيا عن منظومات الدفاع الجوي الروسية \"إس-400\"",
+   "cat": "أخبار عالمية",
+   "src": "يورونيوز عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/aaaf883d5104b.html",
+   "at": 1798719543000,
+   "origin": "rss"
+  },
+  {
+   "id": "a5dade115dcfa",
+   "title": "اعتبارا من الأحد.. قواعد اللعبة تتغير أمام ترامب",
+   "cat": "أخبار عربية",
+   "src": "سكاي نيوز عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a5dade115dcfa.html",
+   "at": 1798718977000,
+   "origin": "rss"
+  },
+  {
+   "id": "ad07ce3212c21",
+   "title": "الأطعمة فائقة المعالجة وصحة القلب.. أرقام قد تفهمها خطأ",
+   "cat": "أخبار عربية",
+   "src": "سكاي نيوز عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ad07ce3212c21.html",
+   "at": 1798718877000,
+   "origin": "rss"
+  },
+  {
+   "id": "a4fadad30e5db",
+   "title": "بكين ترد على قانون ترامب لحظر السيارات الصينية",
+   "cat": "أخبار عربية",
+   "src": "سكاي نيوز عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a4fadad30e5db.html",
+   "at": 1798718692000,
+   "origin": "rss"
+  },
+  {
+   "id": "acd98e0f56432",
+   "title": "مقتل مصور قناة الجزيرة في هجوم على فندق الربوة في القضارف السودانية",
+   "cat": "أخبار عالمية",
+   "src": "BBC عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/acd98e0f56432.html",
+   "at": 1798718538000,
+   "origin": "rss"
+  },
+  {
+   "id": "a5c575595befd",
+   "title": "أخبار | التشكيل - يوسف أوباما أساسي مع بيراميدز.. وفيصل وأوفا يقودان هجوم البنك الأهلي في الكأس",
+   "cat": "رياضة",
+   "src": "FilGoal",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a5c575595befd.html",
+   "at": 1798718460000,
+   "origin": "rss"
+  },
+  {
+   "id": "a956831fe1106",
+   "title": "الداخلية ترفع درجة الاستعداد القصوى لتأمين احتفالات رأس السنة 2027",
+   "cat": "أخبار مصر",
+   "src": "بوابة الشروق",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a956831fe1106.html",
+   "at": 1798717835000,
+   "origin": "rss"
+  },
+  {
+   "id": "a56c072f9d94a",
+   "title": "سقوط كورتوا يثير الذعر في مران ريال مدريد",
+   "cat": "رياضة",
+   "src": "FilGoal",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a56c072f9d94a.html",
+   "at": 1798717680000,
+   "origin": "rss"
+  },
+  {
+   "id": "a09c3d6ef22ce",
+   "title": "بطولة من رحم الأزمات.. كيف عاش الزمالك عام 2026؟",
+   "cat": "رياضة",
+   "src": "يلاكورة",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a09c3d6ef22ce.html",
+   "at": 1798717440000,
+   "origin": "rss"
+  },
+  {
+   "id": "ad73e5e785224",
+   "title": "توقعات متفائلة لاقتصاد السعودية بدعم من انحسار التوترات الجيوسياسية وتعافي الأنشطة",
+   "cat": "أخبار عربية",
+   "src": "العربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ad73e5e785224.html",
+   "at": 1798716720000,
+   "origin": "rss"
+  },
+  {
+   "id": "a9210e638e6d6",
+   "title": "خمسينة اقتصاد. . مصر تطـ.رد جيوش آبي أحمد.. كواليس!",
+   "cat": "أخبار مصر",
+   "src": "Facebook",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a9210e638e6d6.html",
+   "at": 1798716165000,
+   "origin": "rss"
+  },
+  {
+   "id": "a7a64a6872e51",
+   "title": "تونس تودع 2026 بحصيلة متضاربة حول سياسة قيس سعيد",
+   "cat": "أخبار عالمية",
+   "src": "DW عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a7a64a6872e51.html",
+   "at": 1798714860000,
+   "origin": "rss"
+  },
+  {
+   "id": "a5bc7155fcece",
+   "title": "لماذا طلب محمد صلاح تغيير النظام الغذائي لطرابزون سبور؟",
+   "cat": "رياضة",
+   "src": "يلاكورة",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a5bc7155fcece.html",
+   "at": 1798714759000,
+   "origin": "rss"
+  },
+  {
+   "id": "a692eb2d04777",
+   "title": "مصدر من الأهلي يكشف لـ في الجول حقيقة طلب سليتا فيجو التعاقد مع بقرار",
+   "cat": "رياضة",
+   "src": "FilGoal",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a692eb2d04777.html",
+   "at": 1798714020000,
+   "origin": "rss"
+  },
+  {
+   "id": "a1b2117e3ed4f",
+   "title": "السيطرة على حريق داخل شقة سكنية بالعجوزة دون وقوع إصابات",
+   "cat": "أخبار مصر",
+   "src": "جريدة الدستور",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a1b2117e3ed4f.html",
+   "at": 1798713788000,
+   "origin": "rss"
+  },
+  {
+   "id": "a6efd392f0a33",
+   "title": "\"سناب شات يدفع 350 مليون دولار لتسوية اتهامات بإيذاء المراهقين",
+   "cat": "أخبار عربية",
+   "src": "العربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a6efd392f0a33.html",
+   "at": 1798713780000,
+   "origin": "rss"
+  },
+  {
+   "id": "a8bb58688ea25",
+   "title": "مخابئ الحوثيين العسكرية في صنعاء تحت النار",
+   "cat": "أخبار عربية",
+   "src": "الشرق الأوسط",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a8bb58688ea25.html",
+   "at": 1798713366000,
+   "origin": "rss"
+  },
+  {
+   "id": "a9ed881e9d5e6",
+   "title": "وفاة معلمة أثناء تأدية عملها داخل مدرسة بالفيوم",
+   "cat": "أخبار مصر",
+   "src": "المصري اليوم",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a9ed881e9d5e6.html",
+   "at": 1798713180000,
+   "origin": "rss"
+  },
+  {
+   "id": "a2e0ea1a9ea03",
+   "title": "\"ترامب بات بحاجة إلى حرب قصيرة يخرج منها منتصراً\" - مقال في جولة الصحف",
+   "cat": "أخبار عالمية",
+   "src": "BBC عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a2e0ea1a9ea03.html",
+   "at": 1798712908000,
+   "origin": "rss"
+  },
+  {
+   "id": "a75ce76badc1e",
+   "title": "التشكيل المتوقع للزمالك أمام الشرقية إنبى فى كأس مصر",
+   "cat": "رياضة",
+   "src": "اليوم السابع",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a75ce76badc1e.html",
+   "at": 1798712160000,
+   "origin": "rss"
+  },
+  {
+   "id": "ac939799c91ed",
+   "title": "ليفربول يقلب تأخره أمام أستون فيلا إلى فوز عريض",
+   "cat": "رياضة",
+   "src": "beIN SPORTS",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ac939799c91ed.html",
+   "at": 1798712127000,
+   "origin": "rss"
+  },
+  {
+   "id": "a0b18fe86ab6b",
+   "title": "لحين الفصل في طلب رد المحكمة.. وقف سير دعوى محاكمة مرتضى منصور في سب وقذف إلهام شاهين ودان آدم",
+   "cat": "أخبار مصر",
+   "src": "المصري اليوم",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a0b18fe86ab6b.html",
+   "at": 1798711980000,
+   "origin": "rss"
+  },
+  {
+   "id": "taqneen",
+   "title": "تقنين أراضي الدولة ٦ شهور",
+   "cat": "أخبار مصر",
+   "src": "",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/taqneen.html",
+   "at": 1798711905770,
+   "origin": "manual"
+  },
+  {
+   "id": "variant",
+   "title": "المتحور الجديد لم يُرصد في مصر",
+   "cat": "أخبار مصر",
+   "src": "",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/variant.html",
+   "at": 1798711904770,
+   "origin": "manual"
+  },
+  {
+   "id": "contest",
+   "title": "مسابقة جيل الجمهورية الجديدة",
+   "cat": "أخبار مصر",
+   "src": "",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/contest.html",
+   "at": 1798711903770,
+   "origin": "manual"
+  },
+  {
+   "id": "desal",
+   "title": "تحلية مياه الضبعة مع روساتوم",
+   "cat": "أخبار مصر",
+   "src": "",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/desal.html",
+   "at": 1798711902770,
+   "origin": "manual"
+  },
+  {
+   "id": "embezzle",
+   "title": "اختلاس ١٨٧ ألف بمحافظة القاهرة",
+   "cat": "أخبار مصر",
+   "src": "",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/embezzle.html",
+   "at": 1798711901770,
+   "origin": "manual"
+  },
+  {
+   "id": "holdings",
+   "title": "حصر الحيازات الزراعية",
+   "cat": "أخبار مصر",
+   "src": "",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/holdings.html",
+   "at": 1798711900770,
+   "origin": "manual"
+  },
+  {
+   "id": "interior",
+   "title": "الداخلية ترفع الاستعداد لتأمين الكنائس",
+   "cat": "أخبار مصر",
+   "src": "",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/interior.html",
+   "at": 1798711899770,
+   "origin": "manual"
+  },
+  {
+   "id": "fertilizer",
+   "title": "أسعار الأسمدة: تباين",
+   "cat": "أخبار مصر",
+   "src": "",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/fertilizer.html",
+   "at": 1798711898770,
+   "origin": "manual"
+  },
+  {
+   "id": "projects2027",
+   "title": "٥ مشروعات صناعية في ٢٠٢٧",
+   "cat": "أخبار مصر",
+   "src": "",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/projects2027.html",
+   "at": 1798711897770,
+   "origin": "manual"
+  },
+  {
+   "id": "education",
+   "title": "التعليم تنفي إجازة الخميس",
+   "cat": "أخبار مصر",
+   "src": "",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/education.html",
+   "at": 1798711896770,
+   "origin": "manual"
+  },
+  {
+   "id": "fa50",
+   "title": "مفاوضات ١٠٠ مقاتلة كورية",
+   "cat": "أخبار مصر",
+   "src": "",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/fa50.html",
+   "at": 1798711895770,
+   "origin": "manual"
+  },
+  {
+   "id": "umrah_rumor",
+   "title": "شائعة عمرة ٥٠٠٠ جنيه",
+   "cat": "أخبار مصر",
+   "src": "",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/umrah_rumor.html",
+   "at": 1798711894770,
+   "origin": "manual"
+  },
+  {
+   "id": "iraq_workdays",
+   "title": "تعطيل الدوام في العراق لا مصر",
+   "cat": "أخبار مصر",
+   "src": "",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/iraq_workdays.html",
+   "at": 1798711893770,
+   "origin": "manual"
+  },
+  {
+   "id": "doctor_title",
+   "title": "حقيقة عقوبة لقب دكتور",
+   "cat": "أخبار مصر",
+   "src": "",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/doctor_title.html",
+   "at": 1798711892770,
+   "origin": "manual"
+  },
+  {
+   "id": "a48a6f5dee46f",
+   "title": "لبنان: «سلة واحدة» للجنوب تتضمن مساعدات ونشر «قوة متعددة الجنسيات»",
+   "cat": "أخبار عربية",
+   "src": "الشرق الأوسط",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a48a6f5dee46f.html",
+   "at": 1798711819000,
+   "origin": "rss"
+  },
+  {
+   "id": "a6651eb6a4d02",
+   "title": "مباريات الجولة الـ14 بـ«الدوري»| الزمالك يواجه وادي دجلة.. والأهلي أمام الجونة",
+   "cat": "رياضة",
+   "src": "نجوم إف إم",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a6651eb6a4d02.html",
+   "at": 1798711709000,
+   "origin": "rss"
+  },
+  {
+   "id": "a07586249e19a",
+   "title": "خلال 24 ساعة.. ضبط قضايا اتجار فى النقد الأجنبى بمليون جنيه",
+   "cat": "أخبار مصر",
+   "src": "جريدة الدستور",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a07586249e19a.html",
+   "at": 1798711272000,
+   "origin": "rss"
+  },
+  {
+   "id": "a205f15c0b602",
+   "title": "تشكيل بيراميدز المتوقع لمواجهة البنك الأهلي في كأس مصر",
+   "cat": "أخبار مصر",
+   "src": "بوابة الأهرام",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a205f15c0b602.html",
+   "at": 1798711140000,
+   "origin": "rss"
+  },
+  {
+   "id": "a2c72e87ed0db",
+   "title": "الفتح يدخل في مفاوضات مع اتحاد جدة للتعاقد مع فينالدوم",
+   "cat": "أخبار مصر",
+   "src": "بوابة الأهرام",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a2c72e87ed0db.html",
+   "at": 1798710660000,
+   "origin": "rss"
+  },
+  {
+   "id": "aff882a58a883",
+   "title": "«مدبولي» يصدر قرارًا بنزع ملكية عقارات وأراضٍ في القاهرة والمنوفية والقليوبية (تفاصيل)",
+   "cat": "أخبار مصر",
+   "src": "المصري اليوم",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/aff882a58a883.html",
+   "at": 1798709520000,
+   "origin": "rss"
+  },
+  {
+   "id": "a2071a62129ea",
+   "title": "\"شمعة أضاءت ظلام الحرب\".. الطيب حسن كما يودّعه رفاق الميدان",
+   "cat": "أخبار عربية",
+   "src": "الجزيرة نت",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a2071a62129ea.html",
+   "at": 1798709258000,
+   "origin": "rss"
+  },
+  {
+   "id": "a3da47106d500",
+   "title": "\"مخطط لجر ترمب إلى ضرب إيران مجددا\".. ماذا كشف كارلسون عن هيغسيث؟",
+   "cat": "أخبار عربية",
+   "src": "الجزيرة نت",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a3da47106d500.html",
+   "at": 1798709160000,
+   "origin": "rss"
+  },
+  {
+   "id": "a6ac41a13906b",
+   "title": "النصر يسعى لكسر عقدة 2138 يوماً أمام الهلال",
+   "cat": "أخبار عربية",
+   "src": "العربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a6ac41a13906b.html",
+   "at": 1798708500000,
+   "origin": "rss"
+  },
+  {
+   "id": "adc41fd93225c",
+   "title": "(وسائط متعددة) مقالة خاصة: الرئيس الصيني شي جين بينغ يدفع بناء مجتمع المستقبل المشترك بين الصين والدول العربية نحو إحراز تقدم ملموس",
+   "cat": "أخبار عربية",
+   "src": "شينخوا",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/adc41fd93225c.html",
+   "at": 1798708095000,
+   "origin": "rss"
+  },
+  {
+   "id": "a347fd7cbe6ed",
+   "title": "سعر الدولار في مصر يعود للارتفاع رغم التدفقات القياسية للأموال الساخنة",
+   "cat": "أخبار مصر",
+   "src": "العربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a347fd7cbe6ed.html",
+   "at": 1798708020000,
+   "origin": "rss"
+  },
+  {
+   "id": "a22b3ef3bba06",
+   "title": "الرقابة المالية\" تستضيف ممثلي \"وحدة مكافحة غسل الأموال وتمويل الإرهاب\" في لقاء توعوي لشركات القطاع المالي غير المصرفي",
+   "cat": "أخبار مصر",
+   "src": "جريدة الدستور",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a22b3ef3bba06.html",
+   "at": 1798707632000,
+   "origin": "rss"
+  },
+  {
+   "id": "a66096171f63b",
+   "title": "ترامب تعهد بإنهاء الحروب.. فكم دولة قصفتها واشنطن في 2026؟",
+   "cat": "أخبار عالمية",
+   "src": "DW عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a66096171f63b.html",
+   "at": 1798706880000,
+   "origin": "rss"
+  },
+  {
+   "id": "a7b4e9f2dbc1d",
+   "title": "تساقط أمطار متوسطة بكفر الشيخ وعودة حركة الصيد بمياه البحر المتوسط",
+   "cat": "أخبار مصر",
+   "src": "بوابة الشروق",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a7b4e9f2dbc1d.html",
+   "at": 1798706742000,
+   "origin": "rss"
+  },
+  {
+   "id": "a6e336bb0f403",
+   "title": "بين احتفالات العالم وبرد غزة.. نازحون فلسطينيون يحلمون بمأوى",
+   "cat": "أخبار مصر",
+   "src": "بوابة الشروق",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a6e336bb0f403.html",
+   "at": 1798706211000,
+   "origin": "rss"
+  },
+  {
+   "id": "a79f63b5ec17e",
+   "title": "4 تغييرات.. تشكيل الزمالك المتوقع لمباراة الشرقية إنبي",
+   "cat": "رياضة",
+   "src": "يلاكورة",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a79f63b5ec17e.html",
+   "at": 1798706100000,
+   "origin": "rss"
+  },
+  {
+   "id": "ae1e92802e23f",
+   "title": "موعد مباراة بيراميدز والبنك الأهلي في كأس مصر والقنوات الناقلة",
+   "cat": "أخبار مصر",
+   "src": "بوابة الأهرام",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ae1e92802e23f.html",
+   "at": 1798705500000,
+   "origin": "rss"
+  },
+  {
+   "id": "a46b3f4eb477b",
+   "title": "احتفالات رأس السنة في نيويورك تحت إجراءات أمنية مشددة",
+   "cat": "أخبار عالمية",
+   "src": "DW عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a46b3f4eb477b.html",
+   "at": 1798704900000,
+   "origin": "rss"
+  },
+  {
+   "id": "a8e55adf08141",
+   "title": "عراقجي: إيران مستعدة للحرب أكثر من أي وقت مضى",
+   "cat": "أخبار عالمية",
+   "src": "العربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a8e55adf08141.html",
+   "at": 1798704060000,
+   "origin": "rss"
+  },
+  {
+   "id": "ae1551939def1",
+   "title": "سعر الدولار يرتفع مقابل الجنيه في بنكين مع بداية تعاملات الخميس",
+   "cat": "أخبار مصر",
+   "src": "Masrawy",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ae1551939def1.html",
+   "at": 1798703565000,
+   "origin": "rss"
+  },
+  {
+   "id": "aad57481cc749",
+   "title": "الأهلي يعوّض غيابه عن السوبر المصري بعرض مالي ضخم .. ما التفاصيل؟",
+   "cat": "رياضة",
+   "src": "صدى البلد",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/aad57481cc749.html",
+   "at": 1798703400000,
+   "origin": "rss"
+  },
+  {
+   "id": "a341fd1a95d27",
+   "title": "ضربة كوبا.. رسالة تكشف عن قانون \"جدلي\" استند إليه ترامب",
+   "cat": "أخبار عالمية",
+   "src": "سكاي نيوز عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a341fd1a95d27.html",
+   "at": 1798703202000,
+   "origin": "rss"
+  },
+  {
+   "id": "a449e96e0e8eb",
+   "title": "سعر الذهب اليوم في مصر ينخفض مع بداية تعاملات الخميس",
+   "cat": "أخبار مصر",
+   "src": "Masrawy",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a449e96e0e8eb.html",
+   "at": 1798702368000,
+   "origin": "rss"
+  },
+  {
+   "id": "a73036448aa26",
+   "title": "خريطة مباريات الجولة 14 في الدوري المصري الممتاز.. مواجهات قوية للأهلي والزمالك وبيراميدز",
+   "cat": "رياضة",
+   "src": "الوطن",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a73036448aa26.html",
+   "at": 1798701861000,
+   "origin": "rss"
+  },
+  {
+   "id": "aaca27a710188",
+   "title": "متحف برادو يتلقى تبرعاً نادراً بمطبوعات لغويا يسلّط الضوء على النظرة الفرنسية إليه",
+   "cat": "أخبار عالمية",
+   "src": "يورونيوز عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/aaca27a710188.html",
+   "at": 1798699527000,
+   "origin": "rss"
+  },
+  {
+   "id": "ad675f393b791",
+   "title": "التحالف يعلن تدمير صاروخ باليستي باتجاه منطقة الرياض بعد سماع دويّ انفجار في العاصمة السعودية",
+   "cat": "أخبار عالمية",
+   "src": "BBC عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ad675f393b791.html",
+   "at": 1798699323000,
+   "origin": "rss"
+  },
+  {
+   "id": "a1d78e12a0611",
+   "title": "التعرض للشمس.. فوائد محتملة ومخاطر لا يمكن تجاهلها",
+   "cat": "أخبار عربية",
+   "src": "سكاي نيوز عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a1d78e12a0611.html",
+   "at": 1798699224000,
+   "origin": "rss"
+  },
+  {
+   "id": "abd771c83b642",
+   "title": "حتى داخل أميركا.. \"قانون ترامب\" يلاحق السيارات الصينية",
+   "cat": "أخبار عربية",
+   "src": "سكاي نيوز عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/abd771c83b642.html",
+   "at": 1798699030000,
+   "origin": "rss"
+  },
+  {
+   "id": "a43859350070d",
+   "title": "ترامب يحظر تحويل الأموال إلى الصومال وسط مخاوف من تفاقم الأزمة الإنسانية",
+   "cat": "أخبار عالمية",
+   "src": "فرانس 24",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a43859350070d.html",
+   "at": 1798699022000,
+   "origin": "rss"
+  },
+  {
+   "id": "a8809e182fb8d",
+   "title": "العالم يختتم عامًا مثقلًا بالأزمات.. كوبا ترفض \"الخضوع\" وواشنطن تدرس مهاجمة إيران مجددًا",
+   "cat": "أخبار عالمية",
+   "src": "يورونيوز عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a8809e182fb8d.html",
+   "at": 1798698633000,
+   "origin": "rss"
+  },
+  {
+   "id": "ab62d42ca0851",
+   "title": "لجنة قلب الأطفال بالمنيا",
+   "cat": "أخبار مصر",
+   "src": "اليوم السابع",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ab62d42ca0851.html",
+   "at": 1798698541000,
+   "origin": "rss"
+  },
+  {
+   "id": "a9d8894fbb4da",
+   "title": "التحركات الأمريكية ضد إيران",
+   "cat": "أخبار مصر",
+   "src": "اليوم السابع",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a9d8894fbb4da.html",
+   "at": 1798698536000,
+   "origin": "rss"
+  },
+  {
+   "id": "a776dd57e34ee",
+   "title": "مهرجان ساو باولو السينمائي",
+   "cat": "أخبار مصر",
+   "src": "اليوم السابع",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a776dd57e34ee.html",
+   "at": 1798698476000,
+   "origin": "rss"
+  },
+  {
+   "id": "a4aebb9409951",
+   "title": "لانا والمنصوري وخليف وبوفدش... من هن النساء العربيات اللواتي برزت أسماؤهن إقليميا ودوليا خلال 2026؟",
+   "cat": "أخبار عالمية",
+   "src": "فرانس 24",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a4aebb9409951.html",
+   "at": 1798697888000,
+   "origin": "rss"
+  },
+  {
+   "id": "a6551db9ccde5",
+   "title": "جدول مباريات اليوم - 4 يناير 2027",
+   "cat": "رياضة",
+   "src": "FilGoal",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a6551db9ccde5.html",
+   "at": 1798695843000,
+   "origin": "rss"
+  },
+  {
+   "id": "a05bab2b6169b",
+   "title": "رحلة سياحية تنتهي بمأساة.. 23 قتيلا شرقي تركيا",
+   "cat": "أخبار عربية",
+   "src": "سكاي نيوز عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a05bab2b6169b.html",
+   "at": 1798695559000,
+   "origin": "rss"
+  },
+  {
+   "id": "ae19f40422246",
+   "title": "مباشر: التحالف بقيادة السعودية يعترض صاروخا حوثيا باتجاه الرياض ومستشارو ترامب يبحثون ملف إيران",
+   "cat": "أخبار عالمية",
+   "src": "فرانس 24",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ae19f40422246.html",
+   "at": 1798695255000,
+   "origin": "rss"
+  },
+  {
+   "id": "a85e7ce028909",
+   "title": "طقس ليلة رأس السنة| الأرصاد تكشف التفاصيل ودرجات الحرارة المتوقعة",
+   "cat": "أخبار مصر",
+   "src": "Masrawy",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a85e7ce028909.html",
+   "at": 1798695000000,
+   "origin": "rss"
+  },
+  {
+   "id": "a70866eccdf7f",
+   "title": "أحمد يوسف أحمد: عبد الرحمن فهمي القائد الحقيقي لثورة 1919.. وسعد زغلول كان المتحدث الرسمي باسمها",
+   "cat": "أخبار مصر",
+   "src": "بوابة الشروق",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a70866eccdf7f.html",
+   "at": 1798694928000,
+   "origin": "rss"
+  },
+  {
+   "id": "a103544d294f4",
+   "title": "«تنظيم الاتصالات»: إتاحة الشريحة الإلكترونية للمصريين بالخارج لتفعيل التطبيقات البنكية",
+   "cat": "أخبار مصر",
+   "src": "الوطن",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a103544d294f4.html",
+   "at": 1798694685000,
+   "origin": "rss"
+  },
+  {
+   "id": "abbca9f9e8eae",
+   "title": "\"المطاحن العربية\" توصي بتوزيع أرباح نقدية بـ20.47 مليون دولار عن 2026",
+   "cat": "أخبار عربية",
+   "src": "العربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/abbca9f9e8eae.html",
+   "at": 1798694580000,
+   "origin": "rss"
+  },
+  {
+   "id": "ad7c38fd1b817",
+   "title": "تسهيلات جمركية مرتقبة.. تقسيط رسوم مستلزمات الإنتاج عاما ومد السماح المؤقت إلى 4 سنوات",
+   "cat": "أخبار مصر",
+   "src": "الوطن",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ad7c38fd1b817.html",
+   "at": 1798694502000,
+   "origin": "rss"
+  },
+  {
+   "id": "a5ab4fed98f1b",
+   "title": "ترامب يوقع أمرا بحظر تحويل الأموال من الولايات المتحدة إلى الصومال",
+   "cat": "أخبار مصر",
+   "src": "الوطن",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a5ab4fed98f1b.html",
+   "at": 1798694397000,
+   "origin": "rss"
+  },
+  {
+   "id": "a86706b87dd8a",
+   "title": "الجمهور الشاب يدفع دور السينما الألمانية إلى أعلى مستوياتها منذ انتهاء جائحة كورونا",
+   "cat": "أخبار مصر",
+   "src": "بوابة الشروق",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a86706b87dd8a.html",
+   "at": 1798693719000,
+   "origin": "rss"
+  },
+  {
+   "id": "ab0b54d50a698",
+   "title": "مباراة فريقي الاتحاد و التعاون في بطولة الدوري السعودي للمحترفين - الأسبوع 17",
+   "cat": "رياضة",
+   "src": "FilGoal",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ab0b54d50a698.html",
+   "at": 1798693559000,
+   "origin": "rss"
+  },
+  {
+   "id": "a70d6edc04781",
+   "title": "ضغوط على الأسهم العالمية وقفزة للنفط مع تصاعد توترات إيران",
+   "cat": "اقتصاد وأعمال",
+   "src": "الشرق بلومبرغ",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a70d6edc04781.html",
+   "at": 1798692391000,
+   "origin": "rss"
+  },
+  {
+   "id": "a3a14c25dfcaa",
+   "title": "مصر ترفع وارداتها من الغاز المسال إلى 10 شحنات في يناير 2027",
+   "cat": "أخبار مصر",
+   "src": "العربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a3a14c25dfcaa.html",
+   "at": 1798692000000,
+   "origin": "rss"
+  },
+  {
+   "id": "af2ca4c632e5d",
+   "title": "(وسائط متعددة) تقرير سنوي: تحولات الشرق الأوسط في عام 2026... تداعيات الحرب وتنامي مساعي الاستقلال الأمني",
+   "cat": "أخبار عربية",
+   "src": "شينخوا",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/af2ca4c632e5d.html",
+   "at": 1798690455000,
+   "origin": "rss"
+  },
+  {
+   "id": "acd0c22f54b69",
+   "title": "\"ماسك للتخفي\".. أحمد داش يكشف عن حيلة غريبة لجأ إليها لممارسة حياته",
+   "cat": "أخبار عربية",
+   "src": "العربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/acd0c22f54b69.html",
+   "at": 1798690337000,
+   "origin": "rss"
+  },
+  {
+   "id": "ae58f96c7c32e",
+   "title": "ارتفاع عالمي كبير الآن.. سعر الذهب اليوم الخميس 31-12-2026 آخر تحديث مباشر الآن",
+   "cat": "أخبار مصر",
+   "src": "المصري اليوم",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ae58f96c7c32e.html",
+   "at": 1798689660000,
+   "origin": "rss"
+  },
+  {
+   "id": "a82f226a68de8",
+   "title": "إعادة هيكلة كهرباء مصر وسط تشابك المديونيات",
+   "cat": "أخبار مصر",
+   "src": "العربي الجديد",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a82f226a68de8.html",
+   "at": 1798689603000,
+   "origin": "rss"
+  },
+  {
+   "id": "a0b548ab8d508",
+   "title": "ترامب يوقع قانونًا يحظر السيارات الصينية في أمريكا حتى 2042",
+   "cat": "أخبار مصر",
+   "src": "المصري اليوم",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a0b548ab8d508.html",
+   "at": 1798688100000,
+   "origin": "rss"
+  },
+  {
+   "id": "aeecf67c52adc",
+   "title": "مناصرو حزب الله يغلقون شارع المصارف وسط بيروت",
+   "cat": "أخبار عربية",
+   "src": "الجزيرة نت",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/aeecf67c52adc.html",
+   "at": 1798685783000,
+   "origin": "rss"
+  },
+  {
+   "id": "a1179bfdfc902",
+   "title": "سحر الشتاء في بريطانيا.. كيف تتحول المدن إلى لوحات احتفالية مجانية؟",
+   "cat": "أخبار عربية",
+   "src": "الجزيرة نت",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a1179bfdfc902.html",
+   "at": 1798685357000,
+   "origin": "rss"
+  },
+  {
+   "id": "af11b8b6ce6e4",
+   "title": "التحالف: اعتراض صاروخ باليستي أطلقه الحوثيون باتجاه الرياض",
+   "cat": "أخبار مصر",
+   "src": "Masrawy",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/af11b8b6ce6e4.html",
+   "at": 1798685134000,
+   "origin": "rss"
+  },
+  {
+   "id": "a5560dd192046",
+   "title": "نيوني: استخدمت خيالي للتسجيل.. ونحن لا نستسلم أبدًا",
+   "cat": "رياضة",
+   "src": "يلاكورة",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a5560dd192046.html",
+   "at": 1798685100000,
+   "origin": "rss"
+  },
+  {
+   "id": "a1a947bce8fdc",
+   "title": "أسطورة الكرة النيجيرية أوكوتشا ينجو بأعجوبة من حادث تحطم طائرة مميت",
+   "cat": "أخبار عربية",
+   "src": "الجزيرة نت",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a1a947bce8fdc.html",
+   "at": 1798684849000,
+   "origin": "rss"
+  },
+  {
+   "id": "abf3883f15e8e",
+   "title": "بوابة الأهرام",
+   "cat": "أخبار مصر",
+   "src": "بوابة الأهرام",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/abf3883f15e8e.html",
+   "at": 1798683123000,
+   "origin": "rss"
+  },
+  {
+   "id": "ab59c76219090",
+   "title": "كيف يدفع العراق نحو سيطرة الدولة على جميع المعابر الحدودية؟",
+   "cat": "أخبار عالمية",
+   "src": "BBC عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ab59c76219090.html",
+   "at": 1798683013000,
+   "origin": "rss"
+  },
+  {
+   "id": "adead1e8065ef",
+   "title": "لماذا تصف مصر منطقة شرق السودان بـ«صميم أمنها القومي»؟",
+   "cat": "أخبار مصر",
+   "src": "الشرق الأوسط",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/adead1e8065ef.html",
+   "at": 1798680949000,
+   "origin": "rss"
+  },
+  {
+   "id": "af60138afe2cf",
+   "title": "استشهاد مصور «الجزيرة» الطيب حسن في السودان",
+   "cat": "أخبار مصر",
+   "src": "المصري اليوم",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/af60138afe2cf.html",
+   "at": 1798679700000,
+   "origin": "rss"
+  },
+  {
+   "id": "a782bc1842f70",
+   "title": "أول بيان من الداخلية بشأن واقعة \"فتاة أبويا لواء\" وسائق أوبر في مدينة نصر",
+   "cat": "أخبار مصر",
+   "src": "Masrawy",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a782bc1842f70.html",
+   "at": 1798678375000,
+   "origin": "rss"
+  },
+  {
+   "id": "aaf2743ce1468",
+   "title": "الدفاع المدني السعودي ‏يطلق إنذارا مبكرا في الرياض بعد تحذير حوثي",
+   "cat": "أخبار مصر",
+   "src": "Masrawy",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/aaf2743ce1468.html",
+   "at": 1798678229000,
+   "origin": "rss"
+  },
+  {
+   "id": "a1f4aad94830d",
+   "title": "«حزب الله» يمنع الدولة اللبنانية من معاينة موقع انفجارات الضاحية",
+   "cat": "أخبار عربية",
+   "src": "الشرق الأوسط",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a1f4aad94830d.html",
+   "at": 1798678120000,
+   "origin": "rss"
+  },
+  {
+   "id": "ac006a4c38ef0",
+   "title": "الرئيس الكوبي يتعهّد بعدم \"الخضوع لإمبرطورية\" الولايات المتحدة، ويقول: \"لسنا مستعدين لأن نوصَم بالجبن\"",
+   "cat": "أخبار عالمية",
+   "src": "BBC عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ac006a4c38ef0.html",
+   "at": 1798678117000,
+   "origin": "rss"
+  },
+  {
+   "id": "a2eb4be80209e",
+   "title": "تقييم استخباراتي أميركي يشكك في تهديد مسيرات كوبا",
+   "cat": "أخبار عربية",
+   "src": "سكاي نيوز عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a2eb4be80209e.html",
+   "at": 1798676822000,
+   "origin": "rss"
+  },
+  {
+   "id": "adc726de825f2",
+   "title": "هجمات إلكترونية متصاعدة تدفع مصارف عالمية إلى تشديد إجراءات الأمن السيبراني",
+   "cat": "أخبار عالمية",
+   "src": "فرانس 24",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/adc726de825f2.html",
+   "at": 1798676385000,
+   "origin": "rss"
+  },
+  {
+   "id": "a6212080f45ea",
+   "title": "ليفربول يقلب تأخره بهدفين إلى فوز خماسي على أستون فيلا",
+   "cat": "أخبار عربية",
+   "src": "سكاي نيوز عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a6212080f45ea.html",
+   "at": 1798675205000,
+   "origin": "rss"
+  },
+  {
+   "id": "a1e54b35f4aab",
+   "title": "الأهلي ومنتخب السويس بتروجت في كأس مصر.. موعد المباراة والقناة الناقلة",
+   "cat": "أخبار مصر",
+   "src": "اليوم السابع",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a1e54b35f4aab.html",
+   "at": 1798675200000,
+   "origin": "rss"
+  },
+  {
+   "id": "ad5887681a925",
+   "title": "حجز فتاة واقعة \"أبويا لواء\" وسائق أوبر لحين العرض على النيابة | خاص",
+   "cat": "أخبار مصر",
+   "src": "Masrawy",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ad5887681a925.html",
+   "at": 1798673160000,
+   "origin": "rss"
+  },
+  {
+   "id": "a170aa4dd57c1",
+   "title": "\"أبوها مش لواء\".. القبض على فتاة واقعة سب \"سائق أوبر\" بمدينة نصر",
+   "cat": "أخبار مصر",
+   "src": "Masrawy",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a170aa4dd57c1.html",
+   "at": 1798672923000,
+   "origin": "rss"
+  },
+  {
+   "id": "a11ce1898708e",
+   "title": "انهيار مبنى سكني في ليفركوزن يقتل 8 أشخاص والسلطات تحقق في سبب الانفجار",
+   "cat": "أخبار عالمية",
+   "src": "يورونيوز عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a11ce1898708e.html",
+   "at": 1798672499000,
+   "origin": "rss"
+  },
+  {
+   "id": "aa0db517ee6a9",
+   "title": "الرئيس الكوبي يتعهد بعدم الخضوع لواشنطن وسط تواصل الإدانات الدولية للضربات الأمريكية على هافانا",
+   "cat": "أخبار عالمية",
+   "src": "فرانس 24",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/aa0db517ee6a9.html",
+   "at": 1798671980000,
+   "origin": "rss"
+  },
+  {
+   "id": "a2a56edb468a6",
+   "title": "دول أوروبية تستعد لفرض قيود على استخدام الأطفال لوسائل التواصل في 2027",
+   "cat": "أخبار عالمية",
+   "src": "يورونيوز عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a2a56edb468a6.html",
+   "at": 1798671611000,
+   "origin": "rss"
+  },
+  {
+   "id": "a0f5a6d1c6fe9",
+   "title": "فيديو: \"أسوأ ركلة جزاء على الإطلاق\".. إهدار برونو فيرنانديز يشعل غضب الجماهير",
+   "cat": "رياضة",
+   "src": "Kooora",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a0f5a6d1c6fe9.html",
+   "at": 1798671597000,
+   "origin": "rss"
+  },
+  {
+   "id": "aada78aab8b46",
+   "title": "تشيلسي يكتسح إبسويتش تاون برباعية نظيفة",
+   "cat": "رياضة",
+   "src": "FilGoal",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/aada78aab8b46.html",
+   "at": 1798670160000,
+   "origin": "rss"
+  },
+  {
+   "id": "ae57fa4f88bf9",
+   "title": "تشييع جثمان والدة الفنانة صابرين بعد صلاة ظهر اليوم من مسجد الشرطة",
+   "cat": "أخبار مصر",
+   "src": "اليوم السابع",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ae57fa4f88bf9.html",
+   "at": 1798670040000,
+   "origin": "rss"
+  },
+  {
+   "id": "ad17f0fc32a78",
+   "title": "تنام 10 ساعات وتستيقظ متعباً؟ دراسة تكشف ارتباطاً بين نقص فيتامين B1 والإفراط في النوم",
+   "cat": "أخبار عالمية",
+   "src": "يورونيوز عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ad17f0fc32a78.html",
+   "at": 1798669836000,
+   "origin": "rss"
+  },
+  {
+   "id": "a34b8cbdbedc2",
+   "title": "بعد 28 سنة.. ليفربول يوقف سلسلة أستون فيلا بريمونتادا من 5 أهداف",
+   "cat": "رياضة",
+   "src": "FilGoal",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a34b8cbdbedc2.html",
+   "at": 1798669800000,
+   "origin": "rss"
+  },
+  {
+   "id": "adc5c8e848220",
+   "title": "وفاة والدة الفنانة صابرين.. موعد ومكان صلاة الجنازة",
+   "cat": "أخبار مصر",
+   "src": "Masrawy",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/adc5c8e848220.html",
+   "at": 1798669560000,
+   "origin": "rss"
+  },
+  {
+   "id": "a2c726b398fdc",
+   "title": "زلزال في الأهلي خلال يناير.. شبانة يكشف قائمة اللاعبين المرشحين للرحيل",
+   "cat": "أخبار مصر",
+   "src": "الوطن",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a2c726b398fdc.html",
+   "at": 1798669142000,
+   "origin": "rss"
+  },
+  {
+   "id": "abb3a199e0053",
+   "title": "6 ساعات تحبس الأنفاس.. تحذير من ظاهرة جوية تضرب البلاد اليوم",
+   "cat": "أخبار مصر",
+   "src": "المصري اليوم",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/abb3a199e0053.html",
+   "at": 1798669080000,
+   "origin": "rss"
+  },
+  {
+   "id": "aee3f6ea70f0a",
+   "title": "أستاذ علوم سياسية: العالم يتجه نحو مرحلة جديدة من الفوضى في النظام الدولي",
+   "cat": "أخبار مصر",
+   "src": "جريدة الدستور",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/aee3f6ea70f0a.html",
+   "at": 1798668636000,
+   "origin": "rss"
+  },
+  {
+   "id": "a9d9051e449e9",
+   "title": "موانى البحر الأحمر تبدأ إجراءات تجديد منظومة المساعدات الملاحية بموانى سفاجا والسخنه والسويس",
+   "cat": "اقتصاد وأعمال",
+   "src": "جريدة المال",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a9d9051e449e9.html",
+   "at": 1798668393000,
+   "origin": "rss"
+  },
+  {
+   "id": "aebc27987f3d6",
+   "title": "مدرب سيلتيك: هيثم حسن تجاوز مشكلاته.. ونتطلع لبداية قوية له",
+   "cat": "أخبار مصر",
+   "src": "بوابة الشروق",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/aebc27987f3d6.html",
+   "at": 1798668083000,
+   "origin": "rss"
+  },
+  {
+   "id": "a0d33ae304b7f",
+   "title": "صندوق الأفكار إهدار تطهير الترع!",
+   "cat": "أخبار مصر",
+   "src": "بوابة الأهرام",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a0d33ae304b7f.html",
+   "at": 1798668054000,
+   "origin": "rss"
+  },
+  {
+   "id": "af4a8651055ca",
+   "title": "هوامش حرة كل ثانية وأنت طيب",
+   "cat": "أخبار مصر",
+   "src": "بوابة الأهرام",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/af4a8651055ca.html",
+   "at": 1798667879000,
+   "origin": "rss"
+  },
+  {
+   "id": "af132cc2ecb6f",
+   "title": "بالمصرى من كوبا إلى إيران.. انتقام الجغرافيا!",
+   "cat": "أخبار مصر",
+   "src": "بوابة الأهرام",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/af132cc2ecb6f.html",
+   "at": 1798667832000,
+   "origin": "rss"
+  },
+  {
+   "id": "a7e36e503e3e2",
+   "title": "صيد الدوري.. فييرا لحازم امام: \"مفيش مكافأة\"",
+   "cat": "رياضة",
+   "src": "يلاكورة",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a7e36e503e3e2.html",
+   "at": 1798667634000,
+   "origin": "rss"
+  },
+  {
+   "id": "a0265fa6de24b",
+   "title": "13 لاعبا في الأهلي والزمالك يحق لهم التوقيع مجانا من يناير",
+   "cat": "رياضة",
+   "src": "jadwallive.com",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a0265fa6de24b.html",
+   "at": 1798667244000,
+   "origin": "rss"
+  },
+  {
+   "id": "afa5a55e7eac2",
+   "title": "شبانة يفجر مفاجأة بشأن أشرف بن شرقي.. تجديد عقده مع الأهلي حتى 2030 خلال ساعات",
+   "cat": "أخبار مصر",
+   "src": "الوطن",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/afa5a55e7eac2.html",
+   "at": 1798667210000,
+   "origin": "rss"
+  },
+  {
+   "id": "a27546dc66595",
+   "title": "ثنائية بارنز لا تكفي لفوز نيوكاسل.. وبورنموث يحقق الفوز الأول منذ 40 يوما",
+   "cat": "رياضة",
+   "src": "FilGoal",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a27546dc66595.html",
+   "at": 1798667160000,
+   "origin": "rss"
+  },
+  {
+   "id": "a4cb4a7c4b565",
+   "title": "الحوثيون يعلنون مقتل 12 شخصا بغارة سعودية في اليمن واستهداف ميناء جدة ومحطة كهرباء بالرياض",
+   "cat": "أخبار عالمية",
+   "src": "فرانس 24",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a4cb4a7c4b565.html",
+   "at": 1798667153000,
+   "origin": "rss"
+  },
+  {
+   "id": "a13778caaecf9",
+   "title": "كيف تستفيد المصانع من مهلة الـ3 أشهر لتوفيق أوضاع الأراضي الصناعية المضمومة؟",
+   "cat": "اقتصاد وأعمال",
+   "src": "جريدة المال",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a13778caaecf9.html",
+   "at": 1798667112000,
+   "origin": "rss"
+  },
+  {
+   "id": "af99b5a4e4815",
+   "title": "مخلوف مقابل أحمد رضا.. المصري يكشف حقيقة الصفقة التبادلية مع الأهلي",
+   "cat": "أخبار مصر",
+   "src": "الوطن",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/af99b5a4e4815.html",
+   "at": 1798666918000,
+   "origin": "rss"
+  },
+  {
+   "id": "a8c7fd73ba033",
+   "title": "الزمالك طرفًا في النهائي.. تقارير قطرية: كأس السوبر المصري يوم 27 يناير في الدوحة",
+   "cat": "أخبار مصر",
+   "src": "المصري اليوم",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a8c7fd73ba033.html",
+   "at": 1798666500000,
+   "origin": "rss"
+  },
+  {
+   "id": "ab042f3004734",
+   "title": "بتسجيل هدف وصناعة آخر.. راشفورد يقود يونايتد للفوز على سندرلاند والابتعاد عن مناطق الهبوط",
+   "cat": "رياضة",
+   "src": "FilGoal",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ab042f3004734.html",
+   "at": 1798666260000,
+   "origin": "rss"
+  },
+  {
+   "id": "a1d23bbae8474",
+   "title": "مصدر بالأهلي لـ يلا كورة: زيزو وهاني جاهزان لمباراة بتروجت في الكأس",
+   "cat": "رياضة",
+   "src": "يلاكورة",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a1d23bbae8474.html",
+   "at": 1798665540000,
+   "origin": "rss"
+  },
+  {
+   "id": "aa9ae51fd63bb",
+   "title": "عدد سكان الأرض وصل مع نهاية عام 2026 إلى 8.34 مليار نسمة",
+   "cat": "أخبار عالمية",
+   "src": "DW عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/aa9ae51fd63bb.html",
+   "at": 1798664640000,
+   "origin": "rss"
+  },
+  {
+   "id": "a9cd02184e01a",
+   "title": "لجنة الحكام تحلل أداء الجولتين 12 و13 لتوحيد المعايير",
+   "cat": "رياضة",
+   "src": "FilGoal",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a9cd02184e01a.html",
+   "at": 1798664340000,
+   "origin": "rss"
+  },
+  {
+   "id": "a7dba18b0be78",
+   "title": "مقال بنيويورك تايمز: الأمريكيون ينفرون من \"رئيس الكازينوهات\"",
+   "cat": "أخبار عربية",
+   "src": "الجزيرة نت",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a7dba18b0be78.html",
+   "at": 1798664263000,
+   "origin": "rss"
+  },
+  {
+   "id": "a98345a89d2f3",
+   "title": "ماسك يعلن تسوية الخلاف بين \"سبيس إكس\" و\"أنثروبيك\" بشأن نماذج الذكاء الاصطناعي",
+   "cat": "اقتصاد وأعمال",
+   "src": "الشرق بلومبرغ",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a98345a89d2f3.html",
+   "at": 1798663269000,
+   "origin": "rss"
+  },
+  {
+   "id": "a41e383ffd636",
+   "title": "تأجيل محاكمة 62 متهمًا في قضية خلية تمويل الإرهاب لجلسة 15 مارس",
+   "cat": "أخبار مصر",
+   "src": "جريدة الدستور",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a41e383ffd636.html",
+   "at": 1798663254000,
+   "origin": "rss"
+  },
+  {
+   "id": "ac5b2e9430d28",
+   "title": "«مصر للطيران» تكشف تفاصيل بلاغ كاذب عن عبوة ناسفة على متن رحلة نيويورك",
+   "cat": "أخبار مصر",
+   "src": "اليوم السابع",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ac5b2e9430d28.html",
+   "at": 1798663080000,
+   "origin": "rss"
+  },
+  {
+   "id": "a43993a5f3c24",
+   "title": "حكام مباراتي الزمالك وبيراميدز في كأس مصر غدًا...",
+   "cat": "رياضة",
+   "src": "نجم الجماهير",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a43993a5f3c24.html",
+   "at": 1798662530000,
+   "origin": "rss"
+  },
+  {
+   "id": "a5262a1dded96",
+   "title": "حصاد 2026.. ماذا قدم الأهلي والزمالك وبيراميدز بالأرقام والبطولات؟",
+   "cat": "رياضة",
+   "src": "مباشر بلس",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a5262a1dded96.html",
+   "at": 1798661854000,
+   "origin": "rss"
+  },
+  {
+   "id": "a99d2b9df65dc",
+   "title": "الجزائر تصنع مصدر ثروتها الجديد1",
+   "cat": "اقتصاد وأعمال",
+   "src": "الشرق بلومبرغ",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a99d2b9df65dc.html",
+   "at": 1798661727000,
+   "origin": "rss"
+  },
+  {
+   "id": "a48ebf2eb8411",
+   "title": "أوروبا تريد معرفة إحداثيات مزرعتك!",
+   "cat": "اقتصاد وأعمال",
+   "src": "الشرق بلومبرغ",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a48ebf2eb8411.html",
+   "at": 1798661725000,
+   "origin": "rss"
+  },
+  {
+   "id": "a853fd09e0bbc",
+   "title": "نجوم الأهلي والزمالك.. أبرز 15 لاعبا يحق لهم التوقيع مجانا في يناير (صور)",
+   "cat": "رياضة",
+   "src": "يلاكورة",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a853fd09e0bbc.html",
+   "at": 1798661520000,
+   "origin": "rss"
+  },
+  {
+   "id": "a6db24436387b",
+   "title": "نجوم الأهلي والزمالك.. أبرز 15 لاعبا يحق له التوقيع مجانا في يناير (صور)",
+   "cat": "رياضة",
+   "src": "يلاكورة",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a6db24436387b.html",
+   "at": 1798661520000,
+   "origin": "rss"
+  },
+  {
+   "id": "a570e8666b778",
+   "title": "برعاية الملك... السعودية تحتفل بمرور 300 عام على تأسيس الدولة",
+   "cat": "أخبار عربية",
+   "src": "الشرق الأوسط",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a570e8666b778.html",
+   "at": 1798660891000,
+   "origin": "rss"
+  },
+  {
+   "id": "ad9259d23cfda",
+   "title": "يزن أكثر من 200 كيلوغرام.. أكبر رغيف شباتي في العالم يدخل موسوعة غينيس",
+   "cat": "أخبار عربية",
+   "src": "الجزيرة نت",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ad9259d23cfda.html",
+   "at": 1798660870000,
+   "origin": "rss"
+  },
+  {
+   "id": "a186a548853b9",
+   "title": "خمسينة اقتصاد. . عملاق مصر وصل السودان؟! طرد جيوش آبي أحمد؟! فـ.ـخ الإمارات؟! السيسي يغضب.. ورجال ترامب في مصر؟!",
+   "cat": "أخبار مصر",
+   "src": "Facebook",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a186a548853b9.html",
+   "at": 1798660851000,
+   "origin": "rss"
+  },
+  {
+   "id": "a88b0bc5ec081",
+   "title": "مصدر لـ يلا كورة: الأهلي يستقبل عروضا لمباريات ودية في قطر والإمارات",
+   "cat": "رياضة",
+   "src": "يلاكورة",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a88b0bc5ec081.html",
+   "at": 1798659660000,
+   "origin": "rss"
+  },
+  {
+   "id": "af3e0a3d782e4",
+   "title": "الراية القطرية: نهائي السوبر المصري يوم 27 يناير في الدوحة",
+   "cat": "رياضة",
+   "src": "FilGoal",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/af3e0a3d782e4.html",
+   "at": 1798659600000,
+   "origin": "rss"
+  },
+  {
+   "id": "a4398a56a6572",
+   "title": "تشكيل مانشستر يونايتد في مواجهة سندرلاند بالدوري الإنجليزي",
+   "cat": "أخبار مصر",
+   "src": "بوابة الأهرام",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a4398a56a6572.html",
+   "at": 1798659420000,
+   "origin": "rss"
+  },
+  {
+   "id": "a295a9651d1c9",
+   "title": "مصر\"توسع شراكتها الاقتصادية\" مع سوريا.. ومصدران يوضحان لـCNN التفاصيل",
+   "cat": "أخبار مصر",
+   "src": "CNN Arabic",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a295a9651d1c9.html",
+   "at": 1798658988000,
+   "origin": "rss"
+  },
+  {
+   "id": "ab248ae74c926",
+   "title": "الإعدام للمحامية المتهمة بقتل والدتها وتقطيع جثتها بالإسكندرية",
+   "cat": "أخبار مصر",
+   "src": "المصري اليوم",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ab248ae74c926.html",
+   "at": 1798658520000,
+   "origin": "rss"
+  },
+  {
+   "id": "acc99cb0927b2",
+   "title": "الراية القطرية: نهائي السوبر المصري بالدوحة 27 يناير",
+   "cat": "رياضة",
+   "src": "يلاكورة",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/acc99cb0927b2.html",
+   "at": 1798658100000,
+   "origin": "rss"
+  },
+  {
+   "id": "aa2e9b771c54d",
+   "title": "ميناء دمياط يستقبل أكبر حمولة بضائع فى تاريخه تزن 154 ألف طن",
+   "cat": "أخبار مصر",
+   "src": "اليوم السابع",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/aa2e9b771c54d.html",
+   "at": 1798657920000,
+   "origin": "rss"
+  },
+  {
+   "id": "a085b101a1cd0",
+   "title": "باحث في الشؤون الإيرانية: طهران تستخدم مضيق هرمز لتأجيل التنازلات النووية",
+   "cat": "أخبار مصر",
+   "src": "الوطن",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a085b101a1cd0.html",
+   "at": 1798657869000,
+   "origin": "rss"
+  },
+  {
+   "id": "ada8630f74bc1",
+   "title": "لم يُكسر منذ 10 سنوات.. الهلال يطارد رقم الأهلي التاريخي في ملعب النصر",
+   "cat": "أخبار عربية",
+   "src": "العربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ada8630f74bc1.html",
+   "at": 1798657800000,
+   "origin": "rss"
+  },
+  {
+   "id": "a25395fa9d8b6",
+   "title": "الظهور الأول بعد غياب 7 مباريات.. هيثم حسن على مقاعد بدلاء سيلتك أمام ديندي",
+   "cat": "رياضة",
+   "src": "يلاكورة",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a25395fa9d8b6.html",
+   "at": 1798657380000,
+   "origin": "rss"
+  },
+  {
+   "id": "ae307a748c985",
+   "title": "لماذا تراجعت أسعار الذهب في مصر مساء اليوم؟ عيار 21 يفقد 5 جنيهات",
+   "cat": "اقتصاد وأعمال",
+   "src": "جريدة المال",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ae307a748c985.html",
+   "at": 1798657262000,
+   "origin": "rss"
+  },
+  {
+   "id": "a4abae2abea3d",
+   "title": "تقرير يكشف طرق تهريب السلاح وتجنيد فلول الأسد لصالح حزب الله",
+   "cat": "أخبار عالمية",
+   "src": "DW عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a4abae2abea3d.html",
+   "at": 1798656960000,
+   "origin": "rss"
+  },
+  {
+   "id": "ac3a4d8c74b98",
+   "title": "أمريكا وكندا تبحثان التحديات الأمنية والاقتصادية",
+   "cat": "أخبار مصر",
+   "src": "بوابة الأهرام",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ac3a4d8c74b98.html",
+   "at": 1798656720000,
+   "origin": "rss"
+  },
+  {
+   "id": "aca0a7deafebf",
+   "title": "عوض تاج الدين: لا توجد حالات مرصودة للمتحور الجديد من كورونا في مصر حتى الآن",
+   "cat": "اقتصاد وأعمال",
+   "src": "جريدة المال",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/aca0a7deafebf.html",
+   "at": 1798656691000,
+   "origin": "rss"
+  },
+  {
+   "id": "a40850c9122a4",
+   "title": "هل تحتاج إلى مكمّلات المغنيسيوم إذا كنت لا تعاني من نقص فيه؟",
+   "cat": "أخبار عربية",
+   "src": "الشرق الأوسط",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a40850c9122a4.html",
+   "at": 1798654534000,
+   "origin": "rss"
+  },
+  {
+   "id": "ac1eac6b1c10a",
+   "title": "«سناب شات» ستدفع ما يصل إلى 500 مليون دولار تسوية تتعلق بـ«سلامة الأطفال»",
+   "cat": "أخبار عربية",
+   "src": "الشرق الأوسط",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ac1eac6b1c10a.html",
+   "at": 1798654340000,
+   "origin": "rss"
+  },
+  {
+   "id": "a29ec05afb0b2",
+   "title": "روما يُفضّل ضم كييزا بدلاً من غارناتشو في الميركاتو الشتوي",
+   "cat": "أخبار عربية",
+   "src": "الشرق الأوسط",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a29ec05afb0b2.html",
+   "at": 1798653759000,
+   "origin": "rss"
+  },
+  {
+   "id": "aab94f8cbf32e",
+   "title": "قصة احتيال تهز الهند.. تزوجت 16 رجلا قبل اكتشاف أمرها",
+   "cat": "أخبار عربية",
+   "src": "سكاي نيوز عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/aab94f8cbf32e.html",
+   "at": 1798653653000,
+   "origin": "rss"
+  },
+  {
+   "id": "af5a8ed9beea8",
+   "title": "نهج \"أكثر عدوانية\" يمتد إلى محيط القمر.. ماذا كشفت استراتيجية واشنطن الجديدة للفضاء؟",
+   "cat": "أخبار عالمية",
+   "src": "يورونيوز عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/af5a8ed9beea8.html",
+   "at": 1798653629000,
+   "origin": "rss"
+  },
+  {
+   "id": "a462d23098b81",
+   "title": "قبل هدنة رأس السنة.. تصعيد دام بين روسيا وأوكرانيا",
+   "cat": "أخبار عربية",
+   "src": "سكاي نيوز عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a462d23098b81.html",
+   "at": 1798653628000,
+   "origin": "rss"
+  },
+  {
+   "id": "a2a2325f9c7db",
+   "title": "إنسانية الخطيب.. من \"عنف وطرد\" في الملعب إلى \"سير على الأقدام\" في وداعه",
+   "cat": "رياضة",
+   "src": "يلاكورة",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a2a2325f9c7db.html",
+   "at": 1798653600000,
+   "origin": "rss"
+  },
+  {
+   "id": "ac802ff7aefe9",
+   "title": "من رئاسة فنزويلا إلى السجن: كيف تبدو حياة نيكولاس مادورو خلف القضبان، بعد عام من اعتقاله؟",
+   "cat": "أخبار عالمية",
+   "src": "BBC عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ac802ff7aefe9.html",
+   "at": 1798653527000,
+   "origin": "rss"
+  },
+  {
+   "id": "ae2b2e20ab94a",
+   "title": "بين الدكة والرحيل.. مستقبل فينيسيوس مع ريال مدريد على المحك",
+   "cat": "أخبار عربية",
+   "src": "سكاي نيوز عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ae2b2e20ab94a.html",
+   "at": 1798652454000,
+   "origin": "rss"
+  },
+  {
+   "id": "aff46d8f29888",
+   "title": "رامسي مدربا لـ بريستول سيتي",
+   "cat": "رياضة",
+   "src": "FilGoal",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/aff46d8f29888.html",
+   "at": 1798651980000,
+   "origin": "rss"
+  },
+  {
+   "id": "ae4f37749182e",
+   "title": "ترامب يعلن اتفاقاً لتبادل الأسرى بين موسكو وكييف.. ويقول: \"بوتين يسعى لإنهاء الحرب\"",
+   "cat": "أخبار عالمية",
+   "src": "يورونيوز عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ae4f37749182e.html",
+   "at": 1798651847000,
+   "origin": "rss"
+  },
+  {
+   "id": "a250b17f8bc43",
+   "title": "مصر تقلل من مخاطر اتفاق إثيوبيا وأميركا «الدفاعي» على «أزمة السد»",
+   "cat": "أخبار عربية",
+   "src": "الشرق الأوسط",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a250b17f8bc43.html",
+   "at": 1798651556000,
+   "origin": "rss"
+  },
+  {
+   "id": "a091fd3d69181",
+   "title": "مع ارتفاع نشاط الإنفلونزا وكورونا، هل تبدو أعراض الأمراض التنفسية أشدّ هذا الشتاء؟",
+   "cat": "أخبار عالمية",
+   "src": "BBC عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a091fd3d69181.html",
+   "at": 1798651445000,
+   "origin": "rss"
+  },
+  {
+   "id": "a7f7870c1e26f",
+   "title": "ارتياح بين اللاجئين السوريين في مصر بعد تمديد إقامتهم",
+   "cat": "أخبار عربية",
+   "src": "الشرق الأوسط",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a7f7870c1e26f.html",
+   "at": 1798650837000,
+   "origin": "rss"
+  },
+  {
+   "id": "a9d966cecfa67",
+   "title": "كيف تسعى الولايات المتحدة إلى الاستحواذ على معدني الكوبالت والنيكل في كوبا؟",
+   "cat": "أخبار عالمية",
+   "src": "فرانس 24",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a9d966cecfa67.html",
+   "at": 1798650750000,
+   "origin": "rss"
+  },
+  {
+   "id": "a7dbc8ec3b23c",
+   "title": "طفرة في ريادة الأعمال النسائية بالإمارات.. ما سر النجاح؟",
+   "cat": "أخبار عالمية",
+   "src": "DW عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a7dbc8ec3b23c.html",
+   "at": 1798650600000,
+   "origin": "rss"
+  },
+  {
+   "id": "ae03ff12a4dfd",
+   "title": "رحلات ملغاة ومسافرون عالقون في تايلاند.. واشنطن تتدخل لمنع عودة إيرانيين وتتهمهم بالارتباط بالحرس الثوري",
+   "cat": "أخبار عالمية",
+   "src": "يورونيوز عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ae03ff12a4dfd.html",
+   "at": 1798650007000,
+   "origin": "rss"
+  },
+  {
+   "id": "a0d512b25c145",
+   "title": "توافق سعودي - مصري على تعزيز برامج بناء القدرات والتدريب",
+   "cat": "أخبار عربية",
+   "src": "الشرق الأوسط",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a0d512b25c145.html",
+   "at": 1798649154000,
+   "origin": "rss"
+  },
+  {
+   "id": "ae069b9e93fe8",
+   "title": "بين نشوة الفوز والإصابات.. الجانب النفسي الخفي في حياة نجوم كرة القدم",
+   "cat": "أخبار عالمية",
+   "src": "DW عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ae069b9e93fe8.html",
+   "at": 1798648560000,
+   "origin": "rss"
+  },
+  {
+   "id": "ac787f84961ca",
+   "title": "الرئيس الكوبي ميغيل دياز كانيل.. حارس إرث كاسترو في زمن الأزمات",
+   "cat": "أخبار عالمية",
+   "src": "فرانس 24",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ac787f84961ca.html",
+   "at": 1798648532000,
+   "origin": "rss"
+  },
+  {
+   "id": "aa1bcc1eaddf0",
+   "title": "الرئيس الكوبي يتعهّد بعدم \"الخضوع لإمبرطورية\" الولايات المتحدة",
+   "cat": "أخبار عالمية",
+   "src": "DW عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/aa1bcc1eaddf0.html",
+   "at": 1798648440000,
+   "origin": "rss"
+  },
+  {
+   "id": "ad707b0a074b9",
+   "title": "حقوقية: الحكومة الكوبية تسعى لترهيب المعارضة عقب الضربة الأمريكية",
+   "cat": "أخبار عالمية",
+   "src": "DW عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ad707b0a074b9.html",
+   "at": 1798648440000,
+   "origin": "rss"
+  },
+  {
+   "id": "a9eebeebf87e3",
+   "title": "سعر الذهب يستقر مع ترقب محضر اجتماع الفيدرالي لتبين مسار الفائدة",
+   "cat": "اقتصاد وأعمال",
+   "src": "الشرق بلومبرغ",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a9eebeebf87e3.html",
+   "at": 1798647598000,
+   "origin": "rss"
+  },
+  {
+   "id": "a3b64be839d9d",
+   "title": "من أجل السوبر.. رابطة الأندية تعلن تعديلات كأس عاصمة مصر",
+   "cat": "رياضة",
+   "src": "FilGoal",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a3b64be839d9d.html",
+   "at": 1798647480000,
+   "origin": "rss"
+  },
+  {
+   "id": "ac45a543eee74",
+   "title": "سبورت: أياكس يبتعد عن حمزة عبد الكريم.. واهتمام فرنسي وبلجيكي",
+   "cat": "رياضة",
+   "src": "يلاكورة",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ac45a543eee74.html",
+   "at": 1798646580000,
+   "origin": "rss"
+  },
+  {
+   "id": "a92462f4bae6c",
+   "title": "أجمل 5 أهداف في الأسبوع الـ13 من الدوري",
+   "cat": "رياضة",
+   "src": "يلاكورة",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a92462f4bae6c.html",
+   "at": 1798646460000,
+   "origin": "rss"
+  },
+  {
+   "id": "a78b75584e4e0",
+   "title": "التحالف يعلن اعتراض صاروخين ومسيرتين، والحوثيون يقولون إن 12 شخصاً قُتلوا في غارة على محافظة الضالع",
+   "cat": "أخبار عالمية",
+   "src": "BBC",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a78b75584e4e0.html",
+   "at": 1798646175000,
+   "origin": "rss"
+  },
+  {
+   "id": "a1201f6076b6c",
+   "title": "الهلال يغري سيميوني بـ 50 مليون يورو سنوياً",
+   "cat": "أخبار عربية",
+   "src": "العربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a1201f6076b6c.html",
+   "at": 1798644900000,
+   "origin": "rss"
+  },
+  {
+   "id": "a5f25cdc5e04b",
+   "title": "الشريعي لـ في الجول: صبيحة مستمر مع الشرقية إنبي لنهاية الموسم.. ونعيد فحص مستحقاته",
+   "cat": "رياضة",
+   "src": "FilGoal",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a5f25cdc5e04b.html",
+   "at": 1798644780000,
+   "origin": "rss"
+  },
+  {
+   "id": "a1ec9ad40a1ec",
+   "title": "هجمات سيبرانية \"غير مسبوقة\" تضرب فرنسا وسط تحذيرات حكومية",
+   "cat": "اقتصاد وأعمال",
+   "src": "الشرق بلومبرغ",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a1ec9ad40a1ec.html",
+   "at": 1798644219000,
+   "origin": "rss"
+  },
+  {
+   "id": "a62903a101bf2",
+   "title": "وفاة صادمة لزوجة مهاجم القادسية السعودي.. من هي آنا جابرييلا؟",
+   "cat": "رياضة",
+   "src": "يلاكورة",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a62903a101bf2.html",
+   "at": 1798644066000,
+   "origin": "rss"
+  },
+  {
+   "id": "af4fb61eb584d",
+   "title": "بيتكوين تسجل أسوأ منذ 2022 وسط مخاوف اختراق التشفير",
+   "cat": "أخبار عربية",
+   "src": "الجزيرة نت",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/af4fb61eb584d.html",
+   "at": 1798643750000,
+   "origin": "rss"
+  },
+  {
+   "id": "aa89147b67f3c",
+   "title": "هدف مسار أمام حرس الحدود",
+   "cat": "رياضة",
+   "src": "يلاكورة",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/aa89147b67f3c.html",
+   "at": 1798643400000,
+   "origin": "rss"
+  },
+  {
+   "id": "a27afcfbbf51c",
+   "title": "اليمن يودع 2026 تحت وطأة الانكماش.. تحسن نقدي هش وتدهور في القوة الشرائية",
+   "cat": "أخبار عربية",
+   "src": "الجزيرة نت",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a27afcfbbf51c.html",
+   "at": 1798643297000,
+   "origin": "rss"
+  },
+  {
+   "id": "a1f843076c0f9",
+   "title": "رونالدو يفقد رجله الموثوق بعد رحيله إلى غلطة سراي",
+   "cat": "أخبار عربية",
+   "src": "العربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a1f843076c0f9.html",
+   "at": 1798643160000,
+   "origin": "rss"
+  },
+  {
+   "id": "af2d2a9add19f",
+   "title": "بين توهج الفيلودروم وفتور \"الخضر\".. مفارقة أمين غويري بالأرقام والتكتيك",
+   "cat": "أخبار عربية",
+   "src": "الجزيرة نت",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/af2d2a9add19f.html",
+   "at": 1798642800000,
+   "origin": "rss"
+  },
+  {
+   "id": "a6397d3314b7f",
+   "title": "لخلافات حول تحصيل الأجرة.. ضبط سائق ميكروباص اعتدى على الركاب بدمياط",
+   "cat": "اقتصاد وأعمال",
+   "src": "جريدة المال",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a6397d3314b7f.html",
+   "at": 1798642066000,
+   "origin": "rss"
+  },
+  {
+   "id": "aec9012481290",
+   "title": "السيسي وبن زايد يؤكدان أهمية الحفاظ على أمن الدول العربية",
+   "cat": "أخبار عربية",
+   "src": "الشرق الأوسط",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/aec9012481290.html",
+   "at": 1798641595000,
+   "origin": "rss"
+  },
+  {
+   "id": "a42d96decd64f",
+   "title": "السيسي: الأمن القومي العربي «وحدة واحدة لا تتجزأ»",
+   "cat": "أخبار عربية",
+   "src": "الشرق الأوسط",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a42d96decd64f.html",
+   "at": 1798641565000,
+   "origin": "rss"
+  },
+  {
+   "id": "a7897b606f32f",
+   "title": "وكيل كينيونيس يكشف حقيقة رفضه العودة للقادسية بعد وفاة زوجته",
+   "cat": "أخبار عربية",
+   "src": "العربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a7897b606f32f.html",
+   "at": 1798641180000,
+   "origin": "rss"
+  },
+  {
+   "id": "a41d78c1c0032",
+   "title": "موعد انطلاق الجولة 14 من الدوري المصري",
+   "cat": "رياضة",
+   "src": "Masrawy",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a41d78c1c0032.html",
+   "at": 1798639949000,
+   "origin": "rss"
+  },
+  {
+   "id": "a8dbf7f5df35c",
+   "title": "انفراجة في أزمة «تقنين» أرض دير «سانت كاترين» بمصر",
+   "cat": "أخبار عربية",
+   "src": "الشرق الأوسط",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a8dbf7f5df35c.html",
+   "at": 1798639068000,
+   "origin": "rss"
+  },
+  {
+   "id": "a9f016d068720",
+   "title": "الزمالك في النهائي.. حسم نظام السوبر المصري بعد انسحاب الأهلي",
+   "cat": "رياضة",
+   "src": "Kooora",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a9f016d068720.html",
+   "at": 1798637913000,
+   "origin": "rss"
+  },
+  {
+   "id": "a5a739d07cf77",
+   "title": "العثور على جثمان حارس مرمى فريق سانتوس ديوجينيس فينيسيوس",
+   "cat": "رياضة",
+   "src": "beIN SPORTS",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a5a739d07cf77.html",
+   "at": 1798636376000,
+   "origin": "rss"
+  },
+  {
+   "id": "af4597c11e996",
+   "title": "\"الأناكوندا\" تلاحق هافانا.. خطة عمرها أكثر من 160 عاما",
+   "cat": "أخبار عالمية",
+   "src": "سكاي نيوز عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/af4597c11e996.html",
+   "at": 1798635382000,
+   "origin": "rss"
+  },
+  {
+   "id": "aca887f8425f2",
+   "title": "السعودية تحتفل بمرور 300 عام على التأسيس",
+   "cat": "أخبار عربية",
+   "src": "العربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/aca887f8425f2.html",
+   "at": 1798634760000,
+   "origin": "rss"
+  },
+  {
+   "id": "a9017a221c6e8",
+   "title": "عمر مرموش يغيب عن مباراة توتنهام ومانشستر سيتي في الدوري الإنجليزي",
+   "cat": "رياضة",
+   "src": "اليوم السابع",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a9017a221c6e8.html",
+   "at": 1798634520000,
+   "origin": "rss"
+  },
+  {
+   "id": "a9a7377fce636",
+   "title": "«اللوز البجلي» في غرب السعودية... من موروث زراعي إلى رافد للاقتصاد الريفي",
+   "cat": "أخبار عربية",
+   "src": "الشرق الأوسط",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a9a7377fce636.html",
+   "at": 1798633891000,
+   "origin": "rss"
+  },
+  {
+   "id": "ad4a6b07a066d",
+   "title": "بعد ضرب كوبا.. هل تجاوز ترامب صلاحياته؟",
+   "cat": "أخبار عربية",
+   "src": "سكاي نيوز عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ad4a6b07a066d.html",
+   "at": 1798633761000,
+   "origin": "rss"
+  },
+  {
+   "id": "a39c0d71b6dd1",
+   "title": "الهجوم على كوبا هو \"حرب تبحث عن مبرر\" – مقال في واشنطن بوست",
+   "cat": "أخبار عالمية",
+   "src": "BBC عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a39c0d71b6dd1.html",
+   "at": 1798633649000,
+   "origin": "rss"
+  },
+  {
+   "id": "a68a7df5669f0",
+   "title": "ارتفاع صادرات روسيا من الغاز الطبيعي المسال 12.5 % في 2026",
+   "cat": "أخبار عربية",
+   "src": "الشرق الأوسط",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a68a7df5669f0.html",
+   "at": 1798633578000,
+   "origin": "rss"
+  },
+  {
+   "id": "aaebae8777dab",
+   "title": "أنصار حزب الله يواصلون الاحتجاجات.. وقطع الطرق في بيروت",
+   "cat": "أخبار عربية",
+   "src": "سكاي نيوز عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/aaebae8777dab.html",
+   "at": 1798633533000,
+   "origin": "rss"
+  },
+  {
+   "id": "a9dfee0615ba2",
+   "title": "فريدمان يودّع «الدرعية» وسط اهتمام أندية إنجليزية",
+   "cat": "أخبار عربية",
+   "src": "الشرق الأوسط",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a9dfee0615ba2.html",
+   "at": 1798633401000,
+   "origin": "rss"
+  },
+  {
+   "id": "adc86f5135909",
+   "title": "غيتي إيمدجز تختار صور المشاهير التي طبعت عالم الموضة في 2026",
+   "cat": "أخبار عالمية",
+   "src": "يورونيوز عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/adc86f5135909.html",
+   "at": 1798633047000,
+   "origin": "rss"
+  },
+  {
+   "id": "ab1f24058e25a",
+   "title": "ماذا جرى في الاجتماع الطارئ لمجلس الأمن الدولي بشأن الضربات الأمريكية على كوبا؟",
+   "cat": "أخبار عالمية",
+   "src": "فرانس 24",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ab1f24058e25a.html",
+   "at": 1798632980000,
+   "origin": "rss"
+  },
+  {
+   "id": "a0bad43feef48",
+   "title": "\"الزمالك في النهائي\".. مصدر من اتحاد الكرة يكشف لـ في الجول نظام كأس السوبر",
+   "cat": "رياضة",
+   "src": "FilGoal",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a0bad43feef48.html",
+   "at": 1798632720000,
+   "origin": "rss"
+  },
+  {
+   "id": "a55f64c57e314",
+   "title": "بغداد تعلن اندماج كتائب حزب الله في الحشد الشعبي.. ما مصير سلاحها؟",
+   "cat": "أخبار عالمية",
+   "src": "DW عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a55f64c57e314.html",
+   "at": 1798632480000,
+   "origin": "rss"
+  },
+  {
+   "id": "a401fc0fdff86",
+   "title": "مسؤول أميركي: بعض الأسلحة التي دُمّرت خلال الضربات على كوبا \"تُحاكي\" تصميمات إيرانية",
+   "cat": "أخبار عالمية",
+   "src": "يورونيوز عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a401fc0fdff86.html",
+   "at": 1798632209000,
+   "origin": "rss"
+  },
+  {
+   "id": "adcc8ae53a815",
+   "title": "كتائب حزب الله العراقية تجدد التزامها باتفاق تنظيم السلاح مع الحكومة.. ما التفاصيل؟",
+   "cat": "أخبار عالمية",
+   "src": "فرانس 24",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/adcc8ae53a815.html",
+   "at": 1798631812000,
+   "origin": "rss"
+  },
+  {
+   "id": "a0678aadae9e0",
+   "title": "لأول مرة منذ أكثر من 70 عاماً.. كوريا الجنوبية تتجه لإنهاء العام دون إرسال أي طفل للتبني في الخارج",
+   "cat": "أخبار عالمية",
+   "src": "BBC عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a0678aadae9e0.html",
+   "at": 1798631762000,
+   "origin": "rss"
+  },
+  {
+   "id": "aa15f0da1557c",
+   "title": "وزير العدل اللبناني لفرانس24: المجلس العدلي سيباشر خلال أسابيع البت في قضية انفجار مرفأ بيروت",
+   "cat": "أخبار عالمية",
+   "src": "فرانس 24",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/aa15f0da1557c.html",
+   "at": 1798631740000,
+   "origin": "rss"
+  },
+  {
+   "id": "a4a6c5a053d22",
+   "title": "بابا الفاتيكان يدعو لحوار صادق بين أميركا وكوبا",
+   "cat": "أخبار عربية",
+   "src": "سكاي نيوز عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a4a6c5a053d22.html",
+   "at": 1798631613000,
+   "origin": "rss"
+  },
+  {
+   "id": "af6df1c53f5a3",
+   "title": "ظاهرة تنحسر وتداعيات تستمر.. العالم يترقب آثار \"إل نينيو\" في 2027",
+   "cat": "أخبار عالمية",
+   "src": "DW عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/af6df1c53f5a3.html",
+   "at": 1798630320000,
+   "origin": "rss"
+  },
+  {
+   "id": "a94e03ffffbf4",
+   "title": "شخصيتان إيرانيتان تديران مشهد الفصائل المسلحة في العراق.. والعربية تكشف التفاصيل",
+   "cat": "أخبار عربية",
+   "src": "العربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a94e03ffffbf4.html",
+   "at": 1798627800000,
+   "origin": "rss"
+  },
+  {
+   "id": "a51b36eff8126",
+   "title": "آس: لوكاكو يوافق على تخفيض راتبه من أجل التجربة الإسبانية الأولى",
+   "cat": "رياضة",
+   "src": "FilGoal",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a51b36eff8126.html",
+   "at": 1798627200000,
+   "origin": "rss"
+  },
+  {
+   "id": "ada9ddb072245",
+   "title": "تقرير: قصف الحوثيين للسعودية فائدة اقتصادية للإمارات... كيف؟",
+   "cat": "أخبار عالمية",
+   "src": "DW عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ada9ddb072245.html",
+   "at": 1798626540000,
+   "origin": "rss"
+  },
+  {
+   "id": "a6628b6a4ee3d",
+   "title": "رفض شكوى حسام عبد المجيد ضد الزمالك",
+   "cat": "رياضة",
+   "src": "FilGoal",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a6628b6a4ee3d.html",
+   "at": 1798625820000,
+   "origin": "rss"
+  },
+  {
+   "id": "a99af362bcf4d",
+   "title": "إيزاك: قدمنا نصف موسم جيدا.. ولكن نحتاج للتحسن",
+   "cat": "رياضة",
+   "src": "FilGoal",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a99af362bcf4d.html",
+   "at": 1798625820000,
+   "origin": "rss"
+  },
+  {
+   "id": "af1b6888a6f7f",
+   "title": "ترامب يشيد بـ\"محادثات جيدة للغاية\" مع كوبيين ويؤكد أن واشنطن عرضت شروطها على هافانا",
+   "cat": "أخبار عالمية",
+   "src": "BBC عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/af1b6888a6f7f.html",
+   "at": 1798625761000,
+   "origin": "rss"
+  },
+  {
+   "id": "aa259fa9eb62e",
+   "title": "اتحاد الكرة يرفض شكوى حسام عبد المجيد ضد الزمالك",
+   "cat": "رياضة",
+   "src": "يلاكورة",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/aa259fa9eb62e.html",
+   "at": 1798625760000,
+   "origin": "rss"
+  },
+  {
+   "id": "a3f66541c8377",
+   "title": "زيلينسكي: روسيا استهدفتنا بـ55 صاروخاً و350 مسيرة بمحركات نفاثة",
+   "cat": "أخبار عالمية",
+   "src": "العربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a3f66541c8377.html",
+   "at": 1798624740000,
+   "origin": "rss"
+  },
+  {
+   "id": "a3dcd0d307bb3",
+   "title": "لغز العقد والقرار النهائي.. سامبو سيسوكو يوضح عبر يلا كورة حقيقة عرض الأهلي",
+   "cat": "رياضة",
+   "src": "يلاكورة",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a3dcd0d307bb3.html",
+   "at": 1798622400000,
+   "origin": "rss"
+  },
+  {
+   "id": "a30b44d2c43ad",
+   "title": "المطارات المصرية تُعمّم إلغاء «كارت الجوازات الورقي» للمسافرين",
+   "cat": "أخبار عربية",
+   "src": "الشرق الأوسط",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a30b44d2c43ad.html",
+   "at": 1798621659000,
+   "origin": "rss"
+  },
+  {
+   "id": "a7e5064577ca2",
+   "title": "إسبانيا على أعتاب 2027.. اختبار مبكر لتماسك اليمين وفوكس",
+   "cat": "أخبار عربية",
+   "src": "الجزيرة نت",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a7e5064577ca2.html",
+   "at": 1798621607000,
+   "origin": "rss"
+  },
+  {
+   "id": "ac5e6b02db273",
+   "title": "السوبر يربك الدوري المصري.. جولتان على طاولة التأجيل وقرار مرتقب",
+   "cat": "أخبار عربية",
+   "src": "الجزيرة نت",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ac5e6b02db273.html",
+   "at": 1798621438000,
+   "origin": "rss"
+  },
+  {
+   "id": "a85c57bd67366",
+   "title": "بوجمبورا وملف الكونغو.. خطاب الحوار في مواجهة واقع الميدان",
+   "cat": "أخبار عربية",
+   "src": "الجزيرة نت",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a85c57bd67366.html",
+   "at": 1798621126000,
+   "origin": "rss"
+  },
+  {
+   "id": "a9eb4f77d6ca1",
+   "title": "بعد انتقادات علنية.. مدرب توتنهام يتحدث عن مرموش",
+   "cat": "رياضة",
+   "src": "سكاي نيوز عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a9eb4f77d6ca1.html",
+   "at": 1798620782000,
+   "origin": "rss"
+  },
+  {
+   "id": "aa728110358dc",
+   "title": "مجلس الدفاع اليمني يشدد على أولوية كسر الحصار عن تعز",
+   "cat": "أخبار عربية",
+   "src": "الشرق الأوسط",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/aa728110358dc.html",
+   "at": 1798619691000,
+   "origin": "rss"
+  },
+  {
+   "id": "a16243cd39697",
+   "title": "تركيا تعلن مغادرة منظومات \"إس 400\" الروسية أراضيها",
+   "cat": "أخبار عالمية",
+   "src": "سكاي نيوز عربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a16243cd39697.html",
+   "at": 1798619457000,
+   "origin": "rss"
+  },
+  {
+   "id": "a319b0ecc1852",
+   "title": "كأس أمم أفريقيا، عودة إيمان خليف، اعتزال ميسي ورونالدو، إسبانيا: الرياضة في 2026... إعجاب واستغراب",
+   "cat": "أخبار عالمية",
+   "src": "فرانس 24",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a319b0ecc1852.html",
+   "at": 1798612895000,
+   "origin": "rss"
+  },
+  {
+   "id": "a063f3e3d4715",
+   "title": "تفاصيل توتر العلاقات بين السودان وإثيوبيا.. ووصولها لحافة المواجهة المباشرة",
+   "cat": "أخبار عالمية",
+   "src": "العربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a063f3e3d4715.html",
+   "at": 1798612380000,
+   "origin": "rss"
+  },
+  {
+   "id": "a016844ae31e6",
+   "title": "أنباء عن استهداف ناقلة نفط في مصفاة جازان في السعودية",
+   "cat": "أخبار عالمية",
+   "src": "BBC عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a016844ae31e6.html",
+   "at": 1798612242000,
+   "origin": "rss"
+  },
+  {
+   "id": "a46ba2e788497",
+   "title": "من كوبا إلى إيران.. ترامب يكشف عن محادثات مع هافانا وسط ترقّب لخطوته المقبلة تجاه طهران",
+   "cat": "أخبار عالمية",
+   "src": "يورونيوز عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a46ba2e788497.html",
+   "at": 1798612200000,
+   "origin": "rss"
+  },
+  {
+   "id": "a30de43e10f05",
+   "title": "كتائب حزب الله العراقية تؤكد التزامها باتفاق تنظيم السلاح، وتقول إن لقاء الزيدي \"أحبط محاولات إثارة الفتنة\"",
+   "cat": "أخبار عالمية",
+   "src": "BBC عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a30de43e10f05.html",
+   "at": 1798611947000,
+   "origin": "rss"
+  },
+  {
+   "id": "a082c793f7b42",
+   "title": "يورونيوز للسفر في 2026.. أكثر 10 قصص قراءة من كسوف الشمس إلى إحدى أطول رحلات القطار",
+   "cat": "أخبار عالمية",
+   "src": "يورونيوز عربي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a082c793f7b42.html",
+   "at": 1798610457000,
+   "origin": "rss"
+  },
+  {
+   "id": "a7e2e15bcd022",
+   "title": "مواعيد مباريات الجولة 14 من الدوري المصري والقنوات الناقلة.. مواجهات قوية للأهلي والزمالك وبيراميدز",
+   "cat": "رياضة",
+   "src": "صدى البلد",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a7e2e15bcd022.html",
+   "at": 1798610400000,
+   "origin": "rss"
+  },
+  {
+   "id": "a4be5f9894b47",
+   "title": "مباشر: ههجوم يستهدف مصفاة جازان في السعودية",
+   "cat": "أخبار عالمية",
+   "src": "فرانس 24",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a4be5f9894b47.html",
+   "at": 1798608648000,
+   "origin": "rss"
+  },
+  {
+   "id": "a2532b950f45c",
+   "title": "مباراة فريقي يونايتد إف سي و العين في بطولة الدوري الإماراتي - الأسبوع 13",
+   "cat": "رياضة",
+   "src": "FilGoal",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a2532b950f45c.html",
+   "at": 1798602396000,
+   "origin": "rss"
+  },
+  {
+   "id": "a190ca702d213",
+   "title": "محاولة سرقة واعتداء.. ليلة مرعبة ليان ديوماندي",
+   "cat": "رياضة",
+   "src": "يلاكورة",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a190ca702d213.html",
+   "at": 1798598421000,
+   "origin": "rss"
+  },
+  {
+   "id": "abece200a8fc3",
+   "title": "مدرب المصري: لن نبرم أكثر من صفقتين في الشتاء",
+   "cat": "رياضة",
+   "src": "يلاكورة",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/abece200a8fc3.html",
+   "at": 1798588020000,
+   "origin": "rss"
+  },
+  {
+   "id": "a7c5822f7a4f5",
+   "title": "دي زيربي يشيد بـ مرموش بعد لقاء برايتون",
+   "cat": "رياضة",
+   "src": "FilGoal",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a7c5822f7a4f5.html",
+   "at": 1798582500000,
+   "origin": "rss"
+  },
+  {
+   "id": "a987a00b78e6e",
+   "title": "المدرب رقم 11.. الجونة يعلن رحيل علاء عبد العال",
+   "cat": "رياضة",
+   "src": "يلاكورة",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a987a00b78e6e.html",
+   "at": 1798581720000,
+   "origin": "rss"
+  },
+  {
+   "id": "add8e6777d571",
+   "title": "اكتفى بفوز وحيد.. علاء عبد العال يرحل عن تدريب الجونة",
+   "cat": "رياضة",
+   "src": "FilGoal",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/add8e6777d571.html",
+   "at": 1798581600000,
+   "origin": "rss"
+  },
+  {
+   "id": "ad2f81372002f",
+   "title": "الكوكي: خسرنا نقطتين أمام مودرن.. وسباق الدوري مازال طويلا",
+   "cat": "رياضة",
+   "src": "FilGoal",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ad2f81372002f.html",
+   "at": 1798580700000,
+   "origin": "rss"
+  },
+  {
+   "id": "ae577fe987ec7",
+   "title": "منافس الزمالك - 7 مباريات دون فوز.. مولودية الجزائر يتعادل مع الساورة في مباراة مثيرة",
+   "cat": "رياضة",
+   "src": "FilGoal",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ae577fe987ec7.html",
+   "at": 1798579740000,
+   "origin": "rss"
+  },
+  {
+   "id": "a3b06fc22e9ed",
+   "title": "مخترق يسرق أكواد نماذج \"جيميناي\" من نظام سحابي لـ\"جوجل\"",
+   "cat": "اقتصاد وأعمال",
+   "src": "الشرق بلومبرغ",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a3b06fc22e9ed.html",
+   "at": 1798570539000,
+   "origin": "rss"
+  },
+  {
+   "id": "6d3916ea5a96c",
+   "title": "المحلة الكبرى: ملفات مفتوحة على مياه ومصنع وعقود سكن",
+   "cat": "المحلة الكبرى",
+   "src": "مرصد",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/6d3916ea5a96c.html",
+   "at": 1798475589690,
+   "origin": "own"
+  },
+  {
+   "id": "2d26430d621bb",
+   "title": "الذهب يثبت قرب أعلى مستوياته: عيار ٢١ عند ٥,٦٠٠ جنيه والجنيه الذهب ٤٤,٨٠٠",
+   "cat": "أسعار الذهب",
+   "src": "مرصد",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/2d26430d621bb.html",
+   "at": 1798475589613,
+   "origin": "own"
+  },
+  {
+   "id": "a25782e8e4f30",
+   "title": "سعر الذهب في مصر أعلى من القيمة العادلة رغم التراجع العالمي",
+   "cat": "أسعار الذهب",
+   "src": "العربية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a25782e8e4f30.html",
+   "at": 1798465920000,
+   "origin": "rss"
+  },
+  {
+   "id": "a3c9d0e73d28e",
+   "title": "الصحة: مستشفيات المؤسسة العلاجية قدمت 1.9 مليون خدمة طبية في 2026",
+   "cat": "اقتصاد وأعمال",
+   "src": "جريدة المال",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a3c9d0e73d28e.html",
+   "at": 1798465317000,
+   "origin": "rss"
+  },
+  {
+   "id": "a5557c148da46",
+   "title": "سعر الريال السعودي في مصر اليوم الاثنين 28/12/2026.. تحديث الختام",
+   "cat": "اقتصاد وأعمال",
+   "src": "البورصة نيوز",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a5557c148da46.html",
+   "at": 1798463977000,
+   "origin": "rss"
+  },
+  {
+   "id": "a9571b42306df",
+   "title": "سعر اليورو في مصر اليوم الاثنين 28/12/2026.. ختام التعاملات",
+   "cat": "اقتصاد وأعمال",
+   "src": "البورصة نيوز",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a9571b42306df.html",
+   "at": 1798463818000,
+   "origin": "rss"
+  },
+  {
+   "id": "fc70f1a78a05b",
+   "title": "الذهب يهبط 0.5% في مصر.. عيار 21 يسجل 5,740 جنيهًا",
+   "cat": "أسعار الذهب",
+   "src": "جولد بيليون",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/fc70f1a78a05b.html",
+   "at": 1797864832637,
+   "origin": "manual"
+  },
+  {
+   "id": "ahmed-bilal-labor-unions-law-20261218",
+   "title": "النائب أحمد بلال يتقدم بمشروع قانون لتعديل قانون النقابات العمالية",
+   "cat": "سياسة وبرلمان",
+   "src": "دار الخدمات النقابية والعمالية",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ahmed-bilal-labor-unions-law-20261218.html",
+   "at": 1797587099995,
+   "origin": "manual"
+  },
+  {
+   "id": "84a162b73ca21",
+   "title": "غزل المحلة تستحوذ على 40% من استثمارات المشروع القومي للغزل والنسيج.. والحكومة تتابع المراحل النهائية",
+   "cat": "المحلة الكبرى",
+   "src": "إيجي إن 16 ديسمبر 2026؛ اليوم السابع 16 ديسمبر 2026؛ الهيئة العامة للاستعلامات 16 ديسمبر 2026؛ مباشر 16 ديسمبر 2026",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/84a162b73ca21.html",
+   "at": 1797496970499,
+   "origin": ""
+  },
+  {
+   "id": "ed92defdd400b",
+   "title": "لجنة السياسة النقدية تجتمع غدًا في آخر اجتماعات 2026.. قرار الفائدة هو الحدث",
+   "cat": "اقتصاد وأعمال",
+   "src": "البنك المركزي المصري؛ اليوم السابع 11 ديسمبر 2026؛ وطني 16 ديسمبر 2026؛ اقتصاد بلس 15 ديسمبر 2026؛ بيان صندوق النقد الدولي 12 ديسمبر 2026",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ed92defdd400b.html",
+   "at": 1797448982203,
+   "origin": ""
+  },
+  {
+   "id": "15feb7b53e147",
+   "title": "مصر توقف تصدير فائض السكر من يناير.. وشعبة السكر: يدعم استقرار السوق قبل رمضان",
+   "cat": "اقتصاد وأعمال",
+   "src": "جريدة المال، الشرق بلومبرغ",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/15feb7b53e147.html",
+   "at": 1797427800000,
+   "origin": ""
+  },
+  {
+   "id": "5d250b7ff12f0",
+   "title": "التضخم السنوي يرتفع إلى 14.3% في نوفمبر.. أول زيادة من يوليو وصندوق النقد يطالب بمواصلة التشديد",
+   "cat": "اقتصاد وأعمال",
+   "src": "ايكونومي بلس، المصري اليوم",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/5d250b7ff12f0.html",
+   "at": 1797417000000,
+   "origin": ""
+  },
+  {
+   "id": "2d88e711c3c81",
+   "title": "البرلسي يتقدم بطلب إحاطة لصرف بدل الغذاء نقديًا لعمال غزل المحلة",
+   "cat": "المحلة الكبرى",
+   "src": "برلمانيات",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/2d88e711c3c81.html",
+   "at": 1797406200000,
+   "origin": ""
+  },
+  {
+   "id": "0f42c60febbe1",
+   "title": "ضعف وانقطاع مياه حي ثان المحلة اليوم من 6 صباحًا إلى 4 عصرًا لصيانة المرشحة",
+   "cat": "المحلة الكبرى",
+   "src": "تليجراف مصر",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/0f42c60febbe1.html",
+   "at": 1797399600000,
+   "origin": ""
+  },
+  {
+   "id": "ccf30fdd5ba91",
+   "title": "العلم المصري ممنوع في سقارة.. والحفلات مسموح بيها داخل المعابد؟",
+   "cat": "سياسة وبرلمان",
+   "src": "النائب أحمد بلال البرلسي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/ccf30fdd5ba91.html",
+   "at": 1797235200000,
+   "origin": ""
+  },
+  {
+   "id": "602755691ec51",
+   "title": "هل ينفع المسؤول الحكومي يجمع بين منصبه وعضوية مجلس إدارة شركة خاصة؟",
+   "cat": "سياسة وبرلمان",
+   "src": "النائب أحمد بلال البرلسي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/602755691ec51.html",
+   "at": 1797181200000,
+   "origin": ""
+  },
+  {
+   "id": "1f5e6668b7298",
+   "title": "التموين يستهدف ٦٠٠ منفذ في مبادرة تخفيض الأسعار.. وتثبيت الأسعار حتى نهاية رمضان",
+   "cat": "اقتصاد وأعمال",
+   "src": "الجمهورية أونلاين، اليوم السابع، مصراوي، مباشر بلس",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/1f5e6668b7298.html",
+   "at": 1797161804000,
+   "origin": ""
+  },
+  {
+   "id": "a3ccf62caefc1",
+   "title": "المواطن بيشتكي للجهة اللي ظلمته.. وهي نفسها اللي بترد على الشكوى!",
+   "cat": "سياسة وبرلمان",
+   "src": "النائب أحمد بلال البرلسي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/a3ccf62caefc1.html",
+   "at": 1797148800000,
+   "origin": ""
+  },
+  {
+   "id": "cairo-transit-fare-deferral-20261212",
+   "title": "محافظ القاهرة يؤجل زيادة أسعار تذاكر النقل العام والجماعي",
+   "cat": "محافظات",
+   "src": "الهيئة الوطنية للإعلام (ماسبيرو)",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/cairo-transit-fare-deferral-20261212.html",
+   "at": 1797105344622,
+   "origin": ""
+  },
+  {
+   "id": "46ca06adc646a",
+   "title": "مين المسؤول عن التخطيط العمراني في المحافظات؟ وإيه مؤهلاته وخبرته؟",
+   "cat": "سياسة وبرلمان",
+   "src": "النائب أحمد بلال البرلسي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/46ca06adc646a.html",
+   "at": 1797094800000,
+   "origin": ""
+  },
+  {
+   "id": "da61c5e082097",
+   "title": "نسبة الـ5% لتشغيل ذوي الإعاقة موجودة في القانون.. لكن مين بيتابع تنفيذها؟",
+   "cat": "سياسة وبرلمان",
+   "src": "النائب أحمد بلال البرلسي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/da61c5e082097.html",
+   "at": 1797062400000,
+   "origin": ""
+  },
+  {
+   "id": "3f9b8c3d82be9",
+   "title": "المعلم مش هيقدر يطوّر التعليم وهو مش عارف مستقبله ولا مستحقاته هتنزل إمتى!",
+   "cat": "سياسة وبرلمان",
+   "src": "النائب أحمد بلال البرلسي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/3f9b8c3d82be9.html",
+   "at": 1797008400000,
+   "origin": ""
+  },
+  {
+   "id": "5371aaa388d5d",
+   "title": "65 أسرة في المستعمرة بالمحلة.. الوحدات بتتجهز، والعقود لسه ما اتوقعتش!",
+   "cat": "أخبار مصر",
+   "src": "النائب أحمد بلال البرلسي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/5371aaa388d5d.html",
+   "at": 1796976000000,
+   "origin": ""
+  },
+  {
+   "id": "4f1c5cd12c0c3",
+   "title": "عمال غزل المحلة عايزين بدل الغذاء فلوسهم.. مش بون مقيد بشراء سلع معينة",
+   "cat": "المحلة الكبرى",
+   "src": "النائب أحمد بلال البرلسي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/4f1c5cd12c0c3.html",
+   "at": 1796922000000,
+   "origin": ""
+  },
+  {
+   "id": "c90f766a946a4",
+   "title": "تراث المحلة مش هيتعوض.. وبعد سنتين توصيات البرلمان لسه من غير تنفيذ!",
+   "cat": "المحلة الكبرى",
+   "src": "النائب أحمد بلال البرلسي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/c90f766a946a4.html",
+   "at": 1796889600000,
+   "origin": ""
+  },
+  {
+   "id": "b711d8cd1f153",
+   "title": "عمال البحوث الزراعية بسخا بين قرارات التمليك ومحاضر التعدي على أملاك الدولة!",
+   "cat": "سياسة وبرلمان",
+   "src": "النائب أحمد بلال البرلسي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/b711d8cd1f153.html",
+   "at": 1796835600000,
+   "origin": ""
+  },
+  {
+   "id": "8dc04188fa193",
+   "title": "115 ألف تعيين.. الحكومة قالت الأرقام تحت قبة البرلمان، فين اللي اتنفذ منها؟",
+   "cat": "سياسة وبرلمان",
+   "src": "النائب أحمد بلال البرلسي",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/8dc04188fa193.html",
+   "at": 1796803200000,
+   "origin": ""
+  },
+  {
+   "id": "nmwzk7co9",
+   "title": "هل تنقلب واشنطن على حليفتها؟ تحرّك تشريعي يربك إسرائيل",
+   "cat": "شؤون إسرائيلية",
+   "src": "Alkalima Online",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/nmwzk7co9.html",
+   "at": 1795818897956,
+   "origin": ""
+  },
+  {
+   "id": "nmwx6val4",
+   "title": "قلبها نطق بدل لسانها .. فرحة معتمرة  من البكم",
+   "cat": "عاجل",
+   "src": "VideoYoum7 | قناة اليوم السابع",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/nmwx6val4.html",
+   "at": 1795675569096,
+   "origin": ""
+  },
+  {
+   "id": "nmwwvjdxa",
+   "title": "شهد الطريق الدائري بمنطقة الوراق بمحافظة الجيزة، مساء الأربعاء 25..",
+   "cat": "حوادث وقضايا",
+   "src": "",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/nmwwvjdxa.html",
+   "at": 1795656542725,
+   "origin": ""
+  },
+  {
+   "id": "nmwwbme0a",
+   "title": "حذف المواطنين من بطاقات التموين ووقف إعادة تفعيلها بالغربية.",
+   "cat": "أخبار مصر",
+   "src": "",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/nmwwbme0a.html",
+   "at": 1795623087782,
+   "origin": ""
+  },
+  {
+   "id": "nmwvh2s3p",
+   "title": "5 سنوات من الوعود والمخاطبات.. فمتى تنتهي معاناة محطات المحلة ومزلقان الغزل؟  منشية البكري.. غزل المحلة.. مزلقان الرجبي",
+   "cat": "المحلة الكبرى",
+   "src": "",
+   "url": "https://elsayedabosama3.github.io/mirsad-news/n/nmwvh2s3p.html",
+   "at": 1795571792462,
+   "origin": ""
+  }
+ ]
+}
