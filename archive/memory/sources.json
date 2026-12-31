@@ -3,6 +3,14 @@
  "sources": [
   {
    "active": true,
+   "cat": "مقالات",
+   "id": "src-baf653d1e0",
+   "mode": "auto",
+   "name": "مرصد الاقتصادية",
+   "ok_last_run": null
+  },
+  {
+   "active": true,
    "cat": "أخبار عالمية",
    "id": "src-c830933087",
    "mode": "auto",
