@@ -1,5 +1,5 @@
 {
- "items_considered": 34160,
+ "items_considered": 34220,
  "note": "مشتق ويُعاد بناؤه. عدد الجهات يعني كام جهة نشرت، لا يعني صحة الخبر.",
  "schema": 1,
  "stories": [
@@ -21302,6 +21302,38 @@
    "title": "محافظ القليوبية يستقبل رئيس التخطيط العمرانى ويستعرض إنجاز الأحوزة العمرانية"
   },
   {
+   "first_at": 1798560000000,
+   "id": "sb52b45b799",
+   "independent_outlets": 3,
+   "items": [
+    {
+     "at": 1798560000000,
+     "id": "a40aeb969c7d5",
+     "outlet": "اليوم السابع",
+     "url": "https://news.google.com/rss/articles/CBMipwRBVV95cUxORUpYMFVaMExMMXg0VHJjX2tMMy1BU3dPRGlWRXlRdDBMZnJWdS1PWVlDaV9ZUFlQSFJiU0tfb2pIUUROWHRzZTB1dkZPSVo1ZDF4R25hM1RmaTNhRloxNWlRZjlWdEJUWktJM0RjbnNLX1ZQWUZ6OG4tS0ZzUDl6Y3JsVGh4TVNKeU1HLTdLRks2UFhaSWh0b0VOamVZUDJQRG5HQ1I1WHptS3JRQTJOOUFMSEsyMUZudkk1Ti1vQlA5MkxublVzeU9lelpWWEpJWm9SclZWZEZFMjhDVUhTQ2w0Z0JIWlE2TWZUZHdoZzliNDgxRDhQbmZ3RnR0YVdfaUhzeG9pbVdOLW1uSmE2R3hudkc3U3huMml1dFdqQ2NTQzc5TTN5cEFnQmpIYW0zSmVQLS1sd3JUbV9GdkR6MlM5NFdqSG5RSWowbmJTN0o5dlFJZHVhRXpsaVlwZUhXdDgwUEVYMTI1ZmlORmIyV3F4aWVMWW5fZ1draUY3TGZMcllQdmk0ekxUSHZvTEl4Tlp1NlFsc1dESVp6UUJSZ1YzeGhFeUc2RkJJV0FaeDZFNkxpZF9qdXE1ajJqdkNpc252V2FRY0lHNF9qRmVZRlFyaHBjSlFJUlBJbE9kLTRLN0FRS21kWk0ydnBRZThpVHNuamZxYzdIOVQ0X0RFRUsxYVVJeEVJZ1czbC1pNlB1d3J6VlZHZTVGcE02VGJ4bzBpMDhSUdIBogRBVV95cUxOQ1NuYWF1WV82VFFsY1p1b0tMZ0FaRGNNNFFrUGRnb19WOGpDMDhRSi0takh6WjIxVEZZckplWGZOaDNHYkZBSGdidW9tTUR2R29WbEZyU3FOU1RhRFprUkw1SHZNQmxxT1JEek5CcWIyOVhFakdpYXRxS3VwbXRTdUdTUi1mZzVBUG15elNqRWMyczBoMXp2cHQtb2hmRE1iN0lXeGZCa1BtX3B3bGlBMk1waDZTOGxtci10ZkgyYUlJZ0Q5LXl5U0NXX09Fa2VwSnNsS3FveFBWdHlibjA5YTA4QW15Z0ppUzQ0M0RmRHU5TnRxV0Z3T2U2bmlzUlZBT2xsX2VrRU5qQWtieFVJWC1EbGNVV1N6TXJQUzY4dnQtYWNZSFZTSHRlcHppeUFadGxxYUNWYUI5NzBCcHFRX1ZaZThZMXNTX3dIUFVyVEgxTThYS3NIanV0VXlVZVl4dmE4b3FKOTVBRWlKRFpjSW1MMjdrc0sycjVWa2RGb2hMbE1FNXpweW1ya1ZfNTZiSUFKeEwyS1pDdVBUbmlnSmU5NmRZY1FaMi1GWE5vNmhUZjA4dVdTcGVQSzRIMlNmb0N6OWdibXROeUdHWm9VMnFpVjNsOWFxS0dWV0FZX0NfTzRSQjNZUUctSk1fRkVxcHhtTi1IZTZEVE0tbi1EZ1h0ZGJ5S0hwZHE3Y080SnVKY1duRGozanowZUwwWVVOdlE?oc=5"
+    },
+    {
+     "at": 1798610400000,
+     "id": "a7e2e15bcd022",
+     "outlet": "صدى البلد",
+     "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE5vUVp1ejNSaTE5aFhPVTlkNTM3T1BjLXBGZi1YVE81VjRuakttMnFNMlVPZnNCa3ZDR202UFVNRWdpM2RzRjlF?oc=5"
+    },
+    {
+     "at": 1798701861000,
+     "id": "a73036448aa26",
+     "outlet": "الوطن",
+     "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9UUlBLekJZN2EtOWNfT2FEQlo0aVgzdkFFRTNnaFRNTDlGNXZ1UVotY0xocFowZWpwLWlwY3NSQzZsN1FndHR6TlRZbUlpRWppRzY3R0dINzZRTkoy?oc=5"
+    }
+   ],
+   "last_at": 1798701861000,
+   "outlets": [
+    "الوطن",
+    "اليوم السابع",
+    "صدى البلد"
+   ],
+   "title": "جدول ترتيب الدوري المصري بعد مباريات الأهلي والزمالك وبيراميدز في الجولة 13"
+  },
+  {
    "first_at": 1798658100000,
    "id": "seb24e80ccf",
    "independent_outlets": 3,
@@ -26966,38 +26998,6 @@
     "شبكة تواصل الإخبارية"
    ],
    "title": "سعر الدولار اليوم مقابل الجنيه في مصر الخميس 17/12/2026.. ماذا حدث لـ\"الأخضر\" قبل إعلان الفائدة على الجنيه؟"
-  },
-  {
-   "first_at": 1797496260000,
-   "id": "s0c28d3b9aa",
-   "independent_outlets": 3,
-   "items": [
-    {
-     "at": 1797496260000,
-     "id": "a4347d8cd9682",
-     "outlet": "اليوم السابع",
-     "url": "https://news.google.com/rss/articles/CBMi5ANBVV95cUxPeHc0RC1ST0o2Z1lJR3p6MFFSbHRIejN1MkdBVFg1eXhWeEpaX2xkclYxS01qdWQyRHVkbjVyNFdtZWdhQkk5QTRmeVRSY2UtMGxpYk1ZMlp1VzRsSW1WekhjTktiTGFYa2E0R3Zhc0UzMXR5eVFCR1JVcGV0Vy1OYkZ1dV9uNWtEVkFaZW44N0IwOTZCbW9KOXQ3U29OdTM4R1FJOUJ5eklLMjB2ak5XMzJLc0hDX0RvNDdNdU5aTEFKRWh3VlotN1VXN1QtQ3NTUERaWHFkakllQmxtenhkeTFEUDU3NXk1ak83cDlmWVdVakFFd1RadFZ4V3hqU05tNFl0MVMwN0RXTkR1OUJiVEhKTmtDZGttdFdBSGtEVE1oaXZmREVKN0NVSVhhRXJUaFZfN0NZaFdFTWlpbnRoRVQzMURaa2VESV9MQ1BXUWxjcjRtUmtET3llMnlFcVlZckhrQVJDR2FndGJuSFBDMzV0RUJ3bnNlYzgwOWhJVllZNlM4dTFSN3RpS0M1NEdjanJKMVdlNVpRY3NDMHZwOHdfZ01PQzMxQUNBeVdHOTNoX1BGVDRtZkRnTlB4N3VNd2daRmFZNWpqckJ4d3lldF9UZUdWRl9ldGgyNndkV0FDaHBO0gHfA0FVX3lxTE1BVnVyUXQ0eFQ2cWRGWmpWQ0pfRzItbDJsbXVWZ3RBZzRqTW91ZjhUamo2VHZnUFVVNDJxMDZPUDJ4MU5JanBtSzduS0FpWlFKdWpaYlJjcUZmSGlVZFAtT1VEN0FVUTctMlhrUFViZUh5SGZ6Y3hhR3RGYm5DOXVrQXduaXpHbXpEWWpveWJrSW1rT3AtalFaUk81Y0RKQ21zN1hmX0tsOTBsRU8zX09Na01PUFpNdWE0TTd6U091TXdDeE9EMlhONktvZ01DeENMNDI5RTNYdEIzMDdLWngzcTZsYk5Bdmdua3BBME9KZnZ1WHdydU9ES2h4bXh3cXVETnhSYy1KWGZwY3VGc3hVWFJjRUo4cDA2dGFES2ZFZ1lIZ2MwNmRuX3JCWGpkNlViTHpJWUpEVTVTcUlqdFp0bExIdHpuN1pLM3R5NjFHNFBXbHJ4WUxnMll6WDJYb2VVS2dJV1pSakxHelpnS2ZXaHJrQ2xZcGlwenJEMmF6TlZNNWduN0VLQm9wdEQ0LWNIZWJFUjNaSkF1a1JWcXNsQXpvRkRGbF8tdk5ORlNUdTVlUVdnQ3kyN3NpdjRBMWRKX0VfeVRNTHlDMUNwM0RfYWZqR1RhaWwyWnlEczhB?oc=5"
-    },
-    {
-     "at": 1797499452000,
-     "id": "a7f8b4ba6a715",
-     "outlet": "الأسبوع",
-     "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5NaldQazN6bjBlZ3pGZktURTM3T2NWWi10Q0lNMkk1aGdvOG8zLWlhMHVXbnZuanpyTmZNeV9vak5aVTJMZU5jNw?oc=5"
-    },
-    {
-     "at": 1797515100000,
-     "id": "r2879e328aa5f",
-     "outlet": "فيتو",
-     "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE4zSnlzU3dXZ0doMHlZY1dpSGwyYVJFdUgxX01nRWhzRzVIaXc1S2NSdERLNGRPWmtMWExyMFA3UEpZZUZMRHBv?oc=5"
-    }
-   ],
-   "last_at": 1797515100000,
-   "outlets": [
-    "الأسبوع",
-    "اليوم السابع",
-    "فيتو"
-   ],
-   "title": "ارتفاع مؤشرات البورصة بمستهل تعاملات جلسة نهاية الأسبوع"
   }
  ]
 }
