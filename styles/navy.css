@@ -1,0 +1,248 @@
+/* ============================================================
+   مِرصد — طبقة التصميم الكحلي الداكن (٣١ ديسمبر ٢٠٢٦)
+   نفس توكنز الرادار: خلفية #0B1220، سطح #131C2E، حدود #1E2A3F،
+   أكسنت #0484C1، نص #E8EEF7، ثانوي #93A3B8، نصف قطر 12.
+   بتتحمّل بعد أنماط index.html وبتعيد تلوين التطبيق كله.
+   ============================================================ */
+
+body.navy{
+  --bg:#0B1220;
+  --card:#131C2E;
+  --card2:#1A2438;
+  --tx:#E8EEF7;
+  --mut:#93A3B8;
+  --ln:#1E2A3F;
+  --navy:#0B1220;
+  --blue:#0484C1;
+  --accent:#0484C1;
+  --accent2:#45B8EB;
+  --gold:#0484C1;
+  --red:#DC2626;
+  --green:#16A344;
+  --amber:#F59E0B;
+  --r:12px;
+  background:
+    radial-gradient(900px 420px at 82% -12%, rgba(4,132,193,.18) 0, transparent 62%),
+    var(--bg);
+  color:var(--tx);
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
+}
+
+/* ---------- الشريط العلوي ---------- */
+body.navy header{
+  height:60px;padding:0 10px;gap:4px;background:var(--bg);
+  border-bottom:1px solid var(--ln);border-top:0;
+  display:flex;align-items:center;justify-content:flex-end;
+}
+body.navy header img{display:none}
+body.navy header h1{
+  position:absolute;inset-inline:0;text-align:center;pointer-events:none;
+  font-size:18px;font-weight:700;letter-spacing:.2px;
+}
+body.navy header .ib{
+  width:40px;height:40px;border-radius:12px;background:transparent;color:var(--tx);
+  border:1px solid transparent;
+}
+body.navy header .ib:active{background:var(--card)}
+/* زر الوضع الليلي مش في الشاشات المعتمدة، والإدارة بتاخد مكان الترس على الشمال */
+body.navy header .ib[aria-label="الوضع الليلي"]{display:none}
+body.navy header .ib[aria-label="الإدارة"]{order:9}
+
+/* الشريط القديم (تاريخ + دخول) وشريط العاجل مش في التصميم المعتمد */
+body.navy #topbar,
+body.navy #ban,
+body.navy #tk{display:none!important}
+body.navy #ins{display:none!important}
+
+/* الرئيسية تبدأ بغلاف الخبر: نخفي الكتل الترويجية اللي قبله */
+body.navy .ytcta,
+body.navy .brstrip{display:none}
+body.navy .pg{gap:0;margin:0}
+body.navy .leadT h2{font-size:22px;line-height:1.5}
+
+/* ---------- شرائح الأقسام ---------- */
+body.navy #tabs{
+  top:60px;padding:10px 12px;gap:8px;background:var(--bg);
+  border-bottom:0;
+}
+body.navy #tabs button{
+  border-radius:10px;border:1px solid var(--ln);background:var(--card);
+  color:var(--tx);font-weight:600;font-size:13px;padding:7px 16px;
+}
+body.navy #tabs button.on{
+  background:var(--accent);border-color:var(--accent);color:#fff;
+  box-shadow:0 6px 18px rgba(4,132,193,.35);
+}
+body.navy #tabs button.nmenu{background:transparent;border-color:var(--ln)}
+
+/* شريط العاجل: سطر رقيق بدل الشريط الأحمر */
+body.navy #tk{
+  background:transparent;color:var(--mut);border-bottom:1px solid var(--ln);
+  padding:6px 14px;font-size:12px;font-weight:500;
+}
+body.navy #tk b{color:var(--accent2);font-weight:700}
+body.navy #tk b:before{background:var(--accent2);animation:none;box-shadow:0 0 8px var(--accent2)}
+
+/* ---------- المحتوى ---------- */
+body.navy #v{padding:0 0 20px;max-width:720px}
+body.navy #v .bar{padding:10px 12px 0}
+body.navy #v > p.mut{padding:0 14px}
+
+/* ---------- الغلاف (الخبر الرئيسي) ---------- */
+body.navy .lead{
+  height:236px;border-radius:0;margin:0;background-color:var(--card);
+}
+body.navy .leadT{
+  padding:20px 16px 16px;
+  background:linear-gradient(transparent 8%,rgba(11,18,32,.55) 45%,rgba(11,18,32,.96) 100%);
+  text-align:center;display:flex;flex-direction:column;align-items:center;
+}
+body.navy .leadT h2{font-size:25px;line-height:1.55;font-weight:800;margin:0 0 4px}
+body.navy .leadT small{font-size:12px;color:#c4d3e5}
+body.navy .dots{bottom:6px}
+
+/* ---------- كروت الأخبار ---------- */
+body.navy .card{background:var(--card);border:1px solid var(--ln);border-radius:var(--r)}
+body.navy .cb h3{font-size:15px;font-weight:700;line-height:1.65;margin:6px 0 4px;color:var(--tx)}
+body.navy .cb small{font-size:12px;color:var(--mut)}
+body.navy .tg{background:rgba(4,132,193,.18);color:var(--accent2);border-radius:6px;font-size:11px}
+body.navy .tg.br{background:rgba(220,38,38,.18);color:#ff8a8a}
+
+/* قوائم الأخبار صفوف: صورة على الشمال والنص على اليمين (زي التصميم) */
+@media(max-width:820px){
+  body.navy .catlist{display:flex;flex-direction:column;gap:0;background:var(--card);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+  body.navy .catlist .card{
+    display:flex;flex-direction:row-reverse;align-items:center;gap:12px;
+    background:transparent;border:0;border-bottom:1px solid var(--ln);border-radius:0;
+    padding:12px;margin:0;min-height:88px;
+  }
+  body.navy .catlist .card:last-child{border-bottom:0}
+  body.navy .catlist .im{width:92px;height:70px;border-radius:10px;flex:0 0 auto;margin:0;order:0}
+  body.navy .catlist .im .wm,body.navy .catlist .im .wb,body.navy .catlist .cnt{display:none}
+  body.navy .catlist .cb{padding:0;flex:1;min-width:0;order:1;text-align:start}
+  body.navy .catlist .cb h3{margin:0 0 6px}
+  body.navy .catlist .cb .tg{display:none}
+  body.navy .home-intro,body.navy .home-actions{display:none}
+}
+
+/* ---------- الشريط السفلي ---------- */
+body.navy #bn{
+  background:rgba(19,28,46,.97);border-top:1px solid var(--ln);
+  padding:6px 4px calc(8px + env(safe-area-inset-bottom));
+  box-shadow:0 -8px 26px rgba(0,0,0,.35);backdrop-filter:blur(12px);
+}
+body.navy #bn button{color:var(--mut);border-radius:10px;font-size:11px;font-weight:500;gap:4px}
+body.navy #bn button.on{color:var(--accent2);background:transparent}
+body.navy #bn button.on svg{filter:drop-shadow(0 0 6px rgba(4,132,193,.6))}
+body.navy #bn svg{width:22px;height:22px}
+
+/* ---------- صفحة الخبر ---------- */
+body.navy #sh{background:var(--bg);padding:0}
+body.navy #sh .art{max-width:720px;margin:0 auto;padding:0 0 24px}
+body.navy #sh .art .bar{
+  position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;
+  padding:10px 12px;background:rgba(11,18,32,.92);border-bottom:1px solid var(--ln);
+  backdrop-filter:blur(10px);margin:0;
+}
+body.navy #sh .art .bar button{
+  border-radius:10px;border:1px solid var(--ln);background:var(--card);color:var(--tx);
+  font-size:12px;font-weight:600;padding:7px 12px;
+}
+body.navy #sh .artimg{margin:0;border-radius:0;background:var(--card)}
+body.navy #sh .artimg img{max-height:230px;width:100%;object-fit:cover;display:block}
+body.navy #sh .art > .tg,body.navy #sh .art > h2,body.navy #sh .art > small,body.navy #sh .art > .body,
+body.navy #sh .art > .note,body.navy #sh .art > .refs,body.navy #sh .art > .pb{margin-inline:16px}
+body.navy #sh .art > .tg{margin-top:14px;display:inline-block}
+body.navy #sh .art h2{font-size:22px;line-height:1.6;font-weight:800;margin:10px 16px 6px;text-align:center}
+body.navy #sh .art small{color:var(--mut);font-size:12px;display:block;text-align:center;margin-bottom:10px}
+body.navy #sh .art .body{font-size:15px;line-height:2;color:#d6dfee;margin:12px 16px}
+body.navy #sh .art .sig{margin:16px;color:var(--accent2);border-top:1px solid var(--ln)}
+
+/* ---------- الفيديو ---------- */
+body.navy .vgrid{display:flex;flex-direction:column;gap:0;padding:0 12px}
+body.navy .vc{
+  background:transparent;border:0;border-bottom:1px solid var(--ln);border-radius:0;
+  display:flex;flex-direction:row-reverse;align-items:center;gap:12px;padding:12px 0;
+}
+body.navy .vc .vi{
+  width:120px;height:78px;border-radius:10px;flex:0 0 auto;
+  display:grid;place-items:center;position:relative;background-size:cover;background-position:center;
+}
+body.navy .vc .vplay{
+  width:34px;height:34px;border-radius:50%;background:rgba(11,18,32,.62);
+  border:1px solid rgba(232,238,247,.5);display:grid;place-items:center;
+  font-size:12px;color:#fff;
+}
+body.navy .vc .vt{flex:1;min-width:0;text-align:start}
+body.navy .vc .vt b{font-size:14px;line-height:1.6;font-weight:700;color:var(--tx)}
+body.navy .vc:first-child{
+  display:block;border-bottom:0;padding:0 0 14px;
+}
+body.navy .vc:first-child .vi{width:100%;height:196px;border-radius:12px}
+body.navy .vc:first-child .vplay{width:62px;height:62px;font-size:18px}
+body.navy .vc:first-child .vt{padding:12px 2px 0}
+body.navy .vc:first-child .vt b{font-size:17px}
+body.navy .vwrap iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
+
+/* ---------- التحليل ---------- */
+body.navy .an-wrap{padding:12px}
+body.navy .an-card{
+  background:var(--card);border:1px solid var(--ln);border-radius:var(--r);
+  padding:16px;display:flex;flex-direction:column;align-items:center;gap:14px;
+}
+body.navy .an-card h3{margin:0;align-self:flex-start;font-size:15px;color:var(--tx)}
+body.navy .gauge{position:relative;width:170px;height:170px;display:grid;place-items:center}
+body.navy .gauge svg{position:absolute;inset:0;transform:rotate(-90deg)}
+body.navy .gauge .g-track{stroke:rgba(4,132,193,.18)}
+body.navy .gauge .g-bar{stroke:var(--accent2);stroke-linecap:round;filter:drop-shadow(0 0 8px rgba(69,184,235,.55))}
+body.navy .gauge .g-val{font-size:34px;font-weight:800;line-height:1;direction:ltr}
+body.navy .gauge .g-lbl{font-size:12px;color:var(--mut);margin-top:4px}
+body.navy .an-bars{
+  display:flex;align-items:flex-end;gap:8px;height:96px;width:100%;
+  border-top:1px solid var(--ln);padding-top:12px;
+}
+body.navy .an-bars i{
+  flex:1;border-radius:5px 5px 0 0;
+  background:linear-gradient(180deg,#45b8eb,#0484c1);min-height:6px;
+}
+body.navy .an-h{font-size:16px;font-weight:700;text-align:center;margin:18px 0 10px;color:var(--tx)}
+body.navy .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+body.navy .chips span{
+  background:var(--card);border:1px solid var(--ln);border-radius:999px;
+  padding:7px 16px;font-size:13px;color:var(--tx);font-weight:600;
+}
+body.navy .an-note{color:var(--mut);font-size:12px;line-height:1.9;text-align:center;margin:16px 12px 0}
+
+/* ---------- عناصر قديمة تتناسق مع الكحلي ---------- */
+body.navy .row,body.navy .latest,body.navy .pan,body.navy .mk,body.navy .egxc,body.navy .gdc,
+body.navy .tile,body.navy .srow,body.navy .vc,body.navy .bx{background:var(--card);border-color:var(--ln)}
+body.navy .sech,body.navy .latest h4{color:var(--tx);border-color:var(--accent)}
+body.navy a{color:var(--accent2)}
+body.navy .pb{background:var(--accent);color:#fff;border-radius:12px;font-weight:700}
+
+/* ---------- تلميع الرئيسية: شرائح الأقسام فوق، وإخفاء كتل مش في التصميم ---------- */
+body.navy #tabs{display:flex!important;top:0;background:var(--bg);border-bottom:1px solid var(--ln);padding:10px 12px}
+body.navy #tabs button:nth-child(n+4):not(.nmenu){display:none}
+body.navy #v > .sech{display:none}
+body.navy #mxStrip{display:none}
+
+/* هوامش المحتوى + عنوان الغلاف */
+body.navy #v{padding:0 12px 24px}
+body.navy .pg > .lead{margin:0 -12px;border-radius:0}
+body.navy .leadT h2,body.navy .pg .leadT h2{font-size:21px!important;line-height:1.55!important;font-weight:800!important}
+body.navy .lead{height:260px}
+body.navy .leadT{background:linear-gradient(180deg,rgba(11,18,32,0) 0%,rgba(11,18,32,.55) 38%,rgba(11,18,32,.95) 100%)}
+body.navy .leadT .tg{background:var(--accent);color:#fff;border-radius:8px}
+body.navy #v > .ytcta{display:none!important}
+body.navy .ytcta{background:var(--card)!important;border:1px solid var(--ln)!important;color:var(--tx)!important;box-shadow:none!important}
+body.navy .ytcta b,body.navy .ytcta p,body.navy .ytcta-tx b,body.navy .ytcta-tx p{color:var(--tx)!important}
+body.navy .ytcta .ytbtn,body.navy .ytbtn{border-radius:10px;border:0;background:var(--accent)!important;color:#fff!important;font-weight:700;padding:10px 16px;text-decoration:none;display:inline-block}
+body.navy .ytcta .ytsub{background:transparent!important;border:1px solid var(--ln)!important;color:var(--tx)!important}
+
+/* كارت يوتيوب في شاشة الفيديو */
+body.navy .ytc{background:var(--card)!important;border:1px solid var(--ln)!important;color:var(--tx)!important;box-shadow:none!important}
+body.navy .ytc b,body.navy .ytc p,body.navy .ytc small,body.navy .ytc span{color:var(--tx)!important}
+body.navy .ytc p,body.navy .ytc small{color:var(--mut)!important}
+body.navy .ytc a,body.navy .ytc button{background:var(--accent)!important;color:#fff!important;border:0!important;border-radius:10px!important;font-weight:700!important}
+
+body.navy .ytc h3,body.navy .ytc h4,body.navy .ytc strong,body.navy .ytc b{color:var(--tx)!important}
