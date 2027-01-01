@@ -38,16 +38,19 @@ class TempRepo(unittest.TestCase):
 
     def setUp(self):
         self._tmp = tempfile.mkdtemp(prefix="cms-test-")
-        self._saved = (config.ARTICLES_DIR, config.DATA_DIR, config.OUT_DIR, config.AUDIT_FILE)
+        self._saved = (config.ARTICLES_DIR, config.DATA_DIR, config.OUT_DIR, config.AUDIT_FILE, config.NEWS)
         config.ARTICLES_DIR = os.path.join(self._tmp, "articles")
         config.DATA_DIR = os.path.join(self._tmp, "data")
         config.OUT_DIR = os.path.join(self._tmp, "out")
         config.AUDIT_FILE = os.path.join(self._tmp, "data", "audit.jsonl")
+        config.NEWS = os.path.join(self._tmp, "news.json")
+        with open(config.NEWS, "w", encoding="utf-8") as f:
+            json.dump({"version": 1, "news": []}, f)
         for d in (config.ARTICLES_DIR, config.DATA_DIR, config.OUT_DIR):
             os.makedirs(d, exist_ok=True)
 
     def tearDown(self):
-        config.ARTICLES_DIR, config.DATA_DIR, config.OUT_DIR, config.AUDIT_FILE = self._saved
+        config.ARTICLES_DIR, config.DATA_DIR, config.OUT_DIR, config.AUDIT_FILE, config.NEWS = self._saved
         shutil.rmtree(self._tmp, ignore_errors=True)
 
 
@@ -191,6 +194,33 @@ class TestExportShape(TempRepo):
         res = schedule.export(art, write=False)
         self.assertFalse(res["ok"])
         self.assertIn("رابط", res["reason"])
+
+    def test_publish_now_writes_news_row(self):
+        art = make_article(status="submitted", publish_at="2027-01-10T10:00:00+02:00")
+        gate.record_review(art, "ChatGPT", "pass", "المراجعة تمام والمصادر مؤكدة", verified_sources(art))
+        gate.approve(art, "Elsayed", "chairman", "اعتماد بعد مراجعة الأرقام والمصادر")
+        res = schedule.publish_now(art)
+        self.assertTrue(res["ok"], res)
+        news = json.load(open(config.NEWS, encoding="utf-8"))
+        row = news["news"][0]
+        self.assertEqual(row["id"], res["id"])
+        self.assertEqual(row["st"], "published")
+        self.assertEqual(row["refs"], "")
+        self.assertNotIn("http", row["b"])
+
+    def test_publish_now_is_idempotent(self):
+        art = make_article(status="submitted", publish_at="2027-01-10T10:00:00+02:00")
+        gate.record_review(art, "ChatGPT", "pass", "المراجعة تمام والمصادر مؤكدة", verified_sources(art))
+        gate.approve(art, "Elsayed", "chairman", "اعتماد بعد مراجعة الأرقام والمصادر")
+        self.assertTrue(schedule.publish_now(art)["ok"])
+        second = schedule.publish_now(art)
+        self.assertFalse(second["ok"])
+        self.assertEqual(len(json.load(open(config.NEWS, encoding="utf-8"))["news"]), 1)
+
+    def test_publish_now_refused_without_approval(self):
+        art = make_article(status="submitted", publish_at="2027-01-10T10:00:00+02:00")
+        res = schedule.publish_now(art)
+        self.assertFalse(res["ok"])
 
     def test_item_id_is_stable(self):
         art = make_article()

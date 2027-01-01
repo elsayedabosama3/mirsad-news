@@ -113,6 +113,36 @@ def to_news_item(article):
     }
 
 
+def publish_now(article):
+    """النشر الفوري بعد نجاح المراجعة: صف في data/news.json على طول، مش ساعة ثابتة.
+
+    ده مسار النشر الأساسي بقرار صاحب الموقع (1 يناير 2027): «أول ما الخبر يتراجع انشره».
+    الجدولة (data/scheduled.json) بقت للمقالات اللي ليها تاريخ مستقبلي مقصود بس.
+    """
+    ok, why = gate.can_publish(article)
+    if not ok:
+        return {"ok": False, "reason": why}
+    if re.search(r"https?://", art_mod.body_text(article)):
+        return {"ok": False, "reason": "نص الخبر فيه رابط — القاعدة: مفيش لينكات جوه نص الخبر"}
+    news = store.read_json(config.NEWS)
+    if not news:
+        return {"ok": False, "reason": "مفيش data/news.json"}
+    rows = news.setdefault("news", [])
+    item = to_news_item(article)
+    if any(str(n.get("id")) == item["id"] for n in rows):
+        return {"ok": False, "reason": "الخبر موجود بالفعل في news.json بنفس المعرّف", "id": item["id"]}
+    item["at"] = store.now_ms()
+    rows.insert(0, item)
+    news["version"] = int(news.get("version") or 0) + 1
+    store.write_json(config.NEWS, news)
+    out = {"ok": True, "id": item["id"], "url": config.SITE + "n/" + item["id"] + ".html",
+           "published_at": item["at"], "refs": item["refs"]}
+    store.write_json(config.OUT_DIR + f"/publish-{article['slug']}.json", out)
+    store.append_audit(config.AUDIT_FILE, {"act": "publish_now", "slug": article["slug"],
+                                           "id": item["id"], "hash": art_mod.body_hash(article)})
+    return out
+
+
 def export(article, write=False):
     ok, why = gate.can_publish(article)
     if not ok:

@@ -83,6 +83,12 @@ def cmd_reject(args):
     print(gate.reject(art, args.actor, args.role, args.reason))
 
 
+def cmd_publish(args):
+    art = art_mod.load(args.slug)
+    res = schedule.publish_now(art)
+    print(json.dumps(res, ensure_ascii=False, indent=1))
+
+
 def cmd_export(args):
     art = art_mod.load(args.slug)
     res = schedule.export(art, write=args.write)
@@ -171,7 +177,11 @@ def main(argv=None):
     rj.add_argument("--reason", required=True)
     rj.set_defaults(fn=cmd_reject)
 
-    e = sub.add_parser("export", help="تصدير لمسار النشر")
+    pb = sub.add_parser("publish", help="نشر فوري في data/news.json (بعد نجاح المراجعة والاعتماد)")
+    pb.add_argument("slug")
+    pb.set_defaults(fn=cmd_publish)
+
+    e = sub.add_parser("export", help="تصدير لمسار النشر المجدول (تاريخ مستقبلي مقصود)")
     e.add_argument("slug")
     e.add_argument("--write", action="store_true")
     e.set_defaults(fn=cmd_export)
