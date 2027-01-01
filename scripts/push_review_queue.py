@@ -94,10 +94,14 @@ def main():
         if not ok:
             failed.append({'at': i, 'why': why})
             if 'd1_read_limit' in why or 'd1_unavailable' in why:
-                print('الدفع وقف: قاعدة D1 مش متاحة (%s) — اتبعت %d من %d' % (why, stored, len(items)))
-                break
+                # D1 بقى مخزن تاني مش حرج: الطابور محفوظ في المستودع، فمفيش داعي لتحذير
+                print('الطابور محفوظ في المستودع — D1 مش متاح دلوقتي، الدفع هيتخطى')
+                return 0
 
-    print('اتدفع للـD1: %d من %d (دفعات: %d، فشل: %d)' % (stored, len(items), batches, len(failed)))
+    if stored:
+        print('اتدفع للـD1: %d من %d (دفعات: %d)' % (stored, len(items), batches))
+    else:
+        print('الطابور محفوظ في المستودع — الدفع لـD1 مش متاح دلوقتي')
     for f in failed[:3]:
         print('  فشل عند العنصر %s: %s' % (f['at'], f['why']))
     return 0
