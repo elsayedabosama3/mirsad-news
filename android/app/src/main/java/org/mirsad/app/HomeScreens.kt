@@ -1,4 +1,8 @@
 package org.mirsad.app
+import androidx.compose.material.ExperimentalMaterialApi
+import androidx.compose.material.pullrefresh.PullRefreshIndicator
+import androidx.compose.material.pullrefresh.pullRefresh
+import androidx.compose.material.pullrefresh.rememberPullRefreshState
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -111,6 +115,7 @@ fun ShortcutRow(push: (Dest) -> Unit) {
     }
 }
 
+@OptIn(ExperimentalMaterialApi::class)
 @Composable
 fun HomeScreen(vm: AppVm, push: (Dest) -> Unit) {
     val s = vm.state
@@ -132,89 +137,93 @@ fun HomeScreen(vm: AppVm, push: (Dest) -> Unit) {
     val coverage = Stats.topCoverage(items)
     val maxCov = coverage.maxOfOrNull { it.second } ?: 0
 
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 20.dp)) {
-        item {
-            AppHeader(trailing = {
-                IconButton(onClick = { push(Dest.Alerts) }) {
-                    Icon(Icons.Filled.Notifications, contentDescription = "التنبيهات", tint = Color.White)
-                }
-            })
-        }
-        item { SearchBar { push(Dest.Search) } }
-        item {
-            GoldStrip(s.gold) { push(Dest.Gold) }
-        }
-        if (s.stale) item { OfflineBar(s.fetchedAt, issueLabel(s.issues)) { vm.load(true) } }
-        item { UrgentStrip(urgent) { push(Dest.Article(it)) } }
+    val refresh = rememberPullRefreshState(refreshing = s.loading, onRefresh = { vm.load(true) })
+    Box(Modifier.fillMaxSize().pullRefresh(refresh)) {
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 20.dp)) {
+            item {
+                AppHeader(trailing = {
+                    IconButton(onClick = { push(Dest.Alerts) }) {
+                        Icon(Icons.Filled.Notifications, contentDescription = "التنبيهات", tint = Color.White)
+                    }
+                })
+            }
+            item { SearchBar { push(Dest.Search) } }
+            item {
+                GoldStrip(s.gold) { push(Dest.Gold) }
+            }
+            if (s.stale) item { OfflineBar(s.fetchedAt, issueLabel(s.issues)) { vm.load(true) } }
+            item { UrgentStrip(urgent) { push(Dest.Article(it)) } }
 
-        if (s.loading && items.isEmpty()) {
-            item {
-                Box(Modifier.fillMaxWidth().padding(40.dp), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(strokeWidth = 3.dp, modifier = Modifier.size(28.dp))
+            if (s.loading && items.isEmpty()) {
+                item {
+                    Box(Modifier.fillMaxWidth().padding(40.dp), contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator(strokeWidth = 3.dp, modifier = Modifier.size(28.dp))
+                    }
                 }
             }
-        }
-        if (!s.loading && items.isEmpty()) {
-            item {
-                val why = issueLabel(s.issues)
-                EmptyBlock(
-                    if (s.issues.isEmpty()) "مفيش أخبار محفوظة" else "مفيش أخبار متاحة — $why",
-                    if (s.issues.isEmpty()) "اتأكد من الاتصال بالنت وجرّب تحديث."
-                    else "جرّب تحديث تاني بعد شوية. لو المشكلة مستمرة، ده مش من التطبيق."
-                )
+            if (!s.loading && items.isEmpty()) {
+                item {
+                    val why = issueLabel(s.issues)
+                    EmptyBlock(
+                        if (s.issues.isEmpty()) "مفيش أخبار محفوظة" else "مفيش أخبار متاحة — $why",
+                        if (s.issues.isEmpty()) "اتأكد من الاتصال بالنت وجرّب تحديث."
+                        else "جرّب تحديث تاني بعد شوية. لو المشكلة مستمرة، ده مش من التطبيق."
+                    )
+                }
             }
-        }
 
-        if (featured != null) {
-            item { SectionTitle("مميز") }
-            item { NewsCard(featured, hero = true) { push(Dest.Article(featured)) } }
-        }
-        if (items.size > 1) {
-            item { SectionTitle("آخر الأخبار", "كل الأخبار") { push(Dest.News) } }
-            items(homeItems.filter { it.id != featured?.id }.take(6)) { n ->
-                NewsCard(n, saved = vm.isSaved(n.id)) { push(Dest.Article(n)) }
+            if (featured != null) {
+                item { SectionTitle("مميز") }
+                item { NewsCard(featured, hero = true) { push(Dest.Article(featured)) } }
             }
-        }
-        if (kws.isNotEmpty()) {
-            item { SectionTitle("أبرز الرصد", "كلمات موسومة") { push(Dest.Watch) } }
-            item {
-                LazyRow(
-                    contentPadding = PaddingValues(horizontal = 12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    items(kws) { (k, c) ->
-                        Surface(
-                            color = MaterialTheme.colorScheme.surface,
-                            shape = RoundedCornerShape(20.dp),
-                            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                            modifier = Modifier.clickable { push(Dest.WatchResults(k)) }
-                        ) {
-                            Text(
-                                "$k · $c", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                            )
+            if (items.size > 1) {
+                item { SectionTitle("آخر الأخبار", "كل الأخبار") { push(Dest.News) } }
+                items(homeItems.filter { it.id != featured?.id }.take(6)) { n ->
+                    NewsCard(n, saved = vm.isSaved(n.id)) { push(Dest.Article(n)) }
+                }
+            }
+            if (kws.isNotEmpty()) {
+                item { SectionTitle("أبرز الرصد", "كلمات موسومة") { push(Dest.Watch) } }
+                item {
+                    LazyRow(
+                        contentPadding = PaddingValues(horizontal = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        items(kws) { (k, c) ->
+                            Surface(
+                                color = MaterialTheme.colorScheme.surface,
+                                shape = RoundedCornerShape(20.dp),
+                                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                                modifier = Modifier.clickable { push(Dest.WatchResults(k)) }
+                            ) {
+                                Text(
+                                    "$k · $c", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                                )
+                            }
                         }
                     }
                 }
             }
-        }
-        if (coverage.isNotEmpty()) {
-            item { SectionTitle("الأكثر تغطية", "آخر ٤٨ ساعة") }
-            items(coverage) { (src, c) -> BarRow(src, c, maxCov) }
-        }
-        item { SectionTitle("التحليلات", "أرقام محسوبة") { push(Dest.Analysis) } }
-        item {
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                StatTile(items.size.toString(), "خبر محفوظ", Modifier.weight(1f))
-                StatTile(Stats.since(items, System.currentTimeMillis() - 86_400_000L).size.toString(), "آخر ٢٤ ساعة", Modifier.weight(1f))
-                StatTile(Stats.bySource(items).size.toString(), "مصدر", Modifier.weight(1f))
+            if (coverage.isNotEmpty()) {
+                item { SectionTitle("الأكثر تغطية", "آخر ٤٨ ساعة") }
+                items(coverage) { (src, c) -> BarRow(src, c, maxCov) }
             }
+            item { SectionTitle("التحليلات", "أرقام محسوبة") { push(Dest.Analysis) } }
+            item {
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    StatTile(items.size.toString(), "خبر محفوظ", Modifier.weight(1f))
+                    StatTile(Stats.since(items, System.currentTimeMillis() - 86_400_000L).size.toString(), "آخر ٢٤ ساعة", Modifier.weight(1f))
+                    StatTile(Stats.bySource(items).size.toString(), "مصدر", Modifier.weight(1f))
+                }
+            }
+            item { SectionTitle("اختصارات") }
+            item { ShortcutRow(push) }
         }
-        item { SectionTitle("اختصارات") }
-        item { ShortcutRow(push) }
+            PullRefreshIndicator(s.loading, refresh, Modifier.align(Alignment.TopCenter), backgroundColor = MaterialTheme.colorScheme.surface)
     }
 }
 

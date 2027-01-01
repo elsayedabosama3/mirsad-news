@@ -40,17 +40,6 @@ fun SettingsScreen(vm: AppVm, push: (Dest) -> Unit) {
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 20.dp)) {
         item { AppHeader(title = "الإعدادات", subtitle = "المظهر والتنبيهات والبيانات") }
 
-        item { SectionTitle("الحساب") }
-        item {
-            val signed = vm.account.signedIn
-            SettingRow(
-                if (signed) (vm.account.user?.name?.ifBlank { "حسابي" } ?: "حسابي") else "الدخول بجوجل",
-                if (signed) (vm.account.user?.email ?: "متزامن مع الموقع")
-                else "عشان المحفوظات والتنبيهات تفضل معاك على كل الأجهزة",
-                onClick = { push(Dest.Account) },
-            )
-        }
-
         item { SectionTitle("المظهر") }
         item {
             Row(

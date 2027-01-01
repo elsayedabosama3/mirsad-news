@@ -1,152 +1,128 @@
 package org.mirsad.app
 
-import android.annotation.SuppressLint
-import android.content.ActivityNotFoundException
-import android.content.Intent
-import android.graphics.Color
-import android.net.Uri
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
-import android.view.View
-import android.view.ViewGroup
-import android.webkit.WebResourceError
-import android.webkit.WebResourceRequest
-import android.webkit.WebSettings
-import android.webkit.WebView
-import android.webkit.WebViewClient
-import android.widget.FrameLayout
-import android.widget.LinearLayout
-import android.widget.TextView
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
+import androidx.activity.viewModels
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.sp
 
 /**
- * مِرصد — غلاف أندرويد حوالين نسخة الويب الكحلي الداكن.
+ * مِرصد — تطبيق أندرويد أصلي بالكامل (Kotlin + Jetpack Compose).
  *
- * التطبيق بيفتح على https://elsayedabosama3.github.io/mirsad-news/ مباشرة، من غير
- * أي شاشة دخول أو بوابة جهاز (قاعدة المستخدم: التطبيق يفتح على طول). أي لينك
- * برّه دومين المنصة بيتفتح في المتصفح، والرجوع جوه التطبيق بيرجع خطوة في الويب.
+ * مفيش WebView ومفيش صفحة ويب جوه التطبيق: كل شاشة مكتوبة بـCompose،
+ * والمحتوى بييجي من نفس ملفات البيانات اللي الموقع بيقرا منها
+ * (data/news.json للأسعار والتصنيفات، وصور photos/، وأرقام data/gold.json
+ * وdata/egx.json). التطبيق بيفتح على طول من غير أي تسجيل دخول.
  */
 class MainActivity : ComponentActivity() {
+    private val vm: AppVm by viewModels()
 
-    private lateinit var web: WebView
-    private lateinit var errorView: LinearLayout
-
-    @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
+        }
+        setContent { MirsadApp(vm) }
+    }
+}
 
-        val root = FrameLayout(this).apply { setBackgroundColor(NAVY) }
+private data class Tab(val label: String, val icon: ImageVector, val dest: Dest)
 
-        web = WebView(this).apply {
-            layoutParams = FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.MATCH_PARENT
-            )
-            setBackgroundColor(NAVY)
-            settings.apply {
-                javaScriptEnabled = true
-                domStorageEnabled = true
-                databaseEnabled = true
-                loadsImagesAutomatically = true
-                mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
-                cacheMode = WebSettings.LOAD_DEFAULT
-                mediaPlaybackRequiresUserGesture = true
-                userAgentString = "$userAgentString MirsadApp"
-            }
-            webViewClient = object : WebViewClient() {
-                override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-                    val url = request.url
-                    if (url.host == HOME_HOST) return false
-                    return openOutside(url)
+private val TABS = listOf(
+    Tab("الرئيسية", Icons.Filled.Home, Dest.Home),
+    Tab("الأخبار", Icons.Filled.List, Dest.News),
+    Tab("الرصد", Icons.Filled.Notifications, Dest.Watch),
+    Tab("التحليل", Icons.Filled.Info, Dest.Analysis),
+    Tab("الإعدادات", Icons.Filled.Settings, Dest.Settings),
+)
+
+@Composable
+fun MirsadApp(vm: AppVm) {
+    MirsadTheme(vm.prefs.theme, vm.prefs.fontScale) {
+        var stack by remember { mutableStateOf(listOf<Dest>(Dest.Home)) }
+        val dest = stack.last()
+        val push: (Dest) -> Unit = { d -> stack = stack + d }
+        val pop: () -> Unit = { if (stack.size > 1) stack = stack.dropLast(1) }
+        BackHandler(enabled = stack.size > 1) { pop() }
+
+        val currentTab = TABS.indexOfFirst { it.dest::class == dest::class }
+        val hideBar = dest is Dest.Article
+
+        Scaffold(
+            containerColor = MaterialTheme.colorScheme.background,
+            bottomBar = {
+                if (!hideBar) {
+                    NavigationBar(containerColor = HeaderNavy, contentColor = Color.White) {
+                        TABS.forEachIndexed { i, t ->
+                            NavigationBarItem(
+                                selected = i == currentTab,
+                                onClick = { stack = listOf(t.dest) },
+                                icon = { Icon(t.icon, contentDescription = t.label) },
+                                label = { Text(t.label, fontSize = 11.sp) },
+                                colors = NavigationBarItemDefaults.colors(
+                                    selectedIconColor = Color.White,
+                                    selectedTextColor = Color.White,
+                                    unselectedIconColor = Color(0xFF9FB0CC),
+                                    unselectedTextColor = Color(0xFF9FB0CC),
+                                    indicatorColor = Color(0xFF1B4A9C)
+                                )
+                            )
+                        }
+                    }
                 }
-
-                override fun onPageFinished(view: WebView, url: String) {
-                    errorView.visibility = View.GONE
-                    view.visibility = View.VISIBLE
-                }
-
-                override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
-                    if (request.isForMainFrame) showError()
+            }
+        ) { pad ->
+            Box(Modifier.fillMaxSize().padding(pad)) {
+                when (dest) {
+                    is Dest.Home -> HomeScreen(vm, push)
+                    is Dest.News -> NewsScreen(vm, null, push)
+                    is Dest.Watch -> WatchScreen(vm, push)
+                    is Dest.Analysis -> AnalysisScreen(vm, push)
+                    is Dest.Settings -> SettingsScreen(vm, push)
+                    is Dest.Article -> ArticleScreen(vm, dest.item, pop, push)
+                    is Dest.Saved -> SavedScreen(vm, push, pop)
+                    is Dest.Alerts -> AlertsScreen(vm, push, pop)
+                    is Dest.Sections -> SectionsScreen(vm, push, pop)
+                    is Dest.Sources -> SourcesScreen(vm, push, pop)
+                    is Dest.Search -> SearchScreen(vm, push, pop)
+                    is Dest.About -> AboutScreen(vm, pop)
+                    is Dest.Privacy -> PrivacyScreen(pop)
+                    is Dest.Gold -> GoldScreen(vm, pop)
+                    is Dest.WatchResults -> WatchResultsScreen(vm, dest.term, push, pop)
+                    is Dest.Reports -> ReportsScreen(vm, pop)
+                    is Dest.Forecast -> ForecastScreen(pop)
                 }
             }
-            loadUrl(HOME_URL)
         }
-
-        errorView = buildErrorView()
-        root.addView(web)
-        root.addView(errorView)
-        setContentView(root)
-    }
-
-    private fun buildErrorView(): LinearLayout {
-        val box = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            gravity = android.view.Gravity.CENTER
-            setBackgroundColor(NAVY)
-            visibility = View.GONE
-            layoutParams = FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.MATCH_PARENT
-            )
-        }
-        box.addView(TextView(this).apply {
-            text = "تعذّر الاتصال بمِرصد"
-            setTextColor(TEXT)
-            textSize = 20f
-        })
-        box.addView(TextView(this).apply {
-            text = "اتأكد من الإنترنت وجرّب تاني."
-            setTextColor(MUTED)
-            textSize = 14f
-            setPadding(0, 16, 0, 32)
-        })
-        box.addView(TextView(this).apply {
-            text = "إعادة المحاولة"
-            setTextColor(ACCENT)
-            textSize = 16f
-            setPadding(24, 24, 24, 24)
-            setOnClickListener {
-                errorView.visibility = View.GONE
-                web.visibility = View.VISIBLE
-                web.reload()
-            }
-        })
-        return box
-    }
-
-    private fun showError() {
-        web.visibility = View.INVISIBLE
-        errorView.visibility = View.VISIBLE
-    }
-
-    private fun openOutside(uri: Uri): Boolean {
-        return try {
-            startActivity(Intent(Intent.ACTION_VIEW, uri))
-            true
-        } catch (e: ActivityNotFoundException) {
-            false
-        }
-    }
-
-    override fun onBackPressed() {
-        if (this::web.isInitialized && web.canGoBack()) {
-            web.goBack()
-            return
-        }
-        @Suppress("DEPRECATION")
-        super.onBackPressed()
-    }
-
-    override fun onDestroy() {
-        if (this::web.isInitialized) web.destroy()
-        super.onDestroy()
-    }
-
-    companion object {
-        private const val HOME_URL = "https://elsayedabosama3.github.io/mirsad-news/"
-        private const val HOME_HOST = "elsayedabosama3.github.io"
-        private val NAVY = Color.parseColor("#0B1220")
-        private val TEXT = Color.parseColor("#E8EEF7")
-        private val MUTED = Color.parseColor("#93A3B8")
-        private val ACCENT = Color.parseColor("#45B8EB")
     }
 }

@@ -1,4 +1,8 @@
 package org.mirsad.app
+import androidx.compose.material.ExperimentalMaterialApi
+import androidx.compose.material.pullrefresh.PullRefreshIndicator
+import androidx.compose.material.pullrefresh.pullRefresh
+import androidx.compose.material.pullrefresh.rememberPullRefreshState
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -36,6 +40,7 @@ fun BackBar(title: String, onBack: () -> Unit, actions: @Composable (RowScope.()
     )
 }
 
+@OptIn(ExperimentalMaterialApi::class)
 @Composable
 fun NewsScreen(vm: AppVm, initialCat: String?, push: (Dest) -> Unit) {
     val s = vm.state
@@ -44,25 +49,29 @@ fun NewsScreen(vm: AppVm, initialCat: String?, push: (Dest) -> Unit) {
     val cats = listOf("الكل") + (s.news?.cats ?: emptyList())
     val list = if (cat == "الكل") all else all.filter { it.cat == cat }
 
-    Column(Modifier.fillMaxSize()) {
-        AppHeader(title = "الأخبار", subtitle = "${all.size} خبر محفوظ", trailing = {
-            IconButton(onClick = { push(Dest.Search) }) {
-                Icon(Icons.Filled.Search, contentDescription = "بحث", tint = Color.White)
+    val refresh = rememberPullRefreshState(refreshing = s.loading, onRefresh = { vm.load(true) })
+    Box(Modifier.fillMaxSize().pullRefresh(refresh)) {
+        Column(Modifier.fillMaxSize()) {
+            AppHeader(title = "الأخبار", subtitle = "${all.size} خبر محفوظ", trailing = {
+                IconButton(onClick = { push(Dest.Search) }) {
+                    Icon(Icons.Filled.Search, contentDescription = "بحث", tint = Color.White)
+                }
+            })
+            if (s.stale) OfflineBar(s.fetchedAt, issueLabel(s.issues)) { vm.load(true) }
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(cats) { c -> ChipRow(c, c == cat) { cat = c } }
             }
-        })
-        if (s.stale) OfflineBar(s.fetchedAt, issueLabel(s.issues)) { vm.load(true) }
-        LazyRow(
-            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            items(cats) { c -> ChipRow(c, c == cat) { cat = c } }
-        }
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
-            if (list.isEmpty()) {
-                item { EmptyBlock("مفيش أخبار في القسم ده", "جرّب قسم تاني أو حدّث.") }
+            LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
+                if (list.isEmpty()) {
+                    item { EmptyBlock("مفيش أخبار في القسم ده", "جرّب قسم تاني أو حدّث.") }
+                }
+                items(list) { n -> NewsCard(n, saved = vm.isSaved(n.id)) { push(Dest.Article(n)) } }
             }
-            items(list) { n -> NewsCard(n, saved = vm.isSaved(n.id)) { push(Dest.Article(n)) } }
         }
+    PullRefreshIndicator(s.loading, refresh, Modifier.align(Alignment.TopCenter), backgroundColor = MaterialTheme.colorScheme.surface)
     }
 }
 

@@ -1,11 +1,9 @@
 package org.mirsad.app
 
 /**
- * وجهات الشاشات الأصلية القديمة.
+ * وجهات التنقل في التطبيق الأصلي.
  *
- * الغلاف الحالي بيحمّل نسخة الويب الكحلي، فمفيش تنقل داخلي في التطبيق. الملف ده
- * فاضل عشان شاشات Compose القديمة (NewsScreens/WatchScreens/…) تفضل بتتجمّع لحد
- * ما نشيلها في كوميت منفصل، ومش مستخدم في أي مسار بيشتغل.
+ * كل شاشة في التطبيق مكتوبة بـCompose وبتتنقل من غير أي صفحة ويب.
  */
 sealed class Dest {
     object Home : Dest()
@@ -25,6 +23,4 @@ sealed class Dest {
     data class WatchResults(val term: String) : Dest()
     object Reports : Dest()
     object Forecast : Dest()
-    object Account : Dest()
-    object AccountAlerts : Dest()
 }

@@ -65,7 +65,7 @@ public class CheckWorker extends Worker {
             long now = System.currentTimeMillis();
             SharedPreferences sp = getApplicationContext().getSharedPreferences("notif", Context.MODE_PRIVATE);
             long last = sp.getLong("last", -1);
-            // الأقسام بتيجي من التطبيق (Account.storeNotifTopics) — نفس المفتاح
+            // الأقسام بتيجي من إعدادات التطبيق (الإعدادات ← التنبيهات) — نفس المفتاح
             // اللي بيتزامن مع /v1/prefs. قائمة فاضية معناها "كل الأقسام" صريح.
             java.util.HashSet<String> topics = new java.util.HashSet<>();
             for (String tp : sp.getString("topics", "").split("\\|")) {
