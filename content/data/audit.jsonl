@@ -1,0 +1,4 @@
+{"act": "review", "slug": "gold-gram-price-explainer", "reviewer": "ChatGPT", "verdict": "fail", "sources_ok": true, "hash": "5a0909be771c0f901db16bd8dab97d3911359e2c4e30cc3b2b8c09ef65efe999", "at": 1798724837694}
+{"act": "review", "slug": "gold-gram-price-explainer", "reviewer": "ChatGPT", "verdict": "pass", "sources_ok": true, "hash": "843cb8e64ad073132164ce5162b47a3ea2d8e7eb7b01fc77b8cbb1c9de2bcc99", "at": 1798725337394}
+{"act": "approve", "slug": "gold-gram-price-explainer", "actor": "السيد محمد", "role": "chairman", "reason": "اعتماد آلي بعد مراجعة ChatGPT ناجحة وتحقق فعلي من كل المصادر — بقاعدة صاحب الموقع 31 ديسمبر 2026", "hash": "843cb8e64ad073132164ce5162b47a3ea2d8e7eb7b01fc77b8cbb1c9de2bcc99", "at": 1798725337395}
+{"act": "export", "slug": "gold-gram-price-explainer", "paused": false, "written": true, "at": 1798725337397}

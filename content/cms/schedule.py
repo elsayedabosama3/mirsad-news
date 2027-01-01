@@ -124,6 +124,9 @@ def publish_now(article):
         return {"ok": False, "reason": why}
     if re.search(r"https?://", art_mod.body_text(article)):
         return {"ok": False, "reason": "نص الخبر فيه رابط — القاعدة: مفيش لينكات جوه نص الخبر"}
+    sched = store.read_json(config.SCHEDULED) or {}
+    if bool(sched.get("paused")):
+        return {"ok": False, "reason": "النشر مقفول في المستودع (data/scheduled.json → paused=true)"}
     news = store.read_json(config.NEWS)
     if not news:
         return {"ok": False, "reason": "مفيش data/news.json"}

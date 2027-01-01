@@ -38,7 +38,7 @@ class TempRepo(unittest.TestCase):
 
     def setUp(self):
         self._tmp = tempfile.mkdtemp(prefix="cms-test-")
-        self._saved = (config.ARTICLES_DIR, config.DATA_DIR, config.OUT_DIR, config.AUDIT_FILE, config.NEWS)
+        self._saved = (config.ARTICLES_DIR, config.DATA_DIR, config.OUT_DIR, config.AUDIT_FILE, config.NEWS, config.SCHEDULED)
         config.ARTICLES_DIR = os.path.join(self._tmp, "articles")
         config.DATA_DIR = os.path.join(self._tmp, "data")
         config.OUT_DIR = os.path.join(self._tmp, "out")
@@ -46,11 +46,14 @@ class TempRepo(unittest.TestCase):
         config.NEWS = os.path.join(self._tmp, "news.json")
         with open(config.NEWS, "w", encoding="utf-8") as f:
             json.dump({"version": 1, "news": []}, f)
+        config.SCHEDULED = os.path.join(self._tmp, "scheduled.json")
+        with open(config.SCHEDULED, "w", encoding="utf-8") as f:
+            json.dump({"version": 1, "paused": False, "items": []}, f)
         for d in (config.ARTICLES_DIR, config.DATA_DIR, config.OUT_DIR):
             os.makedirs(d, exist_ok=True)
 
     def tearDown(self):
-        config.ARTICLES_DIR, config.DATA_DIR, config.OUT_DIR, config.AUDIT_FILE, config.NEWS = self._saved
+        config.ARTICLES_DIR, config.DATA_DIR, config.OUT_DIR, config.AUDIT_FILE, config.NEWS, config.SCHEDULED = self._saved
         shutil.rmtree(self._tmp, ignore_errors=True)
 
 
@@ -221,6 +224,17 @@ class TestExportShape(TempRepo):
         art = make_article(status="submitted", publish_at="2027-01-10T10:00:00+02:00")
         res = schedule.publish_now(art)
         self.assertFalse(res["ok"])
+
+    def test_publish_now_refused_when_publishing_paused(self):
+        art = make_article(status="submitted", publish_at="2027-01-10T10:00:00+02:00")
+        gate.record_review(art, "ChatGPT", "pass", "المراجعة تمام والمصادر مؤكدة", verified_sources(art))
+        gate.approve(art, "Elsayed", "chairman", "اعتماد بعد مراجعة الأرقام والمصادر")
+        with open(config.SCHEDULED, "w", encoding="utf-8") as f:
+            json.dump({"version": 1, "paused": True, "items": []}, f)
+        res = schedule.publish_now(art)
+        self.assertFalse(res["ok"])
+        self.assertIn("paused", res["reason"])
+        self.assertEqual(json.load(open(config.NEWS, encoding="utf-8"))["news"], [])
 
     def test_item_id_is_stable(self):
         art = make_article()
