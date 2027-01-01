@@ -14,7 +14,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /** الصفحة المنشورة لسياسة الخصوصية، مستقلة عن التطبيق. */
-private const val POLICY_URL = "https://elsayed-app-support.github.io/policies/mirsad.html"
+private const val POLICY_URL = "https://elsayed-app-support.github.io/policies/policy.html#mirsad"
 @Composable
 fun SettingRow(title: String, subtitle: String? = null, onClick: (() -> Unit)? = null, trailing: @Composable (() -> Unit)? = null) {
     Row(
