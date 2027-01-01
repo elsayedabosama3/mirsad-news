@@ -69,6 +69,8 @@ This file is generated. The general framework and the app section are copied ver
 
 ## مرصد نيوز (مِرصد) — `org.mirsad.app` — منشور
 
+**المستودع على GitHub:** [elsayedabosama3/mirsad-news](https://github.com/elsayedabosama3/mirsad-news)
+
 **التطبيق في سطر:** منصة إعلامية: موقع وتطبيق بيعرضوا الأخبار والسوق والبورصة. القراءة من غير حساب، والدخول بجوجل اختياري لحفظ المحتوى بين الأجهزة.
 
 **البيانات اللي بيجمعها:** من غير حساب: مفيش أي حاجة على السيرفر، وعلى جهازك بس المواضيع اللي تهمك وآخر خبر ظهر لك وكاش المحتوى. مع الحساب: الاسم والإيميل وصورة الحساب ومعرّف جوجل الثابت، والمحفوظات وتفضيلات التنبيهات، في قاعدة Cloudflare D1.
@@ -145,6 +147,8 @@ The framework is identical everywhere. Only the app section changes, and every a
 ---
 
 ## Mirsad News (Mirsad) — `org.mirsad.app` — Released
+
+**Repository on GitHub:** [elsayedabosama3/mirsad-news](https://github.com/elsayedabosama3/mirsad-news)
 
 **The app in one line:** A news platform: a site and an app showing news, markets and the exchange. Reading needs no account; Google sign-in is optional, to keep saved items across devices.
 
