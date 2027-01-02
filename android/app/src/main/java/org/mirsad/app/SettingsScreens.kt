@@ -24,9 +24,9 @@ fun SettingRow(title: String, subtitle: String? = null, onClick: (() -> Unit)? =
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(Modifier.weight(1f)) {
-            Text(title, fontSize = 14.sp, color = MaterialTheme.colorScheme.onBackground)
+            Text(ar(title), fontSize = 14.sp, color = MaterialTheme.colorScheme.onBackground)
             if (!subtitle.isNullOrEmpty()) {
-                Text(subtitle, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(ar(subtitle), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         if (trailing != null) trailing()
@@ -61,7 +61,7 @@ fun SettingsScreen(vm: AppVm, push: (Dest) -> Unit) {
                     modifier = Modifier.fillMaxWidth()
                 )
                 Text(
-                    "معاينة: ${(p.fontScale * 100).toInt()}%",
+                    ar("معاينة: ${(p.fontScale * 100).toInt()}%"),
                     fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
@@ -132,7 +132,7 @@ fun AboutScreen(vm: AppVm, pop: () -> Unit) {
                     fontSize = 13.sp, lineHeight = 24.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(Modifier.height(14.dp))
-                Text("الإصدار ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(ar("الإصدار ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})"), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(14.dp))
                 val ctx = LocalContext.current
                 Button(
@@ -173,7 +173,7 @@ fun PrivacyScreen(pop: () -> Unit) {
                     "كل الاتصالات بتبقى HTTPS، والتطبيق بيرفض أي اتصال غير مشفّر.",
                     "لو حذفت التطبيق، كل البيانات المحفوظة على الجهاز بتتمسح معاه."
                 ).forEach {
-                    Text("• $it", fontSize = 14.sp, lineHeight = 26.sp, color = MaterialTheme.colorScheme.onBackground)
+                    Text(ar("• $it"), fontSize = 14.sp, lineHeight = 26.sp, color = MaterialTheme.colorScheme.onBackground)
                     Spacer(Modifier.height(10.dp))
                 }
             }

@@ -208,8 +208,8 @@ class AppVm @JvmOverloads constructor(app: Application, private val autoLoad: Bo
                 val u = repo.checkUpdate()
                 updateMsg = when {
                     u == null -> "مفيش نسخة منشورة على GitHub."
-                    u.versionCode <= BuildConfig.VERSION_CODE -> "عندك أحدث نسخة (${BuildConfig.VERSION_NAME})."
-                    else -> "فيه نسخة أحدث: ${u.name}"
+                    u.versionCode <= BuildConfig.VERSION_CODE -> ar("عندك أحدث نسخة (${BuildConfig.VERSION_NAME}).")
+                    else -> ar("فيه نسخة أحدث: ${u.name}")
                 }
                 u
             } catch (e: Exception) {

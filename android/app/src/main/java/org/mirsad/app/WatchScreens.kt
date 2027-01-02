@@ -60,7 +60,7 @@ fun WatchScreen(vm: AppVm, push: (Dest) -> Unit) {
                             modifier = Modifier.clickable { push(Dest.WatchResults(w)) }
                         ) {
                             Row(Modifier.padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Text("$w · $c", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface)
+                                Text(ar("$w · $c"), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface)
                                 Spacer(Modifier.width(6.dp))
                                 Text(
                                     "×", fontSize = 14.sp, color = MaterialTheme.colorScheme.secondary,
@@ -80,7 +80,7 @@ fun WatchScreen(vm: AppVm, push: (Dest) -> Unit) {
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     items(kws) { (k, c) ->
-                        ChipRow("$k · $c", false) { push(Dest.WatchResults(k)) }
+                        ChipRow(ar("$k · $c"), false) { push(Dest.WatchResults(k)) }
                     }
                 }
             }
@@ -93,7 +93,7 @@ fun WatchScreen(vm: AppVm, push: (Dest) -> Unit) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(s, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
-                Text("$c خبر", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(ar("$c خبر"), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         item { SectionTitle("الأقسام") }
@@ -104,7 +104,7 @@ fun WatchScreen(vm: AppVm, push: (Dest) -> Unit) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(c, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
-                Text("$n خبر", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(ar("$n خبر"), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         if (govs.isNotEmpty()) {
@@ -116,7 +116,7 @@ fun WatchScreen(vm: AppVm, push: (Dest) -> Unit) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(g, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
-                    Text("$n خبر", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(ar("$n خبر"), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
@@ -128,11 +128,11 @@ fun WatchResultsScreen(vm: AppVm, term: String, push: (Dest) -> Unit, pop: () ->
     val items = vm.state.news?.items ?: emptyList()
     val res = remember(term, items) { Stats.match(items, term) }
     Column(Modifier.fillMaxSize()) {
-        BackBar("رصد: $term", pop)
+        BackBar(ar("رصد: $term"), pop)
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
             item {
                 Text(
-                    "${res.size} خبر مطابق من ${items.size} خبر محفوظ. النتايج من الأخبار المحفوظة على الجهاز، مش من بحث حي.",
+                    ar("${res.size} خبر مطابق من ${items.size} خبر محفوظ. النتايج من الأخبار المحفوظة على الجهاز، مش من بحث حي."),
                     fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
                 )

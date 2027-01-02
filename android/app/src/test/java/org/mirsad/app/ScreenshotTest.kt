@@ -4,7 +4,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodes
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.onRoot
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -79,4 +83,29 @@ class ScreenshotTest {
     @Test fun settingsDark() = shot("07-settings-dark", ThemeMode.DARK) { m -> SettingsScreen(m) {} }
     @Test fun forecastLight() = shot("08-forecast-light", ThemeMode.LIGHT) { _ -> ForecastScreen({}) }
     @Test fun privacyDark() = shot("09-privacy-dark", ThemeMode.DARK) { _ -> PrivacyScreen({}) }
+
+    @Test fun settingsLight() = shot("11-settings-light", ThemeMode.LIGHT) { m -> SettingsScreen(m) {} }
+
+    /** البحث بنتيجة حقيقية: بندخل كلمة من بيانات الموقع وبنصوّر الشاشة زي ما المستخدم هيشوفها. */
+    @Test fun searchLight() {
+        val m = vm()
+        compose.setContent {
+            MirsadTheme(ThemeMode.LIGHT, 1f) {
+                Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
+                    SearchScreen(m, {}, {})
+                }
+            }
+        }
+        compose.waitForIdle()
+        runCatching {
+            compose.onAllNodes(hasSetTextAction()).onFirst().performTextInput("مصر")
+        }
+        compose.waitForIdle()
+        val deadline = System.currentTimeMillis() + 6_000
+        while (System.currentTimeMillis() < deadline) {
+            Thread.sleep(200)
+            compose.waitForIdle()
+        }
+        compose.onRoot().captureRoboImage("build/roborazzi/10-search-light.png")
+    }
 }

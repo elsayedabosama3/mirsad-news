@@ -26,7 +26,7 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun BackBar(title: String, onBack: () -> Unit, actions: @Composable (RowScope.() -> Unit)? = null) {
     TopAppBar(
-        title = { Text(title, fontSize = 16.sp, fontWeight = FontWeight.Bold) },
+        title = { Text(ar(title), fontSize = 16.sp, fontWeight = FontWeight.Bold) },
         navigationIcon = {
             IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, contentDescription = "رجوع") }
         },
@@ -125,7 +125,7 @@ fun AlertsScreen(vm: AppVm, push: (Dest) -> Unit, pop: () -> Unit) {
         Spacer(Modifier.height(6.dp))
         if (fresh.isNotEmpty()) {
             TextButton(onClick = { vm.markSeen() }, modifier = Modifier.padding(horizontal = 8.dp)) {
-                Text("علّم الكل كمقروء (${fresh.size})", fontSize = 13.sp)
+                Text(ar("علّم الكل كمقروء (${fresh.size})"), fontSize = 13.sp)
             }
         }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {

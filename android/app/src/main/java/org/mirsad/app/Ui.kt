@@ -57,8 +57,8 @@ fun AppHeader(title: String = "مِرصد", subtitle: String = "نرصد الح�
         )
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
-            Text(title, color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 19.sp)
-            if (subtitle.isNotEmpty()) Text(subtitle, color = Color(0xFFB9C6DE), fontSize = 11.sp)
+            Text(ar(title), color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 19.sp)
+            if (subtitle.isNotEmpty()) Text(ar(subtitle), color = Color(0xFFB9C6DE), fontSize = 11.sp)
         }
         if (trailing != null) trailing()
     }
@@ -72,10 +72,10 @@ fun SectionTitle(text: String, trailing: String? = null, onClick: (() -> Unit)? 
             .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(text, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = MaterialTheme.colorScheme.primary)
+        Text(ar(text), fontWeight = FontWeight.Bold, fontSize = 16.sp, color = MaterialTheme.colorScheme.primary)
         if (!trailing.isNullOrEmpty()) {
             Spacer(Modifier.weight(1f))
-            Text(trailing, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(ar(trailing), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -83,7 +83,7 @@ fun SectionTitle(text: String, trailing: String? = null, onClick: (() -> Unit)? 
 @Composable
 fun Tag(text: String, bg: Color = MaterialTheme.colorScheme.primary, fg: Color = Color.White) {
     Text(
-        text, color = fg, fontSize = 11.sp, fontWeight = FontWeight.Bold,
+        ar(text), color = fg, fontSize = 11.sp, fontWeight = FontWeight.Bold,
         modifier = Modifier.background(bg, RoundedCornerShape(6.dp)).padding(horizontal = 8.dp, vertical = 2.dp)
     )
 }
@@ -123,7 +123,7 @@ fun NewsCard(n: NewsItem, hero: Boolean = false, saved: Boolean = false, onClick
                 }
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    n.title, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface,
+                    ar(n.title), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface,
                     fontSize = if (hero) 18.sp else 15.sp,
                     lineHeight = if (hero) 27.sp else 23.sp,
                     maxLines = 3, overflow = TextOverflow.Ellipsis
@@ -144,10 +144,10 @@ fun EmptyBlock(title: String, note: String = "") {
         Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 36.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(title, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+        Text(ar(title), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp, fontWeight = FontWeight.Bold)
         if (note.isNotEmpty()) {
             Spacer(Modifier.height(6.dp))
-            Text(note, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+            Text(ar(note), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
         }
     }
 }
@@ -161,7 +161,7 @@ fun ChipRow(label: String, selected: Boolean, onClick: () -> Unit) {
         modifier = Modifier.clickable { onClick() }
     ) {
         Text(
-            label,
+            ar(label),
             color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
             fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
@@ -175,8 +175,8 @@ fun StatTile(value: String, label: String, modifier: Modifier = Modifier) {
         modifier.background(MaterialTheme.colorScheme.surface, RoundedCornerShape(14.dp))
             .padding(12.dp)
     ) {
-        Text(value, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.primary)
-        Text(label, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(ar(value), fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.primary)
+        Text(ar(label), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -187,7 +187,7 @@ fun BarRow(label: String, value: Int, max: Int, suffix: String = "") {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            label, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface,
+            ar(label), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.width(110.dp), maxLines = 1, overflow = TextOverflow.Ellipsis
         )
         Box(
@@ -201,7 +201,7 @@ fun BarRow(label: String, value: Int, max: Int, suffix: String = "") {
             )
         }
         Spacer(Modifier.width(8.dp))
-        Text("$value$suffix", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(ar("$value$suffix"), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

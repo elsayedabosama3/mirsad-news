@@ -34,8 +34,8 @@ fun TileCard(label: String, count: String, onClick: () -> Unit) {
         modifier = Modifier.fillMaxWidth().clickable { onClick() }
     ) {
         Column(Modifier.padding(12.dp)) {
-            Text(label, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
-            Text(count, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(ar(label), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+            Text(ar(count), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -66,7 +66,7 @@ fun SourcesScreen(vm: AppVm, push: (Dest) -> Unit, pop: () -> Unit) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
             item {
                 Text(
-                    "المصادر اللي وصل منها الأخبار المحفوظة عندك (${srcs.size} مصدر).",
+                    ar("المصادر اللي وصل منها الأخبار المحفوظة عندك (${srcs.size} مصدر)."),
                     fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
                 )
@@ -78,7 +78,7 @@ fun SourcesScreen(vm: AppVm, push: (Dest) -> Unit, pop: () -> Unit) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(s, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
-                    Text("$n", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(ar("$n"), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             }
@@ -143,7 +143,7 @@ fun ArticleScreen(vm: AppVm, n: NewsItem, pop: () -> Unit, push: (Dest) -> Unit)
                         Spacer(Modifier.height(8.dp))
                     }
                     Text(
-                        n.title, fontSize = 21.sp, lineHeight = 33.sp,
+                        ar(n.title), fontSize = 21.sp, lineHeight = 33.sp,
                         fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.onBackground
                     )
                     Spacer(Modifier.height(8.dp))
@@ -169,13 +169,13 @@ fun ArticleScreen(vm: AppVm, n: NewsItem, pop: () -> Unit, push: (Dest) -> Unit)
                     }
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant, modifier = Modifier.padding(vertical = 12.dp))
                     if (n.body.isNotBlank()) {
-                        Text(n.body, fontSize = 16.sp, lineHeight = 30.sp, color = MaterialTheme.colorScheme.onBackground)
+                        Text(ar(n.body), fontSize = 16.sp, lineHeight = 30.sp, color = MaterialTheme.colorScheme.onBackground)
                     } else {
                         Text("الملخص التفصيلي غير متاح في موجز المصدر. يمكنك قراءة الخبر كاملًا لدى الناشر.", fontSize = 14.sp, lineHeight = 26.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     if (n.src.isNotEmpty()) {
                         Spacer(Modifier.height(14.dp))
-                        Text("المصدر: ${n.src}", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                        Text(ar("المصدر: ${n.src}"), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                     }
                 }
             }

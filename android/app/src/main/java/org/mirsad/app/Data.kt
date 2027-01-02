@@ -450,9 +450,9 @@ object Fmt {
         return f.format(java.util.Date(t))
     }
 
-    fun clock(t: Long?): String = if (t == null || t <= 0) "—" else fmt(t, "HH:mm")
-    fun stamp(t: Long?): String = if (t == null || t <= 0) "—" else fmt(t, "HH:mm dd/MM")
-    fun dayTime(t: Long?): String = if (t == null || t <= 0) "—" else fmt(t, "dd/MM HH:mm")
+    fun clock(t: Long?): String = if (t == null || t <= 0) "—" else ar(fmt(t, "HH:mm"))
+    fun stamp(t: Long?): String = if (t == null || t <= 0) "—" else ar(fmt(t, "HH:mm dd/MM"))
+    fun dayTime(t: Long?): String = if (t == null || t <= 0) "—" else ar(fmt(t, "dd/MM HH:mm"))
     fun whenIso(s: String?): String = stamp(parseWhen(s))
     fun clockIso(s: String?): String = clock(parseWhen(s))
 
@@ -461,6 +461,6 @@ object Fmt {
         val nf = java.text.NumberFormat.getNumberInstance(java.util.Locale.US)
         nf.maximumFractionDigits = maxFrac
         nf.minimumFractionDigits = 0
-        return nf.format(v)
+        return ar(nf.format(v))
     }
 }

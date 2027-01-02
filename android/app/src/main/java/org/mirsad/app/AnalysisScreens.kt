@@ -21,7 +21,7 @@ fun NoteBox(text: String) {
             shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp)
         ) {
             Text(
-                text, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                ar(text), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(12.dp)
             )
         }
@@ -110,7 +110,7 @@ fun ReportsScreen(vm: AppVm, pop: () -> Unit) {
             item { SectionTitle("ملخص", "الآن") }
             item {
                 Text(
-                    text, fontSize = 14.sp, lineHeight = 26.sp,
+                    ar(text), fontSize = 14.sp, lineHeight = 26.sp,
                     color = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.padding(horizontal = 14.dp)
                 )

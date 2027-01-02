@@ -4,7 +4,9 @@ import androidx.compose.material.pullrefresh.PullRefreshIndicator
 import androidx.compose.material.pullrefresh.pullRefresh
 import androidx.compose.material.pullrefresh.rememberPullRefreshState
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -18,6 +20,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -65,6 +68,7 @@ fun SearchBar(onClick: () -> Unit) {
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun UrgentStrip(item: NewsItem?, onClick: (NewsItem) -> Unit) {
     if (item == null) return
@@ -72,18 +76,33 @@ fun UrgentStrip(item: NewsItem?, onClick: (NewsItem) -> Unit) {
         Modifier.fillMaxWidth()
             .background(MaterialTheme.colorScheme.secondary)
             .clickable { onClick(item) }
-            .padding(horizontal = 14.dp, vertical = 8.dp),
+            .padding(horizontal = 12.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
+        // الليبل مساحته محجوزة لوحده، والنص بيتحرك جوه المساحة اللي فاضلة — مش فوقه.
         Text(
-            "آخر الأخبار", color = MaterialTheme.colorScheme.onSecondary,
-            fontWeight = FontWeight.ExtraBold, fontSize = 13.sp
+            "آخر الأخبار",
+            color = MaterialTheme.colorScheme.onSecondary,
+            fontWeight = FontWeight.ExtraBold,
+            fontSize = 12.sp,
+            maxLines = 1,
+            softWrap = false,
+            modifier = Modifier
+                .background(Color.White.copy(alpha = 0.22f), RoundedCornerShape(6.dp))
+                .padding(horizontal = 8.dp, vertical = 3.dp)
         )
         Spacer(Modifier.width(10.dp))
-        Text(
-            item.title, color = MaterialTheme.colorScheme.onSecondary, fontSize = 13.sp, maxLines = 1,
-            overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f)
-        )
+        Box(Modifier.weight(1f).clipToBounds()) {
+            Text(
+                ar(item.title),
+                color = MaterialTheme.colorScheme.onSecondary,
+                fontSize = 12.sp,
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Clip,
+                modifier = Modifier.basicMarquee()
+            )
+        }
     }
 }
 
@@ -197,7 +216,7 @@ fun HomeScreen(vm: AppVm, push: (Dest) -> Unit) {
                                 modifier = Modifier.clickable { push(Dest.WatchResults(k)) }
                             ) {
                                 Text(
-                                    "$k · $c", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface,
+                                    ar("$k · $c"), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface,
                                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                                 )
                             }
