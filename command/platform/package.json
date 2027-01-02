@@ -13,6 +13,6 @@
     "node": ">=22.5"
   },
   "dependencies": {
-    "wrangler": "^3.90.0"
+    "wrangler": "^4.177.0"
   }
 }
