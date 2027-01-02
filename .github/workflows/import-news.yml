@@ -94,15 +94,9 @@ jobs:
           MIRSAD_QUEUE_URL: https://media-command-center.elsayedabosama1.workers.dev
           MIRSAD_QUEUE_TOKEN: ${{ secrets.MIRSAD_QUEUE_TOKEN }}
         run: python3 scripts/push_review_queue.py
-      - name: 'Review queue artifact'
-        # نسخة قابلة للتنزيل للمالك (بتحتاج تسجيل دخول)، من غير ما تتحفظ في مستودع عام
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
-        with:
-          name: review-queue-${{ github.run_id }}
-          path: data/review.json
-          if-no-files-found: ignore
-          retention-days: 30
+      # (مراجعة ١٤) مفيش رفع لطابور المراجعة كأرتيفاكت: المستودع عام، والأرتيفاكت
+      # فيه مسودات غير منشورة. الطابور بقى في D1 (push_review_queue.py) وفي كاش
+      # الـActions الداخلي، وdata/review.json مستبعد من git — فمش محتاج نسخة قابلة للتنزيل.
       - name: 'Dispatch: hourly page sync (+ the scheduled publisher at 08/17 UTC)'
         # جدولة GitHub في الريبو ده مش بتطلق تشغيلات (fb-pages فضل واقف من ٣ ديسمبر رغم إن الكرون متسجل).
         # الـdispatcher الخارجي بيشغّل الاستيراد ده كل ٣٠ دقيقة، فبنستغل نفس التشغيلة:
