@@ -20,7 +20,9 @@ const TOKEN = process.env.CLOUDFLARE_API_TOKEN || process.env.CF_ANALYTICS_TOKEN
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(here, '..', '..', '..');
-const OUT_DIR = path.join(ROOT, 'data', 'api');
+// مكان الكتابة قابل للتغيير من الووركفلو: بنولّد في /tmp الأول عشان أي إعادة محاولة
+// للدفع ما تضيّعش النتيجة (نفس درس gold-readings).
+const OUT_DIR = process.env.SNAPSHOT_OUT_DIR || path.join(ROOT, 'data', 'api');
 
 let ROWS_READ = 0;
 
@@ -228,6 +230,9 @@ function writeSnapshot(key, endpoint, body) {
 }
 
 async function main() {
+  // تشخيص بلا أسرار: وجود التوكن وطوله بس، عشان الفشل يبان من اللوج على طول.
+  console.log('token: ' + (TOKEN ? TOKEN.length + ' characters' : 'MISSING (CLOUDFLARE_API_TOKEN)'));
+  console.log('out_dir: ' + OUT_DIR);
   if (!TOKEN) {
     console.log('skip: CLOUDFLARE_API_TOKEN مش موجود — مفيش توليد ومفيش كتابة');
     return 0;
