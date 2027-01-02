@@ -3,8 +3,8 @@
 ## المعمارية
 
 - Kotlin + Jetpack Compose (Material 3)، بدون WebView. الموقع مبقى خط رجوع فقط: زرار «افتح موقع مِرصد» بيفتح المتصفح.
-- `minSdk 24`، `compileSdk`/`targetSdk 34`، AGP `8.5.2`، Kotlin `2.0.21`، Gradle `8.7`، Java 17.
-- `applicationId`: `org.mirsad.app`. الإصدار: `versionCode 13` و`versionName 2.2.0`.
+- `minSdk 24`، `compileSdk`/`targetSdk 36`، AGP `8.5.2`، Kotlin `2.0.21`، Gradle `8.7`، Java 17.
+- `applicationId`: `org.mirsad.app`. الإصدار: `versionCode 23` و`versionName 3.1.1`.
 
 ### الملفات
 
@@ -22,8 +22,6 @@
 | `WatchScreens.kt` | الرصد ونتايج الرصد |
 | `AnalysisScreens.kt` | التحليل، التقارير، التوقع |
 | `SettingsScreens.kt` | الإعدادات، عن مِرصد، الخصوصية والأمان |
-| `Account.kt` | الحساب: مصافحة جوجل (Credential Manager)، الـAPI، الجلسة المشفّرة، المزامنة |
-| `AccountScreens.kt` | شاشة الحساب وشاشة التنبيهات |
 | `CheckWorker.java` | فحص دوري للأخبار الجديدة وإشعاراتها (WorkManager) |
 
 ## مصادر البيانات
@@ -90,6 +88,8 @@ MIRSAD_DATA_DIR=../data gradle testDebugUnitTest --no-daemon
 
 ## ووركفلو الفرع
 
-`.github/workflows/unpack.yml` بيطبّق المصادر المرفوعة كـ`app-src.zip` على الفرع، بيثبّتها، بيبني debug + release (بدون نشر)، بيشغّل الاختبارات والصور، وبيتحقق من توقيع الـAPK. **مفيش نشر ولا release من الفرع.**
+مفيش ووركفلو اسمه `unpack.yml`. أي بناء من فرع بيمشي على `.github/workflows/native-quality-gates.yml`، اللي بيتشغّل على `push` و`pull_request` للمسارات `android/**` (وكمان يدويًا): بيبني debug + release، بيشغّل `ParsingTest` و`ScreenshotTest`، بيرفع لقطات الشاشات كأرتيفاكت، وبيرفع APK **موقّع** كأرتيفاكت على الأحداث الموثوقة بس (مش على PR).
 
-`build-apk.yml` القديم لسه على `main` زي ما هو، وبيعمل release عند الدفع على `main` — مبيتأثرش بأي شغل على الفرع.
+**مفيش نشر من فرع**: `publish-release` جوه نفس الوركفلو مش بيتفتح بكوميت — لازم تشغيل يدوي (`workflow_dispatch`) مع `publish=true` وبعد نجاح `android-quality`.
+
+`build-apk.yml` أداة يدوية بحتة (`workflow_dispatch` فقط): بتطلّع **APK غير موقّع** (debug + release-unsigned) كأرتيفاكت للفحص، ومابتنشرش أي release ومابتوقّعش.
