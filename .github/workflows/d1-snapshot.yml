@@ -1,0 +1,88 @@
+name: d1-snapshot
+
+# لقطات القراءة الثابتة: ملفات JSON في data/api/ بتتولّد من D1 كل نص ساعة، والتطبيقات
+# بتقراها بدل ما تضرب القاعدة في كل فتحة. الدافع: حصة D1 اليومية (٥ مليون صف) بتخلص
+# كل يوم فبتوقف مركز القيادة والرصد.
+#
+# قواعد:
+#  • الملف بيتولّد من عدّادات متجمّعة (stat_cache / source_stats)، مش من تمريرة على
+#    الجداول الكاملة — وإلا التوليد نفسه هيحرق الحصة.
+#  • البيانات العامة بس هنا (أخبار/رصد). الداخلي مكانه KV، مش مستودع عام.
+#  • فشل الاستعلام (ومنها حد الحصة) مش بيكتب ملف ناقص: الملف القديم بيفضل، والووركر
+#    بيرجع للـAPI لو الملف قديم.
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: d1-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        with:
+          node-version: '20'
+
+      - name: تأكيد وجود توكن كلاودفلير
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN مش موجود في أسرار المستودع"
+            exit 1
+          fi
+          echo "token present: ${#CLOUDFLARE_API_TOKEN} characters"
+
+      - name: توليد اللقطات (من عدّادات متجمّعة)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: node command/platform/scripts/snapshot-export.mjs
+
+      - name: فحص الشكل قبل الكوميت
+        run: |
+          node - <<'JS'
+          const fs = require('fs');
+          const need = { news: '/api/news', radar: '/api/radar' };
+          let bad = 0;
+          for (const [key, endpoint] of Object.entries(need)) {
+            const p = 'data/api/' + key + '.json';
+            if (!fs.existsSync(p)) { console.log('skip: ' + p + ' مش موجود — الملف القديم هيفضل'); continue; }
+            let d = null;
+            try { d = JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { console.log('::error::' + p + ' JSON غير صالح'); bad++; continue; }
+            if (d.endpoint !== endpoint) { console.log('::error::' + p + ' المسار غلط: ' + d.endpoint); bad++; continue; }
+            if (!Number.isFinite(Date.parse(String(d.generated_at || '')))) { console.log('::error::' + p + ' من غير وقت توليد'); bad++; continue; }
+            if (!d.body || typeof d.body !== 'object') { console.log('::error::' + p + ' من غير جسم'); bad++; continue; }
+            console.log(p + ': ok — ' + d.generated_at);
+          }
+          if (bad) process.exit(1);
+          JS
+
+      - name: كوميت اللقطات
+        run: |
+          git config user.name "d1-snapshot-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            # التوليد بيتعمل على النسخة المحدّثة: الـreset بيمسح الملفات، فبنولّد تاني
+            # بدل ما نضيّع النتيجة (نفس درس gold-readings).
+            node command/platform/scripts/snapshot-export.mjs
+            git add data/api
+            if git diff --cached --quiet; then echo "الملفات مطابقة — مفيش حاجة تتكتب"; exit 0; fi
+            git commit -q -m "لقطات القراءة: تحديث data/api [skip ci]"
+            if git push -q origin HEAD:main; then echo "اتدفع في المحاولة $i"; exit 0; fi
+            echo "المحاولة $i اتصادمت — بنعيد بعد ٥ ثواني"
+            sleep 5
+          done
+          echo "::error::تعذّر دفع اللقطات بعد ٣ محاولات"
+          exit 1
