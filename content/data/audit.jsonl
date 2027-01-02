@@ -2,3 +2,7 @@
 {"act": "review", "slug": "gold-gram-price-explainer", "reviewer": "ChatGPT", "verdict": "pass", "sources_ok": true, "hash": "843cb8e64ad073132164ce5162b47a3ea2d8e7eb7b01fc77b8cbb1c9de2bcc99", "at": 1798725337394}
 {"act": "approve", "slug": "gold-gram-price-explainer", "actor": "السيد محمد", "role": "chairman", "reason": "اعتماد آلي بعد مراجعة ChatGPT ناجحة وتحقق فعلي من كل المصادر — بقاعدة صاحب الموقع 31 ديسمبر 2026", "hash": "843cb8e64ad073132164ce5162b47a3ea2d8e7eb7b01fc77b8cbb1c9de2bcc99", "at": 1798725337395}
 {"act": "export", "slug": "gold-gram-price-explainer", "paused": false, "written": true, "at": 1798725337397}
+{"act": "submit", "slug": "private-sector-minimum-wage-2027", "hash": "4977ba3b027afd6068acf0e78834f857b88b3607b077c56a73d4ef6b5cc8d1a8", "at": 1798885571587}
+{"act": "review", "slug": "private-sector-minimum-wage-2027", "reviewer": "Instinct — مراجعة آلية", "verdict": "pass", "sources_ok": true, "hash": "4977ba3b027afd6068acf0e78834f857b88b3607b077c56a73d4ef6b5cc8d1a8", "at": 1798885572702}
+{"act": "approve", "slug": "private-sector-minimum-wage-2027", "actor": "السيد محمد", "role": "chairman", "reason": "اعتماد آلي بعد مراجعة ناجحة وتحقق فعلي من كل المصادر، بقاعدة صاحب الموقع 31 ديسمبر 2026 وأمره 2 يناير 2027 بإلغاء وقف النشر", "hash": "4977ba3b027afd6068acf0e78834f857b88b3607b077c56a73d4ef6b5cc8d1a8", "at": 1798885572763}
+{"act": "export", "slug": "private-sector-minimum-wage-2027", "paused": false, "written": true, "at": 1798885573288}
