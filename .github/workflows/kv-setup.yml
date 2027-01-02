@@ -46,15 +46,25 @@ jobs:
             exit 1
           fi
           base="https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/storage/kv/namespaces"
-          ns=$(curl -sS -H "authorization: Bearer $CLOUDFLARE_API_TOKEN" "$base?per_page=100" \
-               | jq -r '[.result[]? | select(.title=="CACHE_KV")][0].id // empty')
+          # بنطبع كود الحالة وأول جزء من الرد (بلا توكن) عشان أي فشل يبقى مفهوم من اللوج.
+          out=$(curl -sS -m 30 -w '\n%{http_code}' -H "authorization: Bearer $CLOUDFLARE_API_TOKEN" "$base?per_page=100")
+          code=$(printf '%s' "$out" | tail -n1)
+          body=$(printf '%s' "$out" | sed '$d')
+          echo "list HTTP $code"
+          printf '%s' "$body" | head -c 300; echo
+          ns=$(printf '%s' "$body" | jq -r '[.result[]? | select(.title=="CACHE_KV")][0].id // empty' 2>/dev/null || true)
           if [ -z "$ns" ]; then
             echo "مفيش namespace بالاسم — بننشئ واحد"
-            ns=$(curl -sS -X POST -H "authorization: Bearer $CLOUDFLARE_API_TOKEN" -H 'content-type: application/json' \
-                 -d '{"title":"CACHE_KV"}' "$base" | jq -r '.result.id // empty')
+            out=$(curl -sS -m 30 -w '\n%{http_code}' -X POST -H "authorization: Bearer $CLOUDFLARE_API_TOKEN" -H 'content-type: application/json' \
+                 -d '{"title":"CACHE_KV"}' "$base")
+            code=$(printf '%s' "$out" | tail -n1)
+            body=$(printf '%s' "$out" | sed '$d')
+            echo "create HTTP $code"
+            printf '%s' "$body" | head -c 300; echo
+            ns=$(printf '%s' "$body" | jq -r '.result.id // empty' 2>/dev/null || true)
           fi
           if [ -z "$ns" ]; then
-            echo "::error::تعذّر إنشاء أو قراءة الـnamespace"
+            echo "::error::تعذّر إنشاء أو قراءة الـnamespace (شوف كود الحالة فوق)"
             exit 1
           fi
           echo "namespace id: $ns"
