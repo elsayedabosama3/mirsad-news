@@ -4,6 +4,10 @@
 // السبب إنها ملف مستقل: src/index.js ملف كبير وحسّاس، وأي تعديل فيه بيلامس كل المسارات.
 // الطبقة دي بتغلف الـfetch الأصلي وبتسيب كل حاجة تانية زي ما هي.
 import worker from './index.js';
+// اللقطة الثابتة: قراءة من ملف/ـKV متولّد بدل D1، والرجوع للقاعدة لو الملف ناقص/قديم/بايظ.
+import {
+  snapshotForPath, readFreshSnapshot, storeSnapshot, invalidateSnapshots, snapshotPayload,
+} from './snapshot.js';
 
 // ---------- هيدرز الأمان ----------
 
@@ -51,6 +55,32 @@ function secureResponse(res) {
     statusText: res.statusText,
     headers,
   });
+}
+
+// ---------- اللقطة الثابتة (static snapshot) ----------
+// الطبقة دي بتتوسط قبل العامل: لو فيه لقطة حديثة للمسار، بتتخدم من الملف/ـKV على طول
+// من غير ما تلمس D1. التحقق من الجلسة بيفضل شغل العامل نفسه (نداء /api/me الرخيص)،
+// فالطبقة دي مش بتفتح أي مسار من غير جلسة صحيحة.
+async function sessionLooksValid(request, env, ctx, url) {
+  try {
+    const probe = new Request(url.origin + '/api/me', { method: 'GET', headers: request.headers });
+    const r = await worker.fetch(probe, env, ctx);
+    return !!(r && r.status === 200);
+  } catch (_) {
+    return false;
+  }
+}
+
+async function serveFromSnapshot(request, env, ctx, key, url) {
+  let snap = null;
+  try { snap = await readFreshSnapshot(env, key); } catch (_) { return null; }
+  if (!snap) return null;
+  if (!(await sessionLooksValid(request, env, ctx, url))) return null; // العامل هيرد 401 بنفسه
+  const p = snapshotPayload(snap);
+  const headers = new Headers(p.headers);
+  headers.set('content-type', 'application/json; charset=utf-8');
+  headers.set('cache-control', 'no-store');
+  return new Response(JSON.stringify(p.body), { status: 200, headers });
 }
 
 // ---------- روابط الدخول: استخدام مرة واحدة ----------
@@ -268,7 +298,26 @@ export default {
       }
     }
 
+    // اللقطة الثابتة: لو فيه ملف حديث للمسار ده، بنخدمه بدل ما نضرب D1.
+    const snapKey = request.method === 'GET' ? snapshotForPath(url.pathname) : null;
+    if (snapKey) {
+      const served = await serveFromSnapshot(request, env, ctx, snapKey, url);
+      if (served) return secureResponse(served);
+    }
+
     const res = await worker.fetch(request, env, ctx);
+    // أي رد ناجح من القاعدة لمسار متغطّي بيتحفظ كلقطة، عشان الفتحة الجاية متلمسش D1.
+    // وأي كتابة ناجحة بتلغي اللقطات: الشاشة لازم تشوف اللي اتكتب مش لقطة قبله.
+    const runJob = async (job) => {
+      if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(job.catch(() => {}));
+      else await job.catch(() => {});
+    };
+    if (snapKey && res && res.status === 200) {
+      const copy = res.clone();
+      await runJob((async () => { await storeSnapshot(env, snapKey, await copy.json()); })());
+    } else if (request.method !== 'GET' && url.pathname.indexOf('/api/') === 0 && res && res.status >= 200 && res.status < 300) {
+      await runJob(invalidateSnapshots(env));
+    }
     // حقن سكربت الزرار في صفحة الدخول (نفس النطاق، والـCSP بتسمح بيه).
     const ct = String((res && res.headers && res.headers.get('content-type')) || '').toLowerCase();
     if (res && res.status === 200 && ct.indexOf('text/html') === 0 && env.GOOGLE_CLIENT_ID) {
