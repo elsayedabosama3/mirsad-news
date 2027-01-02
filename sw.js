@@ -1,4 +1,4 @@
-const C = 'rm-v49';
+const C = 'rm-v50';
 const scope = new URL(self.registration.scope);
 const rawData = new URL('https://raw.githubusercontent.com/elsayedabosama3/mirsad-news/main/data/');
 const videoData = new URL('../mersad-command/data/videos.json', scope);
