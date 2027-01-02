@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T06:18:00Z",
+ "generated_at": "2027-01-02T07:29:05Z",
  "source_of_truth": "goldbullioneg (كل العيارات، وقت الرصد) — احتياطي: dahabalyoum عيار ٢٤ × النقاء",
  "rows_total": 16,
  "latest": [
@@ -15,7 +15,7 @@
   },
   {
    "instrument_id": "DAHAB24K-EGP",
-   "observed_at": "2027-01-02 04:47:22",
+   "observed_at": "2027-01-02 06:47:19",
    "value": 6406.0,
    "unit": "EGP",
    "source_id": "dahabalyoum-api",
@@ -45,7 +45,7 @@
   },
   {
    "instrument_id": "GOLD14K-EGP",
-   "observed_at": "2027-01-02T06:17:56Z",
+   "observed_at": "2027-01-02T07:28:58Z",
    "value": 3737.0,
    "unit": "EGP",
    "source_id": "goldbullioneg",
@@ -55,7 +55,7 @@
   },
   {
    "instrument_id": "GOLD18K-EGP",
-   "observed_at": "2027-01-02T06:17:56Z",
+   "observed_at": "2027-01-02T07:28:58Z",
    "value": 4804.0,
    "unit": "EGP",
    "source_id": "goldbullioneg",
@@ -65,7 +65,7 @@
   },
   {
    "instrument_id": "GOLD21K-EGP",
-   "observed_at": "2027-01-02T06:17:56Z",
+   "observed_at": "2027-01-02T07:28:58Z",
    "value": 5605.0,
    "unit": "EGP",
    "source_id": "goldbullioneg",
@@ -75,7 +75,7 @@
   },
   {
    "instrument_id": "GOLD22K-EGP",
-   "observed_at": "2027-01-02T06:17:56Z",
+   "observed_at": "2027-01-02T07:28:58Z",
    "value": 5872.0,
    "unit": "EGP",
    "source_id": "goldbullioneg",
@@ -85,7 +85,7 @@
   },
   {
    "instrument_id": "GOLD24K-EGP",
-   "observed_at": "2027-01-02T06:17:56Z",
+   "observed_at": "2027-01-02T07:28:58Z",
    "value": 6406.0,
    "unit": "EGP",
    "source_id": "goldbullioneg",
@@ -95,7 +95,7 @@
   },
   {
    "instrument_id": "GOLDPOUND-EGP",
-   "observed_at": "2027-01-02T06:17:56Z",
+   "observed_at": "2027-01-02T07:28:58Z",
    "value": 44840.0,
    "unit": "EGP",
    "source_id": "goldbullioneg",
@@ -135,7 +135,7 @@
   },
   {
    "instrument_id": "XAG-USD-OZ",
-   "observed_at": "2027-01-02T06:18:00Z",
+   "observed_at": "2027-01-02T07:29:00Z",
    "value": 42.261501,
    "unit": "USD",
    "source_id": "gold-api",
@@ -145,7 +145,7 @@
   },
   {
    "instrument_id": "XAU-EGP-OZ",
-   "observed_at": "2027-01-02 04:47:22",
+   "observed_at": "2027-01-02 06:47:19",
    "value": 199248.87,
    "unit": "EGP",
    "source_id": "dahabalyoum-api",
@@ -155,7 +155,7 @@
   },
   {
    "instrument_id": "XAU-USD-OZ",
-   "observed_at": "2027-01-02T06:17:30Z",
+   "observed_at": "2027-01-02T07:29:01Z",
    "value": 3577.629883,
    "unit": "USD",
    "source_id": "gold-api",
@@ -168,7 +168,7 @@
   "diff": 0.0,
   "pct": 0.0,
   "label": "تحقق دهب اليوم",
-  "check_at": "2027-01-02 04:47:22",
+  "check_at": "2027-01-02 06:47:19",
   "over_limit": false
  },
  "errors": []
