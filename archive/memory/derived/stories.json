@@ -1,5 +1,5 @@
 {
- "items_considered": 34512,
+ "items_considered": 34626,
  "note": "مشتق ويُعاد بناؤه. عدد الجهات يعني كام جهة نشرت، لا يعني صحة الخبر.",
  "schema": 1,
  "stories": [
@@ -14333,6 +14333,57 @@
    "title": "يسجل 53.95 جنيه.. متوسط سعر الدولار في مصر مستهل اليوم الخميس"
   },
   {
+   "first_at": 1798772400000,
+   "id": "s77fdc69772",
+   "independent_outlets": 4,
+   "items": [
+    {
+     "at": 1798772400000,
+     "id": "a04ff498ac24a",
+     "outlet": "اليوم السابع",
+     "url": "https://news.google.com/rss/articles/CBMi8wJBVV95cUxQSS1CelVFSTFYWHlwblR1MHlzdE5yNUx5VkhOaTd2bEhHSldKc0ZkSnJ0UmpuRDVtbGNURTJ5OXgwbGM3cy1mTm5ybGNVX2Z1aGR0T29vbllaZ29rbnB5NHNJWUhrUjdZNUJCZUEwTWVaeVV5UTlySmlYRXU5QllOQ212bHVpcS1yVzlXZF9FQlZJWnlkdEVBYUNVc3FYV3BjQk5NZDhwdTBWMUxjaUl3MFlyZ1hHOHN2dzZqNE5rUWsxczJwNzF2OVR3UVl5cmhFWlBpaGxMVXJBSEVya0ZpMmVmWHh4WURqdm9xd1ZPYWdiVDZzdjhkY1VmU0FLenVYWmU3dEQ5dHpCWWRTZUdiVlYwQl9TUm9xM2hhcFhxdlM3WTZiWTFKWm9TR0EwWTN4NDhsQjFhSmxuU3hORVFobjBPbHYwcmJEUUtTS0dCV3ZIT0wyUjlSaTFfY0pvSE0tVTUtLVY1NHgzYnpCaGxPMkk0ONIB7gJBVV95cUxNMGdRbmpISW5CMWhEZGUzRDVaeE1QSE1MeDdhTWhpdTJTa0pHVFRuVkVoYlZ3Z0JOLTQ2LWQ1dHRnbmdrV3ZtQXE3bm1HaWlCN3ZwNDlDWkh5b0xaNXFIOG5FUVpEeTk3T1pSSDNBQlI2dmotRFBlMElId3NwRWdaaVZ4Vy1GYXFWYUNVclRMVnZtTUdDMmtnbWt4Y2VfbkVzRS12LW5mS184UDdSaURMVF9hUWJ4UTB6T1dkY0ZHNzNRZlVYUnBlR2Z0SU5CY09ob2JIOE43SVh5SnVIbGhBN1lTSXdBTUJoYkFDbVdhcnRGODMwaXZoRzJ5bXEzaWc5anFCOS1Bamc1M1BaUTdOWXFRYkJwVm80cXhPUlN5a0FpSlNnN21MR0xPMGhTT0Y3cy1PeVhYZzg5al9McHdfRXl5ZENCN2pWc1V3b0lDOFpldkNCUlBwWmFFYkp1alRKSjhTNVFIN2NZZkd5bnc?oc=5"
+    },
+    {
+     "at": 1798784280000,
+     "id": "ad412150fa27d",
+     "outlet": "بوابة الأهرام",
+     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9GTVNLcHNLQkFiYUFmOW9xa3ZSd1FoQ0lfV2s0TktLWWRhbkhDMnFMMTA3TTlReV9tQy1hVTJRdm1DeUVoUzFmcFdzRFJ5OU11Sk9FRlpR?oc=5"
+    },
+    {
+     "at": 1798791840000,
+     "id": "a307f1e8e17a2",
+     "outlet": "المصري اليوم",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBhb1NtdWdlY2JsMERSalpXN2tDLWRDblc4SWdHM2pERmlzaXYyV1JzalY2cGZmQTE4Z0dROXBkNkJUN05JSjhpdmVOM1pMeV83NjVGekdVWG1VQmU2YlBj?oc=5"
+    },
+    {
+     "at": 1798813690000,
+     "id": "a27b145db3cc9",
+     "outlet": "صحيفة الخليج",
+     "url": "https://news.google.com/rss/articles/CBMi-gRBVV95cUxQbzRnWFJYbjFkU3VZUnpPSVZoT28tY0NzNVdkZTJ1OVpkV1Z6NFpSTml0aUx0NUFTTXRZeHNneEZENVd2UEhZMkttak5ZVklJQWNSb3FDUjBOamcwaThzOTZBWE9VZF9PV1QwOGdtMjBWSTdYaFhSb056N2FxaVEwRzFQeUpoLW5MZUVFOFlKRWdvblM3LU1TWG5pMHBiemQwdjh2ZzRtbHh5X2djaU9Oal94aHQ1RWpUQmtZTUprdEdka2xxZHdPS3ZTQ2p4c1NCYVN5dS04Sm1nVjhzX1hiNGc2ZkFnNFpsUmpnZFFxLUdnd1c1bjZBTFN6TngwQU1CQTliN2gzeWc0T09VR3BqNTlUYk50WnktcWZNQ2dsV1lJSkdGNFRrVkJxSzZCQzFseGhxclEteTA5RnZrREFWRnRROG1kZDBWbFFId2NRblpGVWFOVGlTV2NhUHN2VE9fdHU1c1pZb3d5Z2VsMGFSdFpJdEpJcEY0djhsdVFXX0pISktYOFFDUTBMc09DR05UWlQxSF9KSW1OMXZ5WE1EWUlZaGF5SlBKdU8xMkN5WDQwS0VqVmFybnl2UWRTdi1zbDgwUzNZQlVkTzktUW9YTzhxVGVmSmhnaEpfYm1RZC1reVBoS3g3UFdDNEhOcGZleFBnU0JkeER3OTQ4aTl1UDNRTmRQQ1NxMFM1VlQ5MmVON1dEZzNmRDJjWEpGQnpfQkF2Wm5yNzM0VnFFc3U1eUlnczAzMThMX0t0czFJNmpiWXV0cTBud3J3N1FMck5ONWwzaGVYWTZlMHRhZmREcW8xc1MtLUpWWW9Vdi1WeU1wZTlTaXZFTUJB?oc=5"
+    },
+    {
+     "at": 1798830240000,
+     "id": "af049305ea0fd",
+     "outlet": "بوابة الأهرام",
+     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAxb3hiWFBZWHlDamRPbUxJa183ZzMtY2dwRkZkMTB6RWttSFdDaGdIeHdpbXZKLXpzRklocjcyOHY2OFBDQnVnbFZzbUdIc1JZYUVuUDlB?oc=5"
+    },
+    {
+     "at": 1798834980000,
+     "id": "ad24ae24ad1ce",
+     "outlet": "بوابة الأهرام",
+     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5lYkZrQ3U5aFJLS1hiSmJJdmVzdGtZUkx6cElyTFpuMTVlYW5LVUJWRUFiQ1lOazlTQUxPTUhmWFNxQ0VQM1QxZWJWbzNjS0Y3N0NlaFNR?oc=5"
+    }
+   ],
+   "last_at": 1798834980000,
+   "outlets": [
+    "المصري اليوم",
+    "اليوم السابع",
+    "بوابة الأهرام",
+    "صحيفة الخليج"
+   ],
+   "title": "سعر الذهب اليوم فى مصر الجمعة 1 يناير 2027.. عيار 21 يسجل 5590 جنيها"
+  },
+  {
    "first_at": 1798167600000,
    "id": "sd927b55edd",
    "independent_outlets": 4,
@@ -21302,6 +21353,38 @@
    "title": "محافظ القليوبية يستقبل رئيس التخطيط العمرانى ويستعرض إنجاز الأحوزة العمرانية"
   },
   {
+   "first_at": 1798827240000,
+   "id": "s626893428f",
+   "independent_outlets": 3,
+   "items": [
+    {
+     "at": 1798827240000,
+     "id": "a2bd1d8e8daa8",
+     "outlet": "المصري اليوم",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5CbTBab2c0dEh6aHRrVWpFbXZiT2ZpSGQ5Y2tlYkpEVERveW5QMGlVd3ZmaFBxSkw5ZVBVaTBiTDVEUDhuMmpkQXpPVVU1LThDQnZhU0pFaFhtam90MEhn?oc=5"
+    },
+    {
+     "at": 1798827960000,
+     "id": "a825d74ac740a",
+     "outlet": "يلاكورة",
+     "url": "https://news.google.com/rss/articles/CBMitwNBVV95cUxOa2VoRFZ3Wk12NEZCUU9NMjJwNzFYWDdDVkdrajJpU1JLbURQWWQ1WmdqMFFQc0NzUWR0UEI4VWtla0dDSUFsN1lGNnZTTk1QVlFaNG55ck0yUktUTmt6MlhVMG0waHQ2WFJyRjNQOGswUlBXb1R6MGgwY05ibTV4eWZySS1kQ0IydDFkejZjVHNBdU5jTmRNT0trU0M3VDllam5HQlFlRnU3OFNlRHZqRGMwU3NFcVQtd1VYUE4xUEFNaVQzM0N0aUpoSFBySEdNRHpISHVPOXhvcFpJM2JRd2FvaUhZMy10cTJGQWJuMWk4d1czc2R6UWtMMl85UDgxTk80UU5ZeDRNSDRZQ3VTSzdLTTIwbUdGWXFkVmhTMVNMTzdqOU9yUGt6ejNud1ZGeGxNVV8wNlhQSkRmelU3NVRwS2NVdDZPSDRlSGtIUUFVU3d1ZTRKM0Y3UzEtV1k4S3pXbnRIV2tTT29JeTdHRzUxOTFDT0FUMy1KMkJjSzQxWEJnOF8xV2wtT2Rta21ZZHF1V0pWMEtTejU1a3VXbHNBaG5USzV5YnJGb1ZQdUtCVTBrSWk40gG8A0FVX3lxTE9pel81ejRmTjBDUlR6NVBhNmNYbVI1VlRVT1FzeW9jSlV4aWhsSkJwWlYzV1F3dUh4bzdvazZJRnNXcEtIUlRrVXdwMDFIaXFPN2hERGxvMEIydXpoVWp6S05iTnhGdEtxU2J3N0k3NG4zczhZX1BUM1loMV9ORFUxbW1sbUJQRUQ5NExuY0NFdXg0SW92czZvVzFKWUU3NWk4c0JMX1U5SnJicWUxQjNjR1NnNWUtTkdqcjlKOTUyVlRSeWN4M1E3MnpUcE8welM4dHp2STRYMmVld2xTX3NqMWttT19Zeng2RlZQbk8wdmFiQ2RCZFZPZkJIcDdRb2tIRy1GemtvWjk3Vk05bllBb0RvZWJ0VXVwaXZ0bDVlVGt2VUlPWlJEenBYWlI4di1LRUpaQXFzNWVMcS1HMUJWRUJPZWkwNFBFQ19kbTlEX3REZ1lnS3BFY2dJX3ZPTS01ZzU0VnRWNkhOV0hoeE5GLWd3TXNOVkhpTE1iX2Z0UkR0ZWhmY24wbHBZS0ZnMFNNWndFQ1hJY3Qtby0wR3FfUi1pd0t1OEJ2Qk93NW5jUHdoZV90TEQ3T0cyZA?oc=5"
+    },
+    {
+     "at": 1798829010000,
+     "id": "ab758b5780cb3",
+     "outlet": "Masrawy",
+     "url": "https://news.google.com/rss/articles/CBMizANBVV95cUxNbXVZcnJ1eF9aQU9WcktpZVJfYjByVG0yX1JqVUNIVFRiSkhzbGVLSkc0STNkenMwYkJDbmROMW9FUHlfcmVGcmpMUjV2WDNLb0Y0Wl9ja04xdk9iZTVLUWxUQmZCYmRFdS01WkxPWnc5Qmwzd1lJTTRzMWd4d2hoOGVlTDJ5OHB0NHVDYmdPNDRGeU9VN25iMDZDWlJQRzdIVjRiclpDZkpVM2ZnSVhUMjZvOUpRbkpEM19Dc0trU3dnWEcwdmkzTnFyNkplWi1MWDVMeU1Sd0p3ZmJyQ2w2SW9wcmIyQnA3OG5FRnlHRk1lU3Jrc19oYWJPSXl6cHQxT0dXN3NQSGk4Z1R1aXpzZnlXOFRTWUdXeE9iSUdoNWhIRTdGb2FKZldNdTNlX0xQTDBLalFkT090Ylluc1BCcnFSblRxTWpGMUJpTXNGQkdySEpzTlBqb0k5ZXo2RENqbFN3U1VNZkRfZkZXT0FyNmFyZUFuMF9nZjEtenMwV0tkS1Z5cUtnVndyV0VxYW5icTBOSlRybVFaZXROU1hMWnVvYkRFSmhKbEVJS1RlZFhrWUdjN2RyQm5tWmd1TFZIakZ4M0hBY1BWMHpJ0gHSA0FVX3lxTE9MbzJQTWF6dG10N25xdnV2c3otZVJWMF9VWk1VbF9JWW1MRU9JclRya29ERXV6YlJNMnNteTJRZ2ZlNTVQNGlaZEZ5X3pucmQwdDdzSzBUcjFWSUZ2TC1sbFo3ZnBKRng5RzNvOS1SWkNtZy1iMXhtQ0F1ZGdld19rSXAtTFJQeXJVYVYtVTFITHEybWZwZllhSU9wanJ4UE5GY3VockNFd3doMEV3eEEzVGJEaE1tUmdHMmlRVFpvQnhtaXVUVk9sVV85a3lySnR5SDZhbE9FRHNSR01mWlg5V1BQbVpOSVh0RzY2SVhqUFZGLVpzN3NkMVUzdTlxdGFvckZTdEhiQ1lpZXFOdXBVVDRqeGhXZTB6OW45ZDRsdzNYVlRPXzllSTNzZjN4NTRZMGU2ZGVqVGxBSEF5ZEc5R3pGdVRLRG9UQzFCYkkwbm5KRVRJS1hOc3FJTjlub2RmNlhYVlJ3ZzZaWVFkQ09KY21ZRFhDSjVib3I5OWhuM19qdW1ITWtIV0Z1bHByWTZCVUxPVTk2NGlWeG8zWFV6U1lrZk9ZLUdLODYyRXhMQ0syQmNZYTQ1U0ItUHItVTJwVXluS0xGdkRFdVFMSFBuS1E?oc=5"
+    }
+   ],
+   "last_at": 1798829010000,
+   "outlets": [
+    "Masrawy",
+    "المصري اليوم",
+    "يلاكورة"
+   ],
+   "title": "بعد تأهل الأهلي.. 4 مواجهات نارية في ربع نهائي كأس مصر"
+  },
+  {
    "first_at": 1798675200000,
    "id": "s1dada54da7",
    "independent_outlets": 3,
@@ -21338,38 +21421,6 @@
     "يلاكورة"
    ],
    "title": "الأهلي ومنتخب السويس بتروجت في كأس مصر.. موعد المباراة والقناة الناقلة"
-  },
-  {
-   "first_at": 1798772400000,
-   "id": "s77fdc69772",
-   "independent_outlets": 3,
-   "items": [
-    {
-     "at": 1798772400000,
-     "id": "a04ff498ac24a",
-     "outlet": "اليوم السابع",
-     "url": "https://news.google.com/rss/articles/CBMi8wJBVV95cUxQSS1CelVFSTFYWHlwblR1MHlzdE5yNUx5VkhOaTd2bEhHSldKc0ZkSnJ0UmpuRDVtbGNURTJ5OXgwbGM3cy1mTm5ybGNVX2Z1aGR0T29vbllaZ29rbnB5NHNJWUhrUjdZNUJCZUEwTWVaeVV5UTlySmlYRXU5QllOQ212bHVpcS1yVzlXZF9FQlZJWnlkdEVBYUNVc3FYV3BjQk5NZDhwdTBWMUxjaUl3MFlyZ1hHOHN2dzZqNE5rUWsxczJwNzF2OVR3UVl5cmhFWlBpaGxMVXJBSEVya0ZpMmVmWHh4WURqdm9xd1ZPYWdiVDZzdjhkY1VmU0FLenVYWmU3dEQ5dHpCWWRTZUdiVlYwQl9TUm9xM2hhcFhxdlM3WTZiWTFKWm9TR0EwWTN4NDhsQjFhSmxuU3hORVFobjBPbHYwcmJEUUtTS0dCV3ZIT0wyUjlSaTFfY0pvSE0tVTUtLVY1NHgzYnpCaGxPMkk0ONIB7gJBVV95cUxNMGdRbmpISW5CMWhEZGUzRDVaeE1QSE1MeDdhTWhpdTJTa0pHVFRuVkVoYlZ3Z0JOLTQ2LWQ1dHRnbmdrV3ZtQXE3bm1HaWlCN3ZwNDlDWkh5b0xaNXFIOG5FUVpEeTk3T1pSSDNBQlI2dmotRFBlMElId3NwRWdaaVZ4Vy1GYXFWYUNVclRMVnZtTUdDMmtnbWt4Y2VfbkVzRS12LW5mS184UDdSaURMVF9hUWJ4UTB6T1dkY0ZHNzNRZlVYUnBlR2Z0SU5CY09ob2JIOE43SVh5SnVIbGhBN1lTSXdBTUJoYkFDbVdhcnRGODMwaXZoRzJ5bXEzaWc5anFCOS1Bamc1M1BaUTdOWXFRYkJwVm80cXhPUlN5a0FpSlNnN21MR0xPMGhTT0Y3cy1PeVhYZzg5al9McHdfRXl5ZENCN2pWc1V3b0lDOFpldkNCUlBwWmFFYkp1alRKSjhTNVFIN2NZZkd5bnc?oc=5"
-    },
-    {
-     "at": 1798784280000,
-     "id": "ad412150fa27d",
-     "outlet": "بوابة الأهرام",
-     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9GTVNLcHNLQkFiYUFmOW9xa3ZSd1FoQ0lfV2s0TktLWWRhbkhDMnFMMTA3TTlReV9tQy1hVTJRdm1DeUVoUzFmcFdzRFJ5OU11Sk9FRlpR?oc=5"
-    },
-    {
-     "at": 1798791840000,
-     "id": "a307f1e8e17a2",
-     "outlet": "المصري اليوم",
-     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBhb1NtdWdlY2JsMERSalpXN2tDLWRDblc4SWdHM2pERmlzaXYyV1JzalY2cGZmQTE4Z0dROXBkNkJUN05JSjhpdmVOM1pMeV83NjVGekdVWG1VQmU2YlBj?oc=5"
-    }
-   ],
-   "last_at": 1798791840000,
-   "outlets": [
-    "المصري اليوم",
-    "اليوم السابع",
-    "بوابة الأهرام"
-   ],
-   "title": "سعر الذهب اليوم فى مصر الجمعة 1 يناير 2027.. عيار 21 يسجل 5590 جنيها"
   },
   {
    "first_at": 1798711140000,
@@ -26960,44 +27011,6 @@
     "فرانس 24"
    ],
    "title": "قبل كشف المستور.. ترامب يستخدم «الفيتو» ويصدم الكونجرس بشأن ملفات إبستين"
-  },
-  {
-   "first_at": 1797512866000,
-   "id": "s481f0f3ad0",
-   "independent_outlets": 3,
-   "items": [
-    {
-     "at": 1797512866000,
-     "id": "r803a33a97a37",
-     "outlet": "شبكة تواصل الإخبارية",
-     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9LTU1CRFlQdUp6aXhiYXRWazlaUTZWMUVDdGwtVjZMdk9qWEIxaEJOekFVbGx2SXZOdWtYT0JFWGtZSWNHQmd0NnRNTi1FTGJJNFdR?oc=5"
-    },
-    {
-     "at": 1797517369000,
-     "id": "rf065fa35584f",
-     "outlet": "الأسبوع",
-     "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9vS0hXOWlUdWJ5b3hybEFnRzNvMTQtZnhlaEdjdFEycnhfelVRUjBURWRuaVl4U2VWN2Y5MUJldlFjYjVHZS05Zw?oc=5"
-    },
-    {
-     "at": 1797525916000,
-     "id": "rdaa002ddc000",
-     "outlet": "الرئيس نيوز",
-     "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFBmY1l0LTgzM09CcVFGU2lZZ0tqZGRYazZhd0Ryam5pMWpuY05qOWthT2ZmN29GQzFnVXhrRWxpdVQtUlpqb0JkV19R?oc=5"
-    },
-    {
-     "at": 1797525916000,
-     "id": "adaa002ddc000",
-     "outlet": "الرئيس نيوز",
-     "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFBmY1l0LTgzM09CcVFGU2lZZ0tqZGRYazZhd0Ryam5pMWpuY05qOWthT2ZmN29GQzFnVXhrRWxpdVQtUlpqb0JkV19R?oc=5"
-    }
-   ],
-   "last_at": 1797525916000,
-   "outlets": [
-    "الأسبوع",
-    "الرئيس نيوز",
-    "شبكة تواصل الإخبارية"
-   ],
-   "title": "البورصة المصرية تربح 36.7 مليار جنيه بختام تعاملات الخميس.. و«إيجي إكس 30» يرتفع 2.09%"
   }
  ]
 }
