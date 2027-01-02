@@ -132,7 +132,7 @@ fun WatchResultsScreen(vm: AppVm, term: String, push: (Dest) -> Unit, pop: () ->
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
             item {
                 Text(
-                    ar("${res.size} خبر مطابق من ${items.size} خبر محفوظ. النتايج من الأخبار المحفوظة على الجهاز، مش من بحث حي."),
+                    ar("${res.size} خبر مطابق من ${items.size} خبر متاح. النتايج من الأخبار المحفوظة على الجهاز، مش من بحث حي."),
                     fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
                 )

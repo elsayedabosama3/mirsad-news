@@ -52,7 +52,7 @@ fun AnalysisScreen(vm: AppVm, push: (Dest) -> Unit) {
                 StatTile("$week", "آخر ٧ أيام", Modifier.weight(1f))
             }
         }
-        item { NoteBox("كل رقم هنا محسوب من ${items.size} خبر محفوظ على الجهاز. مفيش تقديرات ولا أرقام من مصادر خارجية.") }
+        item { NoteBox("كل رقم هنا محسوب من ${items.size} خبر متاح على الجهاز. مفيش تقديرات ولا أرقام من مصادر خارجية.") }
         item { SectionTitle("توزيع الأقسام") }
         items(cats) { (c, n) -> BarRow(c, n, maxCat) }
         item { SectionTitle("أعلى المصادر") }

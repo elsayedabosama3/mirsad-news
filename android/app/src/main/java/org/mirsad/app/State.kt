@@ -29,7 +29,8 @@ data class UiState(
 )
 
 data class Prefs(
-    val theme: ThemeMode = ThemeMode.SYSTEM,
+    // القاعدة: التطبيق بيفتح غامق دايمًا؛ الفاتح اختيار صريح بيتحفظ.
+    val theme: ThemeMode = ThemeMode.DARK,
     val fontScale: Float = 1f,
     val notif: Boolean = true,
     val saved: List<NewsItem> = emptyList(),
@@ -103,8 +104,8 @@ class AppVm @JvmOverloads constructor(app: Application, private val autoLoad: Bo
         prefs = Prefs(
             theme = when (p[K_THEME]) {
                 "light" -> ThemeMode.LIGHT
-                "dark" -> ThemeMode.DARK
-                else -> ThemeMode.SYSTEM
+                "system" -> ThemeMode.SYSTEM
+                else -> ThemeMode.DARK
             },
             fontScale = p[K_FONT] ?: 1f,
             notif = p[K_NOTIF] ?: true,

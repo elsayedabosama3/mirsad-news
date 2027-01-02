@@ -451,8 +451,16 @@ object Fmt {
     }
 
     fun clock(t: Long?): String = if (t == null || t <= 0) "—" else ar(fmt(t, "HH:mm"))
-    fun stamp(t: Long?): String = if (t == null || t <= 0) "—" else ar(fmt(t, "HH:mm dd/MM"))
-    fun dayTime(t: Long?): String = if (t == null || t <= 0) "—" else ar(fmt(t, "dd/MM HH:mm"))
+    /**
+     * تاريخ + وقت بصيغة واحدة في كل الشاشات: يوم/شهر ثم الساعة (dd/MM · HH:mm).
+     * النص محصور بين علامتي عزل LTR (U+2066/U+2069) عشان ترتيب اليوم/الشهر
+     * ما يتقلبش في واجهة RTL، فالقراءة تبقى ٠٢/٠١ · ٠٨:٣٠ في كل مكان.
+     */
+    fun whenText(t: Long?): String =
+        if (t == null || t <= 0) "—" else ar("\u2066" + fmt(t, "dd/MM · HH:mm") + "\u2069")
+
+    fun stamp(t: Long?): String = whenText(t)
+    fun dayTime(t: Long?): String = whenText(t)
     fun whenIso(s: String?): String = stamp(parseWhen(s))
     fun clockIso(s: String?): String = clock(parseWhen(s))
 
@@ -461,6 +469,26 @@ object Fmt {
         val nf = java.text.NumberFormat.getNumberInstance(java.util.Locale.US)
         nf.maximumFractionDigits = maxFrac
         nf.minimumFractionDigits = 0
-        return ar(nf.format(v))
+        // الفصل بنعمله إحنا، مش NumberFormat، عشان كل الأرقام تطلع بنفس القاعدة:
+        // ٤ أرقام وأكتر بتاخد ٬ بين كل ٣، والكسر بيتفصل بـ٫.
+        nf.isGroupingUsed = false
+        val raw = nf.format(v)
+        val dot = raw.indexOf('.')
+        val whole = if (dot >= 0) raw.substring(0, dot) else raw
+        val frac = if (dot >= 0) raw.substring(dot + 1) else ""
+        val grouped = groupThousands(whole)
+        return ar(if (frac.isEmpty()) grouped else grouped + "٫" + frac)
+    }
+
+    /** فاصل آلاف واحد لكل الأعداد: ٦٠٤٦ ← ٦٬٠٤٦ و٥٦٠٥ ← ٥٬٦٠٥. */
+    private fun groupThousands(whole: String): String {
+        val neg = whole.startsWith("-")
+        val digits = if (neg) whole.substring(1) else whole
+        val out = StringBuilder()
+        for (i in digits.indices) {
+            if (i > 0 && (digits.length - i) % 3 == 0) out.append('٬')
+            out.append(digits[i])
+        }
+        return if (neg) "-" + out else out.toString()
     }
 }

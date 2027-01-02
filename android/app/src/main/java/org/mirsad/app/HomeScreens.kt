@@ -234,7 +234,7 @@ fun HomeScreen(vm: AppVm, push: (Dest) -> Unit) {
                     Modifier.fillMaxWidth().padding(horizontal = 12.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    StatTile(items.size.toString(), "خبر محفوظ", Modifier.weight(1f))
+                    StatTile(items.size.toString(), "خبر متاح", Modifier.weight(1f))
                     StatTile(Stats.since(items, System.currentTimeMillis() - 86_400_000L).size.toString(), "آخر ٢٤ ساعة", Modifier.weight(1f))
                     StatTile(Stats.bySource(items).size.toString(), "مصدر", Modifier.weight(1f))
                 }

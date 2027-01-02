@@ -52,7 +52,7 @@ fun NewsScreen(vm: AppVm, initialCat: String?, push: (Dest) -> Unit) {
     val refresh = rememberPullRefreshState(refreshing = s.loading, onRefresh = { vm.load(true) })
     Box(Modifier.fillMaxSize().pullRefresh(refresh)) {
         Column(Modifier.fillMaxSize()) {
-            AppHeader(title = "الأخبار", subtitle = "${all.size} خبر محفوظ", trailing = {
+            AppHeader(title = "الأخبار", subtitle = "${all.size} خبر", trailing = {
                 IconButton(onClick = { push(Dest.Search) }) {
                     Icon(Icons.Filled.Search, contentDescription = "بحث", tint = Color.White)
                 }
@@ -91,7 +91,7 @@ fun SearchScreen(vm: AppVm, push: (Dest) -> Unit, pop: () -> Unit) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
             when {
                 q.trim().length < 2 -> item {
-                    EmptyBlock("اكتب حرفين على الأقل", "البحث بيدوّر في ${all.size} خبر محفوظ، في العنوان والنص والقسم والكلمات الموسومة.")
+                    EmptyBlock("اكتب حرفين على الأقل", "البحث بيدوّر في ${all.size} خبر متاح، في العنوان والنص والقسم والكلمات الموسومة.")
                 }
                 res.isEmpty() -> item { EmptyBlock("مفيش نتايج لـ «$q»", "جرّب كلمة أقصر أو مختلفة.") }
                 else -> {
