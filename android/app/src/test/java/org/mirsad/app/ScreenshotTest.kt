@@ -6,7 +6,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.onRoot
 import androidx.test.core.app.ApplicationProvider
@@ -97,7 +96,8 @@ class ScreenshotTest {
         }
         compose.waitForIdle()
         runCatching {
-            compose.onAllNodes(hasSetTextAction()).onFirst().performTextInput("مصر")
+            // onNode/onAllNodes أعضاء في الـrule مش دوال top-level، فمفيش import ليهم.
+            compose.onNode(hasSetTextAction()).performTextInput("مصر")
         }
         compose.waitForIdle()
         val deadline = System.currentTimeMillis() + 6_000
